@@ -1,142 +1,3130 @@
 <!DOCTYPE html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>末日求生 101 · 一家六口备灾互动手册</title>
-<meta name="description" content="储能、做饭、运维保养——左右分栏互动课程：备电选型、用电账、太阳能板、生火做饭、气罐备量。">
+<meta name="description" content="做饭、储能、运维保养手册——致敬 Backcountry 101 的左右分栏互动备灾课程，真实设备图解 DJI Power 1000 V2、Snow Peak GS-600 气炉、620W 太阳能板与本田发电机。">
 <style>
-:root{--bg:#f4efe4;--ink:#22301f;--mut:#6b7563;--card:#fffdf6;--line:#e3dcc8;--grn:#4c7c4c;--grn2:#79a86b;--org:#e07a3f;--sky:#bcd8c0;--sh:0 10px 30px rgba(60,70,40,.14)}
-*{box-sizing:border-box}body{margin:0;font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;background:var(--bg);color:var(--ink);
-background-image:repeating-linear-gradient(30deg,transparent 0 46px,rgba(120,140,90,.07) 46px 47px),repeating-linear-gradient(150deg,transparent 0 46px,rgba(120,140,90,.07) 46px 47px)}
-.layout{display:flex;min-height:100vh}
-/* 左侧导航 */
-nav{width:300px;flex:0 0 300px;background:rgba(255,253,246,.92);border-right:1px solid var(--line);padding:26px 18px;position:sticky;top:0;height:100vh;overflow-y:auto}
-.logo .kick{letter-spacing:.35em;font-size:11px;color:var(--grn);font-weight:700}
-.logo h1{font-size:32px;margin:8px 0 2px;line-height:1.1}.logo h1 em{font-style:normal;color:var(--org)}
-.logo p{color:var(--mut);font-size:13px;line-height:1.6;margin:6px 0 18px}
-.group{font-size:12px;font-weight:800;letter-spacing:.18em;color:var(--grn);margin:20px 6px 8px}
-.navitem{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:none;border:1px solid transparent;border-radius:14px;padding:11px 12px;cursor:pointer;font:inherit;color:inherit;transition:.15s}
-.navitem:hover{background:#f1ead6}
-.navitem.on{background:#e7efdc;border-color:var(--grn2);box-shadow:var(--sh)}
-.navitem .ic{font-size:24px;width:44px;height:44px;flex:0 0 44px;border-radius:12px;display:flex;align-items:center;justify-content:center}
-.navitem b{display:block;font-size:15px}.navitem small{color:var(--mut);font-size:12px}
-.navitem .done{margin-left:auto;color:var(--grn);font-weight:800}
-.foot{color:var(--mut);font-size:12px;line-height:1.7;margin-top:24px;border-top:1px solid var(--line);padding-top:14px}
-/* 右侧内容 */
-main{flex:1;min-width:0;padding:34px clamp(18px,4vw,56px) 60px}
-.wrap{max-width:860px;margin:0 auto}
-.tag{display:inline-block;font-size:11px;font-weight:700;padding:3px 10px;border-radius:99px;background:var(--sky);color:#2c4a2c}
-main h2{font-size:clamp(30px,4.5vw,44px);margin:10px 0 6px}
-.lede{color:var(--mut);font-size:16px;margin:0 0 18px}
-.scene{border-radius:22px;padding:26px 10px 8px;text-align:center;box-shadow:var(--sh);border:1px solid var(--line)}
-.scene .big-ic{font-size:88px;line-height:1.15}
-.scene svg{max-width:640px;width:100%;height:auto;display:block;margin:0 auto}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px;box-shadow:var(--sh);margin-top:20px}
-.panel h3{margin:0 0 8px;font-size:22px}.panel p,.panel li{line-height:1.75;color:#3c4a38}
-.bar{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin:18px 0 4px}
-.bar i{display:block;height:100%;background:var(--grn2);transition:.3s}
-.row{display:flex;gap:10px;justify-content:space-between;margin-top:18px;flex-wrap:wrap}
-button.btn{background:var(--grn);color:#fff;border:none;padding:12px 22px;border-radius:99px;font:inherit;font-weight:700;cursor:pointer}
-button.btn.ghost{background:transparent;color:var(--grn);border:2px solid var(--grn)}
-button.btn:disabled{opacity:.35;cursor:default}
-label.load{display:flex;justify-content:space-between;gap:10px;padding:11px 14px;border:1px solid var(--line);border-radius:12px;margin:8px 0;cursor:pointer;background:#fff}
-input[type=range]{width:100%;accent-color:var(--org)}
-.big{font-size:34px;font-weight:800;color:var(--org)}
-.mut{color:var(--mut)}
-@media(max-width:820px){
- .layout{flex-direction:column}
- nav{width:auto;flex:none;height:auto;position:sticky;top:0;z-index:10;padding:14px 12px 10px;border-right:none;border-bottom:1px solid var(--line)}
- .logo h1{font-size:24px}.logo p{display:none}
- .navscroll{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;-webkit-overflow-scrolling:touch}
- .group{display:none}
- .navitem{flex:0 0 auto;width:auto;padding:8px 12px 8px 8px;border-color:var(--line);background:var(--card)}
- .navitem small{display:none}.navitem .ic{width:34px;height:34px;flex-basis:34px;font-size:19px}
- .foot{display:none}
- main{padding-top:20px}
+:root {
+  --bg: #f2e8d5;
+  --bg-deep: #eadec7;
+  --card: #f7f1e3;
+  --card-2: #f8f3e8;
+  --card-active: #fcf3e6;
+  --hud-bg: rgba(245, 237, 221, 0.96);
+  --guide-bg: rgba(244, 236, 219, 0.97);
+  --plate-bg: rgba(243, 235, 218, 0.97);
+  --sidebar: #2e392c;
+  --sidebar-dark: #232d21;
+  --sidebar-active: #1c2d20;
+  --sidebar-icon: #b8b6a6;
+  --brand: #2c4a37;
+  --green: #215d3f;
+  --green-fill: #1e5a3b;
+  --btn-dark: #2c372a;
+  --orange: #e8692b;
+  --orange-soft: #eda36a;
+  --peach: #fde1c3;
+  --ink: #1f2421;
+  --ink-2: #2b2a27;
+  --text-2: #666057;
+  --muted: #8a8378;
+  --line: #ddd3c0;
+  --line-2: #e4dbc9;
+  --line-3: #d6cab3;
+  --sb-w: 238px;
+  --guide-w: clamp(390px, 33vw, 488px);
+  --f-cond: "Barlow Condensed", "DIN Condensed", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --f-body: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", system-ui, sans-serif;
+  --f-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --ease: cubic-bezier(.22, 1, .36, 1);
 }
-</style></head><body>
-<div class="layout">
-<nav>
- <div class="logo"><div class="kick">学习 · 练习 · 准备</div><h1>末日求生 <em>101</em></h1>
- <p>一家六口的备灾互动手册：电管信息和光，气管热。选一门课，一步步来。</p></div>
- <div class="navscroll" id="nav"></div>
- <div class="foot">装备基线：DJI Power 1000 V2（1024Wh，可用约 0.85 度）· 本田汽油发电机 · Snow Peak GS-600 卡式炉<br>价格为 2026-12-26 京东实查，仅供参考 · 布局致敬 Backcountry 101，内容原创</div>
-</nav>
-<main><div class="wrap" id="main"></div></main>
+
+* { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--f-body);
+  -webkit-font-smoothing: antialiased;
+}
+body { overflow: hidden; }
+button { font: inherit; color: inherit; cursor: pointer; }
+
+/* ==================== ROOT SPLIT-PANE APP GRID ==================== */
+.app {
+  display: grid;
+  grid-template-columns: var(--sb-w) 1fr;
+  height: 100dvh;
+  width: 100vw;
+  transition: grid-template-columns .3s var(--ease);
+}
+.app.is-collapsed {
+  --sb-w: 74px;
+}
+
+/* ==================== LEFT DARK-FOREST SIDEBAR ==================== */
+.sidebar {
+  position: relative;
+  width: var(--sb-w);
+  min-width: 0;
+  background: var(--sidebar);
+  color: #ece6d8;
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  border-right: 1px solid rgba(0, 0, 0, .18);
+  box-shadow: inset -1px 0 0 rgba(255, 255, 255, .05);
+  z-index: 20;
+  overflow: hidden;
+  user-select: none;
+  transition: width .3s var(--ease);
+}
+.app.is-collapsed .sidebar__top {
+  justify-content: center;
+  padding: 18px 0 14px;
+}
+
+.sidebar__top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 18px 15px 14px;
+  border-bottom: 1px solid rgba(255, 255, 255, .08);
+  flex-shrink: 0;
+}
+
+.sidebar__toggle {
+  width: 42px;
+  height: 42px;
+  flex: 0 0 42px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, .04);
+  border: 1px solid rgba(255, 255, 255, .17);
+  color: #d8d4c5;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background .18s, border-color .18s, color .18s;
+}
+.sidebar__toggle:hover {
+  background: rgba(255, 255, 255, .1);
+  color: #fff;
+}
+.sidebar__toggle svg {
+  width: 18px;
+  height: 18px;
+  transition: transform .3s var(--ease);
+}
+.app.is-collapsed .sidebar__toggle svg {
+  transform: rotate(180deg);
+}
+
+.sidebar__title {
+  white-space: nowrap;
+  overflow: hidden;
+  transition: opacity .2s var(--ease), transform .25s var(--ease);
+}
+.sidebar__title strong {
+  display: block;
+  font-size: 13px;
+  letter-spacing: .14em;
+  color: #f3ecdd;
+}
+.sidebar__title span {
+  display: block;
+  font-size: 11px;
+  color: #9ea392;
+  margin-top: 1px;
+}
+.app.is-collapsed .sidebar__title {
+  display: none;
+}
+
+.sidebar__scroll {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 10px 0 18px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255,255,255,.18) transparent;
+}
+
+.sb-all-btn {
+  display: grid;
+  grid-template-columns: 74px 1fr;
+  align-items: center;
+  width: 100%;
+  height: 50px;
+  padding: 0 14px 0 0;
+  background: rgba(255,255,255,.04);
+  border: none;
+  border-top: 1px solid rgba(255,255,255,.05);
+  border-bottom: 1px solid rgba(255,255,255,.07);
+  color: #ded9ca;
+  text-align: left;
+  margin-bottom: 8px;
+  transition: background .18s, color .18s;
+}
+.sb-all-btn:hover {
+  background: rgba(255,255,255,.09);
+  color: #fff;
+}
+.sb-icon {
+  width: 74px;
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--sidebar-icon);
+  transition: color .18s;
+}
+.sb-icon svg { width: 22px; height: 22px; }
+.sb-all-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13.5px;
+  font-weight: 700;
+  letter-spacing: .04em;
+  white-space: nowrap;
+  transition: opacity .2s;
+}
+.sb-badge {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 99px;
+  background: rgba(255,255,255,.11);
+  color: #d6d2c4;
+}
+.app.is-collapsed .sb-all-btn,
+.app.is-collapsed .sb-group__head {
+  grid-template-columns: 74px;
+  padding: 0;
+}
+.app.is-collapsed .sb-all-label { display: none; }
+
+.sb-group {
+  margin-top: 10px;
+}
+.sb-group__head {
+  display: grid;
+  grid-template-columns: 74px 1fr;
+  align-items: center;
+  width: 100%;
+  height: 42px;
+  padding: 0 14px 0 0;
+  background: none;
+  border: none;
+  color: #a9af9d;
+  text-align: left;
+  position: relative;
+}
+.sb-group__head:hover { color: #f2ecde; }
+.sb-group.is-cat-active > .sb-group__head {
+  color: #f6efe0;
+}
+.app.is-collapsed .sb-group.is-cat-active > .sb-group__head {
+  background: var(--sidebar-active);
+}
+.app.is-collapsed .sb-group.is-cat-active > .sb-group__head::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 6px;
+  bottom: 6px;
+  width: 5px;
+  border-radius: 0 3px 3px 0;
+  background: var(--orange);
+}
+.app.is-collapsed .sb-group.is-cat-active > .sb-group__head .sb-icon {
+  color: var(--orange);
+}
+.sb-group__title {
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: opacity .2s;
+}
+.app.is-collapsed .sb-group__title { display: none; }
+
+.sb-items {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 2px 0 4px;
+}
+.app.is-collapsed .sb-items {
+  display: none;
+}
+
+.sb-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 9px 14px 9px 22px;
+  background: transparent;
+  border: none;
+  color: #cbc7b8;
+  text-align: left;
+  font-size: 13.5px;
+  transition: background .16s, color .16s;
+}
+.sb-item:hover {
+  background: rgba(255, 255, 255, .06);
+  color: #fff;
+}
+.sb-item.is-active {
+  background: var(--sidebar-active);
+  color: #ff8c52;
+  font-weight: 700;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.05), inset 0 -1px 0 rgba(255,255,255,.05);
+}
+.sb-item.is-active::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 4px;
+  bottom: 4px;
+  width: 5px;
+  background: var(--orange);
+  border-radius: 0 3px 3px 0;
+}
+.sb-item__thumb {
+  width: 28px;
+  height: 28px;
+  flex: 0 0 28px;
+  border-radius: 6px;
+  background: rgba(247, 241, 227, .12);
+  border: 1px solid rgba(255,255,255,.12);
+  padding: 2px;
+  object-fit: contain;
+}
+.sb-item.is-active .sb-item__thumb {
+  background: rgba(253, 225, 195, .22);
+  border-color: rgba(232, 105, 43, .6);
+}
+.sb-item__text {
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.sb-item__text small {
+  display: block;
+  font-size: 11px;
+  font-weight: 400;
+  color: #8f9684;
+  margin-top: 1px;
+}
+.sb-item.is-active .sb-item__text small {
+  color: #d69874;
+}
+.sb-item__done {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #2b734d;
+  color: #f6efe0;
+  font-size: 11px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.sidebar__foot {
+  position: relative;
+  padding: 12px 14px 14px;
+  border-top: 1px solid rgba(255, 255, 255, .09);
+  flex-shrink: 0;
+  z-index: 2;
+}
+.sidebar__topo {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 46px;
+  height: 90px;
+  pointer-events: none;
+  opacity: .22;
+}
+.sb-foot-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.sb-globe {
+  width: 44px;
+  height: 34px;
+  flex: 0 0 44px;
+  border-radius: 7px;
+  background: rgba(255,255,255,.06);
+  border: 1px solid rgba(255,255,255,.12);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .08em;
+  color: #d7d2c2;
+}
+.sb-foot-note {
+  font-size: 10.5px;
+  line-height: 1.42;
+  color: #9ba08f;
+  white-space: normal;
+  overflow: hidden;
+}
+.app.is-collapsed .sidebar__foot {
+  padding: 12px 0 14px;
+}
+.app.is-collapsed .sb-foot-row {
+  justify-content: center;
+}
+.app.is-collapsed .sb-foot-note { display: none; }
+
+/* ==================== MAIN TOPOGRAPHIC STAGE ==================== */
+.stage {
+  position: relative;
+  height: 100dvh;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 34% 46%, rgba(255, 251, 242, .62), rgba(236, 224, 200, .4) 62%, rgba(223, 209, 182, .55) 100%),
+    var(--bg);
+}
+
+/* Blueprint subtle grid + SVG topographic contour map */
+.stage__grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, rgba(164, 150, 124, .11) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(164, 150, 124, .11) 1px, transparent 1px);
+  background-size: 48px 48px;
+  pointer-events: none;
+}
+.stage__topo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* ==================== TOP-LEFT BRAND HEADER ==================== */
+.brand {
+  position: absolute;
+  top: 15px;
+  left: 22px;
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 4px 26px 12px 2px;
+  pointer-events: auto;
+}
+.brand::before {
+  content: "";
+  position: absolute;
+  inset: -8px -40px -6px -12px;
+  background: linear-gradient(90deg, rgba(242, 232, 213, .92) 68%, rgba(242, 232, 213, 0));
+  z-index: -1;
+  pointer-events: none;
+}
+.brand::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: min(440px, 42vw);
+  height: 1.5px;
+  background: linear-gradient(90deg, #cfc4ad 0% 80%, rgba(207, 196, 173, 0));
+}
+.brand__shield {
+  width: 62px;
+  height: 64px;
+  flex: 0 0 62px;
+  filter: drop-shadow(0 2px 0 #fcf7ec) drop-shadow(0 4px 10px rgba(34, 44, 30, .14));
+}
+.brand__text h1 {
+  margin: 0;
+  font-family: var(--f-cond);
+  font-size: 33px;
+  line-height: 1.02;
+  font-weight: 800;
+  letter-spacing: .06em;
+  color: #1f3d2b;
+}
+.brand__text h1 em {
+  font-style: normal;
+  color: var(--brand);
+  font-weight: 800;
+}
+.brand__text p {
+  margin: 4px 0 0;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: .24em;
+  color: #7c7567;
+  text-transform: uppercase;
+}
+
+/* ==================== TOP-CENTER CAMERA & PLAYBACK TOOLBAR ==================== */
+.player {
+  position: absolute;
+  top: 23px;
+  right: calc(var(--guide-w) + 30px);
+  z-index: 7;
+  height: 50px;
+  background: var(--hud-bg);
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+  padding: 0 8px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  box-shadow: 0 2px 8px rgba(60, 45, 25, .07);
+}
+.player__sep {
+  width: 1.5px;
+  height: 26px;
+  background: var(--line);
+  margin: 0 4px;
+}
+.pbtn {
+  width: 34px;
+  height: 34px;
+  border-radius: 7px;
+  border: none;
+  background: transparent;
+  color: #3a3833;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 700;
+  transition: background .15s, color .15s, transform .15s;
+}
+.pbtn:hover {
+  background: rgba(44, 74, 55, .09);
+}
+.pbtn--play {
+  background: var(--btn-dark);
+  color: #f7f1e3;
+  width: 36px;
+  height: 36px;
+}
+.pbtn--play:hover {
+  background: #1d281c;
+  color: #fff;
+}
+.pbtn.is-on {
+  color: var(--orange);
+  background: rgba(232, 105, 43, .12);
+}
+.pbtn svg { width: 17px; height: 17px; }
+
+/* ==================== TOP-RIGHT COURSE PROGRESS & BASELINE STATUS ==================== */
+.status {
+  position: absolute;
+  top: 15px;
+  right: 16px;
+  width: var(--guide-w);
+  height: 76px;
+  z-index: 6;
+  background: var(--hud-bg);
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+  padding: 7px 10px 7px 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.status__course {
+  flex: 1;
+  min-width: 0;
+  height: 60px;
+  background: var(--card);
+  border: 1.5px solid var(--line-2);
+  border-radius: 8px;
+  padding: 8px 12px;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+.status__book {
+  width: 32px;
+  height: 32px;
+  flex: 0 0 32px;
+  color: #3a3a35;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.status__meta {
+  flex: 1;
+  min-width: 0;
+}
+.status__cat {
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: .08em;
+  color: var(--ink-2);
+  text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.status__bar-row {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 6px;
+}
+.status__track {
+  flex: 1;
+  height: 12px;
+  background: #ded2bf;
+  border-radius: 99px;
+  overflow: hidden;
+}
+.status__fill {
+  height: 100%;
+  background: var(--green-fill);
+  border-radius: 99px;
+  transition: width .35s var(--ease);
+}
+.status__count {
+  font-family: var(--f-cond);
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--ink);
+}
+.status__gear-btn {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  background: transparent;
+  border: 1.5px solid transparent;
+  border-radius: 8px;
+  padding: 6px 8px;
+  text-align: left;
+  transition: background .16s, border-color .16s;
+  flex-shrink: 0;
+}
+.status__gear-btn:hover {
+  background: var(--card);
+  border-color: var(--line-2);
+}
+.status__badge {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  background: linear-gradient(145deg, #2c4a37, #1d3325);
+  color: #f6efe0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+}
+.status__credit small {
+  display: block;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  color: var(--muted);
+}
+.status__credit b {
+  display: block;
+  font-size: 12.5px;
+  color: var(--ink-2);
+}
+
+/* ==================== LEFT/CENTER INTERACTIVE REAL-EQUIPMENT DIORAMA ==================== */
+.diorama {
+  position: absolute;
+  top: 90px;
+  left: 16px;
+  right: calc(var(--guide-w) + 28px);
+  bottom: 154px;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: visible;
+}
+
+.diorama__canvas {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  max-width: 920px;
+  max-height: 620px;
+  transition: transform .45s var(--ease);
+}
+
+/* Isometric ground contour mat & animated energy/fuel links */
+.diorama__links {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+.flow-line {
+  fill: none;
+  stroke: #3b6047;
+  stroke-width: 2;
+  stroke-dasharray: 7 6;
+  vector-effect: non-scaling-stroke;
+  opacity: .5;
+  animation: dash-flow 18s linear infinite;
+}
+.flow-line--hot {
+  stroke: #e8692b;
+  opacity: .72;
+}
+@keyframes dash-flow {
+  to { stroke-dashoffset: -260; }
+}
+
+/* Photorealistic Hardware Node on Stage */
+.prop {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  z-index: 2;
+  cursor: pointer;
+  transition: transform .38s var(--ease), filter .3s var(--ease), opacity .3s var(--ease);
+  user-select: none;
+}
+.prop:hover {
+  z-index: 5;
+  transform: translate(-50%, -52%) scale(1.035);
+}
+.prop.is-focused {
+  z-index: 6;
+  transform: translate(-50%, -52%) scale(1.06);
+  filter: drop-shadow(0 12px 22px rgba(42, 34, 20, .2));
+}
+.prop.is-dimmed {
+  opacity: .76;
+}
+.prop__ring {
+  position: absolute;
+  left: 50%;
+  bottom: 4%;
+  width: 78%;
+  height: 26%;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  border: 2px dashed rgba(232, 105, 43, 0);
+  background: radial-gradient(ellipse at center, rgba(232, 105, 43, .13), transparent 70%);
+  opacity: 0;
+  transition: opacity .3s, border-color .3s;
+  pointer-events: none;
+}
+.prop.is-focused .prop__ring {
+  opacity: 1;
+  border-color: rgba(232, 105, 43, .62);
+}
+.prop__img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  pointer-events: none;
+  filter: drop-shadow(0 6px 12px rgba(38, 30, 18, .14));
+}
+
+/* Top-level Backcountry 101 Leader-Line Callout Overlay (never occluded by sibling props) */
+.diorama__callouts {
+  position: absolute;
+  inset: 0;
+  z-index: 12;
+  pointer-events: none;
+}
+.diorama.hide-tags .diorama__callouts {
+  opacity: 0;
+}
+.callout {
+  position: absolute;
+  pointer-events: none;
+  transition: opacity .25s, transform .25s var(--ease);
+}
+.callout.is-dimmed {
+  opacity: .72;
+}
+.callout.is-focused {
+  z-index: 15;
+  opacity: 1;
+}
+.callout__dot {
+  position: absolute;
+  left: -9px;
+  top: -9px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2.5px solid #fff;
+  background: rgba(37, 58, 44, .38);
+  box-shadow: 0 1px 4px rgba(20, 16, 10, .45);
+  pointer-events: auto;
+  cursor: pointer;
+  transition: transform .25s, background .25s, border-color .25s;
+}
+.callout.is-focused .callout__dot {
+  background: rgba(232, 105, 43, .9);
+  border-color: #fff8ee;
+  animation: pulse-dot 2s infinite;
+}
+@keyframes pulse-dot {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(232, 105, 43, .55), 0 1px 4px rgba(20,16,10,.45); }
+  50% { box-shadow: 0 0 0 8px rgba(232, 105, 43, 0), 0 1px 4px rgba(20,16,10,.45); }
+}
+.callout__line {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1px;
+  height: 1px;
+  pointer-events: none;
+  overflow: visible;
+}
+.callout__pill {
+  position: absolute;
+  pointer-events: auto;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: #253a2c;
+  color: #f6efe0;
+  padding: 4px 9px;
+  border-radius: 4px;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: .03em;
+  white-space: nowrap;
+  box-shadow: 0 3px 10px rgba(28, 22, 14, .24);
+  border-left: 3px solid #638c6d;
+  transition: background .2s, transform .2s, border-color .2s;
+}
+.callout__pill small {
+  color: #c7d9c9;
+  font-weight: 600;
+  font-size: 10.5px;
+}
+.callout__pill:hover,
+.callout.is-focused .callout__pill {
+  background: #19291d;
+  border-left-color: var(--orange);
+}
+.callout__zoom {
+  opacity: .75;
+  font-size: 10.5px;
+}
+
+/* Floating Stage Live Telemetry Pill (bottom-left of diorama) */
+.stage-hud {
+  position: absolute;
+  left: 8px;
+  bottom: 8px;
+  z-index: 7;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  pointer-events: auto;
+}
+.hud-chip {
+  background: rgba(247, 241, 227, .92);
+  border: 1.5px solid var(--line);
+  border-radius: 8px;
+  padding: 6px 11px;
+  font-size: 12px;
+  color: var(--ink-2);
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  box-shadow: 0 2px 8px rgba(45, 35, 20, .06);
+}
+.hud-chip b { color: var(--brand); }
+.hud-chip em { font-style: normal; color: var(--orange); font-weight: 800; }
+
+/* ==================== RIGHT FLOATING GUIDE CARD ==================== */
+.guide {
+  position: absolute;
+  top: 102px;
+  right: 16px;
+  bottom: 158px;
+  width: var(--guide-w);
+  z-index: 9;
+  background: var(--guide-bg);
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  padding: 0 12px 12px;
+  transition: width .32s var(--ease);
+}
+.guide.is-expanded {
+  width: min(740px, calc(100% - 36px));
+  box-shadow: 0 18px 48px rgba(32, 26, 16, .18);
+}
+
+/* 3-Tab Header with sliding orange underline */
+.tabs {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  height: 54px;
+  padding: 0 10px;
+  flex-shrink: 0;
+}
+.tab {
+  position: relative;
+  height: 100%;
+  background: none;
+  border: none;
+  padding: 0 2px;
+  font-size: 13.5px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  color: var(--text-2);
+  text-transform: uppercase;
+  transition: color .18s;
+}
+.tab:hover { color: var(--ink); }
+.tab.is-active {
+  color: var(--ink);
+  font-weight: 800;
+}
+.tab.is-active::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 4px;
+  border-radius: 3px 3px 0 0;
+  background: linear-gradient(90deg, #e8601f, #ef6a26 70%, #f0864a);
+}
+
+.guide__card {
+  flex: 1;
+  background: var(--card);
+  border: 1.5px solid var(--line-2);
+  border-radius: 8px;
+  padding: 20px 20px 22px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #cfc5b1 transparent;
+}
+
+.guide__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+.guide__kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  padding: 3px 9px;
+  border-radius: 99px;
+  background: #e3ecdc;
+  color: #264d34;
+  margin-bottom: 6px;
+}
+.guide__head h2 {
+  margin: 0;
+  font-family: var(--f-cond);
+  font-size: 30px;
+  line-height: 1.12;
+  font-weight: 800;
+  letter-spacing: .02em;
+  color: var(--ink);
+}
+.guide__expand {
+  width: 32px;
+  height: 32px;
+  flex: 0 0 32px;
+  border-radius: 7px;
+  border: 1.5px solid var(--line);
+  background: var(--card-2);
+  color: var(--text-2);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background .15s, color .15s;
+}
+.guide__expand:hover {
+  background: #efe6d3;
+  color: var(--ink);
+}
+.guide__lede {
+  margin: 8px 0 16px;
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: var(--text-2);
+}
+
+/* Vertical Connected Step Timeline (Exact Backcountry 101 aesthetic) */
+.steps {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+.step-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 26px 1fr;
+  gap: 11px;
+  align-items: start;
+}
+.step-row:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  left: 12px;
+  top: 26px;
+  bottom: -11px;
+  width: 2px;
+  background: #d8cebc;
+}
+.step-row.is-done:not(:last-child)::before {
+  background: var(--green);
+}
+.step-node {
+  width: 26px;
+  height: 26px;
+  margin-top: 13px;
+  border-radius: 50%;
+  border: 2.5px solid #cfc6b5;
+  background: var(--card);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1;
+  transition: all .22s var(--ease);
+}
+.step-row.is-active .step-node {
+  border: 3.5px solid var(--orange);
+  background: #fff6eb;
+}
+.step-row.is-done .step-node {
+  border-color: var(--green);
+  background: var(--green);
+  color: #fff;
+}
+
+.step-box {
+  border-radius: 9px;
+  border: 1.5px solid #e7decb;
+  background: var(--card-2);
+  overflow: hidden;
+  transition: border-color .2s, background .2s, box-shadow .2s;
+}
+.step-box:hover {
+  border-color: #d6c8af;
+}
+.step-row.is-active .step-box {
+  border: 1.7px solid var(--orange-soft);
+  background: #fffaf1;
+  box-shadow: 0 4px 14px rgba(232, 105, 43, .09);
+}
+.step-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 8px 12px 8px 9px;
+  background: transparent;
+  border: none;
+  text-align: left;
+}
+.step-row.is-active .step-btn {
+  background: var(--peach);
+}
+.step-thumb-wrap {
+  width: 42px;
+  height: 42px;
+  flex: 0 0 42px;
+  border-radius: 50%;
+  background: #f5ebd8;
+  border: 2px solid #dfd4bf;
+  padding: 3px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.step-row.is-active .step-thumb-wrap {
+  background: #fff9f0;
+  border-color: var(--orange);
+}
+.step-thumb {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.step-title {
+  flex: 1;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ink-2);
+}
+.step-chev {
+  color: #8f8779;
+  font-weight: 800;
+  font-size: 15px;
+  transition: transform .2s;
+}
+.step-row.is-active .step-chev {
+  color: #b84a14;
+  transform: rotate(90deg);
+}
+.step-body {
+  display: none;
+  padding: 12px 14px 14px;
+  font-size: 14.5px;
+  line-height: 1.72;
+  color: #3a3731;
+  border-top: 1px solid rgba(237, 163, 106, .35);
+}
+.step-row.is-active .step-body {
+  display: block;
+}
+.step-metrics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+.metric-pill {
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 6px;
+  background: #efe6d4;
+  color: #3d3932;
+  border: 1px solid #dfd3bc;
+}
+
+/* Explanation & Real Equipment Spec Cards (Tab 2) */
+.explain-p {
+  font-size: 14.5px;
+  line-height: 1.75;
+  color: var(--ink-2);
+  margin: 0 0 14px;
+}
+.gear-sec-title {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: .12em;
+  color: var(--muted);
+  text-transform: uppercase;
+  margin: 16px 0 9px;
+}
+.gear-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.gear-card {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 10px 12px;
+  border-radius: 9px;
+  background: var(--card-2);
+  border: 1.5px solid var(--line-2);
+  transition: border-color .18s, background .18s;
+}
+.gear-card:hover {
+  border-color: var(--orange-soft);
+  background: var(--card-active);
+}
+.gear-card__img {
+  width: 72px;
+  height: 64px;
+  flex: 0 0 72px;
+  object-fit: contain;
+  background: #f2e7d3;
+  border-radius: 7px;
+  padding: 4px;
+  cursor: zoom-in;
+}
+.gear-card__info {
+  flex: 1;
+  min-width: 0;
+}
+.gear-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.gear-card__top b {
+  font-size: 14.5px;
+  color: var(--ink);
+}
+.gear-badge {
+  font-size: 10.5px;
+  font-weight: 800;
+  padding: 2px 7px;
+  border-radius: 4px;
+  background: #2c5338;
+  color: #f4efe2;
+  flex-shrink: 0;
+}
+.gear-badge--alt {
+  background: #e3dac6;
+  color: #555048;
+}
+.gear-card__specs {
+  font-size: 12.5px;
+  color: var(--text-2);
+  margin: 3px 0 4px;
+  line-height: 1.5;
+}
+.gear-card__price {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--orange);
+}
+
+/* Tips List (Tab 3 - Exact Backcountry 101 orange-ringed dots) */
+.tips-list {
+  list-style: none;
+  margin: 4px 0 0;
+  padding: 0;
+}
+.tips-list li {
+  position: relative;
+  padding: 13px 4px 13px 26px;
+  border-bottom: 1.5px solid #ebe3d3;
+  font-size: 14.5px;
+  line-height: 1.68;
+  color: var(--ink-2);
+}
+.tips-list li:last-child { border-bottom: none; }
+.tips-list li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 19px;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  border: 3px solid var(--orange);
+  background: var(--peach);
+  box-sizing: border-box;
+}
+
+/* Interactive Calculators inside Guide Card */
+.calc-meter {
+  background: #efe6d4;
+  border: 1.5px solid #dcd0b9;
+  border-radius: 10px;
+  padding: 13px 15px;
+  margin-bottom: 13px;
+}
+.calc-meter__top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+.calc-big {
+  font-family: var(--f-cond);
+  font-size: 34px;
+  font-weight: 800;
+  color: var(--orange);
+}
+.calc-verdict {
+  font-size: 12.5px;
+  font-weight: 800;
+  padding: 3px 9px;
+  border-radius: 99px;
+}
+.calc-verdict.ok { background: #dcead5; color: #215d3f; }
+.calc-verdict.warn { background: #f8dec9; color: #9c3d10; }
+.calc-bar {
+  height: 11px;
+  background: #dad0bd;
+  border-radius: 99px;
+  overflow: hidden;
+  margin-top: 8px;
+}
+.calc-bar i {
+  display: block;
+  height: 100%;
+  border-radius: 99px;
+  transition: width .25s var(--ease), background .25s;
+}
+.load-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.load-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 12px;
+  border-radius: 8px;
+  background: var(--card-2);
+  border: 1.5px solid var(--line-2);
+  cursor: pointer;
+  transition: background .15s, border-color .15s;
+}
+.load-item:has(input:checked) {
+  background: var(--peach);
+  border-color: var(--orange-soft);
+}
+.load-item input {
+  accent-color: var(--orange);
+  width: 16px;
+  height: 16px;
+}
+.load-item__left {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.load-item b {
+  font-family: var(--f-cond);
+  font-size: 16px;
+  color: var(--ink);
+}
+
+.range-wrap {
+  padding: 8px 0 6px;
+}
+input[type=range] {
+  width: 100%;
+  accent-color: var(--orange);
+  cursor: pointer;
+}
+.gas-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin: 12px 0;
+}
+.gas-stat {
+  background: var(--card-2);
+  border: 1.5px solid var(--line-2);
+  border-radius: 8px;
+  padding: 10px;
+  text-align: center;
+}
+.gas-stat small {
+  display: block;
+  font-size: 11px;
+  color: var(--muted);
+}
+.gas-stat b {
+  display: block;
+  font-family: var(--f-cond);
+  font-size: 26px;
+  color: var(--ink);
+  margin-top: 2px;
+}
+.season-pills {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+}
+.season-pill {
+  flex: 1;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1.5px solid var(--line-2);
+  background: var(--card-2);
+  font-size: 12.5px;
+  font-weight: 700;
+}
+.season-pill.is-on {
+  background: var(--peach);
+  border-color: var(--orange);
+  color: #8f350c;
+}
+
+/* ==================== BOTTOM CURVED STAGE STRIP ==================== */
+.lesson-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 148px;
+  z-index: 8;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  pointer-events: none;
+}
+.lesson-bar__tab-row {
+  display: flex;
+  align-items: flex-end;
+  padding-left: 18px;
+}
+.lesson-picker {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 16px 0 13px;
+  background: var(--plate-bg);
+  border: 1.5px solid var(--line-3);
+  border-bottom: none;
+  border-radius: 10px 12px 0 0;
+  font-size: 12.5px;
+  font-weight: 800;
+  letter-spacing: .05em;
+  color: var(--ink);
+  position: relative;
+  top: 1.5px;
+  z-index: 2;
+}
+.lesson-picker:hover {
+  background: #faf3e4;
+}
+.lesson-picker__cat {
+  color: var(--brand);
+}
+.lesson-bar__plate {
+  pointer-events: auto;
+  height: 112px;
+  background: var(--plate-bg);
+  border-top: 1.5px solid var(--line-3);
+  padding: 12px 18px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.lesson-cards {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  overflow-x: auto;
+  padding: 3px 2px;
+  scrollbar-width: none;
+}
+.lesson-cards::-webkit-scrollbar { display: none; }
+
+.lstep {
+  position: relative;
+  flex: 1 0 168px;
+  max-width: 235px;
+  height: 82px;
+  background: #f8f1e4;
+  border: 1.5px solid #dad0bd;
+  border-radius: 8px;
+  padding: 7px 11px 7px 8px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  text-align: left;
+  transition: border-color .18s, background .18s, transform .18s;
+}
+.lstep:hover {
+  background: #fcf6ea;
+  border-color: #c5b8a0;
+}
+.lstep.is-active {
+  background: var(--card-active);
+  border: 2.5px solid var(--orange);
+  box-shadow: 0 4px 12px rgba(232, 105, 43, .12);
+}
+.lstep__img {
+  width: 58px;
+  height: 58px;
+  flex: 0 0 58px;
+  object-fit: contain;
+  border-radius: 6px;
+  background: rgba(235, 224, 203, .45);
+  padding: 3px;
+}
+.lstep__title {
+  flex: 1;
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1.3;
+  color: var(--ink-2);
+}
+.lstep__num {
+  display: block;
+  font-family: var(--f-cond);
+  font-size: 11.5px;
+  color: var(--muted);
+  letter-spacing: .06em;
+}
+.lstep__chev {
+  color: var(--orange);
+  font-weight: 900;
+  font-size: 15px;
+}
+.lstep__check {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 19px;
+  height: 19px;
+  border-radius: 50%;
+  background: var(--green);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 900;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lesson-nav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+.nav-btn {
+  width: 52px;
+  height: 82px;
+  border-radius: 9px;
+  border: 1.5px solid #d5cab6;
+  background: #f8f1e4;
+  color: var(--ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  font-weight: 700;
+  transition: background .15s, transform .12s;
+}
+.nav-btn:hover:not(:disabled) {
+  background: #efe5d2;
+}
+.nav-btn:disabled {
+  opacity: .38;
+  cursor: default;
+}
+.nav-btn--primary {
+  background: var(--btn-dark);
+  border-color: var(--btn-dark);
+  color: #f7f1e3;
+  width: 58px;
+}
+.nav-btn--primary:hover:not(:disabled) {
+  background: #1c271b;
+}
+
+/* ==================== ALL LESSONS & GEAR LIGHTBOX MODALS ==================== */
+dialog.modal {
+  border: 1.5px solid var(--line);
+  border-radius: 14px;
+  padding: 0;
+  width: min(980px, calc(100vw - 28px));
+  max-height: min(860px, calc(100dvh - 32px));
+  background: #f7f1e3;
+  color: var(--ink);
+  box-shadow: 0 24px 60px rgba(32, 24, 12, .32);
+}
+dialog.modal::backdrop {
+  background: rgba(34, 30, 22, .48);
+  backdrop-filter: blur(3px);
+}
+.modal__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 24px 14px;
+  border-bottom: 1.5px solid var(--line-2);
+}
+.modal__head h3 {
+  margin: 0;
+  font-family: var(--f-cond);
+  font-size: 28px;
+  letter-spacing: .04em;
+}
+.modal__head p {
+  margin: 3px 0 0;
+  font-size: 13px;
+  color: var(--text-2);
+}
+.modal__close {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1.5px solid var(--line);
+  background: var(--card-2);
+  font-size: 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.modal__filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 14px 24px 6px;
+}
+.fchip {
+  padding: 6px 14px;
+  border-radius: 99px;
+  border: 1.5px solid var(--line);
+  background: var(--card-2);
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--ink-2);
+}
+.fchip.is-on {
+  background: var(--brand);
+  border-color: var(--brand);
+  color: #f6efe0;
+}
+.modal__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+  gap: 14px;
+  padding: 14px 24px 24px;
+  overflow-y: auto;
+  max-height: calc(100dvh - 210px);
+}
+.lcard {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  background: var(--card-2);
+  border: 1.5px solid var(--line);
+  border-radius: 12px;
+  padding: 12px;
+  transition: transform .18s var(--ease), box-shadow .18s, border-color .18s;
+}
+.lcard:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px rgba(55, 42, 22, .12);
+  border-color: #c8bba2;
+}
+.lcard.is-current {
+  border: 2px solid var(--orange);
+  background: var(--card-active);
+}
+.lcard__art {
+  height: 126px;
+  border-radius: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px;
+  margin-bottom: 10px;
+  position: relative;
+  overflow: hidden;
+}
+.lcard__art img {
+  max-height: 108px;
+  max-width: 88%;
+  object-fit: contain;
+  filter: drop-shadow(0 6px 10px rgba(35, 28, 16, .16));
+}
+.lcard__mode {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .08em;
+  padding: 2px 7px;
+  border-radius: 4px;
+  background: rgba(255, 252, 245, .86);
+  color: var(--ink-2);
+}
+.lcard__cur {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  font-size: 10px;
+  font-weight: 800;
+  padding: 2px 7px;
+  border-radius: 4px;
+  background: var(--orange);
+  color: #fff;
+}
+.lcard b {
+  font-size: 16px;
+  color: var(--ink);
+}
+.lcard p {
+  margin: 4px 0 10px;
+  font-size: 12.5px;
+  color: var(--text-2);
+  line-height: 1.5;
+  flex: 1;
+}
+.lcard__meta {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--brand);
+}
+
+/* High-res Equipment Lightbox */
+.lightbox-body {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 22px;
+  padding: 22px 24px 26px;
+  align-items: center;
+}
+.lightbox-stage {
+  background: radial-gradient(circle at 50% 45%, #fffbf2, #eadec8);
+  border: 1.5px solid var(--line);
+  border-radius: 12px;
+  padding: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 300px;
+}
+.lightbox-stage img {
+  max-width: 100%;
+  max-height: 320px;
+  object-fit: contain;
+}
+.lightbox-specs dl {
+  display: grid;
+  grid-template-columns: 92px 1fr;
+  gap: 8px 10px;
+  margin: 14px 0 0;
+  font-size: 13.5px;
+}
+.lightbox-specs dt {
+  color: var(--muted);
+  font-weight: 700;
+}
+.lightbox-specs dd {
+  margin: 0;
+  color: var(--ink-2);
+  font-weight: 600;
+}
+
+/* ==================== RESPONSIVE BREAKPOINTS ==================== */
+@media (max-width: 1140px) {
+  :root {
+    --guide-w: 372px;
+  }
+  .player { display: none; }
+}
+
+@media (max-width: 920px) {
+  body { overflow: auto; }
+  .app, .app.is-collapsed {
+    display: flex;
+    flex-direction: column;
+    height: auto;
+    min-height: 100dvh;
+  }
+  .sidebar {
+    width: 100%;
+    height: auto;
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    border-right: none;
+    border-bottom: 1px solid rgba(0,0,0,.2);
+  }
+  .sidebar__top { padding: 10px 14px; }
+  .sidebar__toggle, .sidebar__foot, .sidebar__topo, .sb-items { display: none !important; }
+  .sidebar__title { opacity: 1 !important; transform: none !important; }
+  .sidebar__scroll {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 12px 10px;
+    overflow-x: auto;
+    overflow-y: hidden;
+  }
+  .sb-all-btn, .sb-group__head {
+    display: inline-flex;
+    width: auto;
+    height: 36px;
+    padding: 0 12px;
+    margin: 0;
+    border-radius: 99px;
+    background: rgba(255,255,255,.08);
+    border: 1px solid rgba(255,255,255,.12);
+    gap: 6px;
+    flex-shrink: 0;
+  }
+  .sb-group { margin: 0; flex-shrink: 0; }
+  .sb-group.is-cat-active > .sb-group__head {
+    background: var(--orange);
+    border-color: var(--orange);
+    color: #fff;
+  }
+  .sb-icon { width: 18px; height: 18px; color: inherit !important; }
+  .sb-icon svg { width: 16px; height: 16px; }
+  .sb-all-label, .sb-group__title { opacity: 1 !important; pointer-events: auto !important; font-size: 12.5px; letter-spacing: .04em; }
+  .sb-badge { display: none; }
+
+  .stage {
+    height: auto;
+    min-height: calc(100dvh - 96px);
+    display: flex;
+    flex-direction: column;
+    overflow: visible;
+    padding-bottom: 18px;
+  }
+  .brand {
+    position: relative;
+    top: 0;
+    left: 0;
+    padding: 14px 16px 10px;
+  }
+  .brand__shield { width: 48px; height: 50px; flex-basis: 48px; }
+  .brand__text h1 { font-size: 25px; }
+  .status, .player { display: none; }
+
+  .diorama {
+    position: relative;
+    top: auto;
+    left: auto;
+    right: auto;
+    bottom: auto;
+    height: 330px;
+    margin: 0 10px;
+  }
+  .callout__pill { font-size: 11px; padding: 4px 7px; }
+  .callout__pill small { display: none; }
+
+  .lesson-bar {
+    position: relative;
+    height: auto;
+    margin: 6px 0 10px;
+  }
+  .lesson-bar__plate { height: auto; padding: 10px 12px; }
+  .lstep { flex: 0 0 154px; height: 70px; }
+  .lstep__img { width: 44px; height: 44px; flex-basis: 44px; }
+  .nav-btn { height: 70px; width: 44px; }
+
+  .guide {
+    position: relative;
+    top: auto;
+    right: auto;
+    bottom: auto;
+    width: calc(100% - 24px) !important;
+    margin: 0 12px;
+  }
+  .guide__card { max-height: none; }
+  .lightbox-body { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+  <!-- ==================== LEFT FOREST-GREEN NAVIGATION SIDEBAR ==================== -->
+  <aside class="sidebar" aria-label="课程分类导航">
+    <div class="sidebar__top">
+      <button class="sidebar__toggle" id="sbToggle" title="收起/展开侧边栏" aria-label="收起或展开侧边栏">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+      </button>
+      <div class="sidebar__title">
+        <strong>末日求生 101</strong>
+        <span>做饭 · 储能 · 运维保养</span>
+      </div>
+    </div>
+
+    <div class="sidebar__scroll" id="sidebarNav"></div>
+
+    <svg class="sidebar__topo" viewBox="0 0 240 90" fill="none" aria-hidden="true">
+      <path d="M-10 78 C40 52, 95 66, 150 42 C188 26, 215 35, 250 20" stroke="#bec4aa" stroke-width="1.2"/>
+      <path d="M-10 88 C55 68, 110 78, 168 56 C202 43, 224 48, 250 38" stroke="#bec4aa" stroke-width="1.2"/>
+      <polygon points="188,78 197,52 206,78" fill="#bec4aa"/>
+      <polygon points="205,80 216,46 227,80" fill="#bec4aa"/>
+    </svg>
+
+    <div class="sidebar__foot">
+      <div class="sb-foot-row">
+        <span class="sb-globe">六口</span>
+        <div class="sb-foot-note">
+          DJI Power 1000 V2 · 雪峰 GS-600<br>晶科 620W 光伏 · 本田静音发电机
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ==================== RIGHT TOPOGRAPHIC STAGE & FLOATING HUD ==================== -->
+  <main class="stage">
+    <div class="stage__grid"></div>
+    <!-- Subtle Topographic Contour Lines & Camp Pine Trees Background (Backcountry 101 style) -->
+    <svg class="stage__topo" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <g stroke="#dfd3bc" stroke-width="1.35" fill="none">
+        <path d="M-60,150 C140,90 290,210 480,155 C670,100 830,30 1050,95 C1210,142 1340,85 1500,120"/>
+        <path d="M-80,265 C130,205 310,315 530,250 C740,188 890,115 1120,185 C1270,230 1370,195 1520,220"/>
+        <path d="M-50,430 C160,370 280,505 510,460 C735,415 875,295 1115,365 C1285,415 1370,390 1510,420"/>
+        <path d="M-60,610 C150,555 340,685 590,630 C820,580 960,485 1190,555 C1320,595 1410,585 1510,615"/>
+        <path d="M80,820 C270,735 470,810 700,750 C920,692 1100,660 1360,745"/>
+        <ellipse cx="430" cy="430" rx="295" ry="165" stroke-opacity=".55"/>
+        <ellipse cx="430" cy="430" rx="210" ry="112" stroke-opacity=".45"/>
+      </g>
+      <!-- Subtle muted pine silhouettes on terrain edges -->
+      <g fill="#c7ccb4" opacity=".55">
+        <path d="M72,186 l12,-28 l12,28 z M75,171 l9,-21 l9,21 z"/>
+        <path d="M102,202 l10,-23 l10,23 z"/>
+        <path d="M62,642 l14,-32 l14,32 z M66,624 l10,-23 l10,23 z"/>
+        <path d="M96,656 l11,-25 l11,25 z"/>
+        <path d="M815,135 l12,-27 l12,27 z M842,148 l10,-22 l10,22 z"/>
+        <path d="M785,688 l13,-30 l13,30 z M814,698 l10,-23 l10,23 z"/>
+      </g>
+    </svg>
+
+    <!-- Top-Left Brand Emblem -->
+    <header class="brand">
+      <svg class="brand__shield" viewBox="0 0 80 84" fill="none" aria-hidden="true">
+        <path d="M40 4 L72 18 V45 C72 63 58 75 40 80 C22 75 8 63 8 45 V18 L40 4Z" fill="#2c4a37" stroke="#f7f1e3" stroke-width="3"/>
+        <path d="M40 10 L66 22 V44 C66 59 54 69 40 74 C26 69 14 59 14 44 V22 L40 10Z" stroke="#88a68b" stroke-width="1.2" stroke-opacity=".5"/>
+        <polygon points="18,56 35,28 50,56" fill="#f3ecdc"/>
+        <polygon points="35,28 50,56 37,56" fill="#cbbFA8"/>
+        <polygon points="37,56 51,35 64,56" fill="#e5dcc8"/>
+        <path d="M40 45 C44 50 45 55 40 59 C35 55 36 50 40 45Z" fill="#e8692b"/>
+      </svg>
+      <div class="brand__text">
+        <h1>末日求生 <em>101</em></h1>
+        <p>学习 · 练习 · 准备 · 一家六口备灾基线</p>
+      </div>
+    </header>
+
+    <!-- Top-Center Camera & Playback Toolbar -->
+    <div class="player" role="toolbar" aria-label="场景视角与自动演示">
+      <button class="pbtn" onclick="tiltStage(-1)" title="向左微调视角">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+      </button>
+      <button class="pbtn" onclick="tiltStage(0)" title="复位场景视角">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><polygon points="15.5,8.5 13.5,13.5 8.5,15.5 10.5,10.5" fill="#e8692b" stroke="none"/></svg>
+      </button>
+      <button class="pbtn" onclick="tiltStage(1)" title="向右微调视角">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg>
+      </button>
+      <button class="pbtn is-on" id="tagToggleBtn" onclick="toggleTags()" title="显示/隐藏设备引线标签">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><circle cx="7" cy="7" r="1.5" fill="currentColor"/></svg>
+      </button>
+      <div class="player__sep"></div>
+      <button class="pbtn" onclick="restartLesson()" title="回到本课第 1 步">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"/></svg>
+      </button>
+      <button class="pbtn pbtn--play" id="playBtn" onclick="toggleAutoPlay()" title="自动播放步骤">
+        <svg id="playIcon" viewBox="0 0 24 24" fill="currentColor"><polygon points="7,5 19,12 7,19"/></svg>
+      </button>
+      <button class="pbtn" id="speedBtn" onclick="cycleSpeed()" title="切换播放速度">1×</button>
+    </div>
+
+    <!-- Top-Right Course Progress & Gear Catalog Trigger -->
+    <div class="status">
+      <div class="status__course">
+        <div class="status__book">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+        </div>
+        <div class="status__meta">
+          <div class="status__cat" id="statusCat">做饭系统 · 生火做饭</div>
+          <div class="status__bar-row">
+            <div class="status__track"><div class="status__fill" id="statusFill" style="width:20%"></div></div>
+            <span class="status__count" id="statusCount">1/5</span>
+          </div>
+        </div>
+      </div>
+      <button class="status__gear-btn" onclick="go('gear')" title="查看全套真实备灾设备图鉴">
+        <span class="status__badge">🎒</span>
+        <span class="status__credit">
+          <small>实物装备基线</small>
+          <b>9 件核心器材 →</b>
+        </span>
+      </button>
+    </div>
+
+    <!-- Center-Left Photorealistic Equipment Diorama -->
+    <section class="diorama" id="diorama" aria-label="真实备灾设备互动场景">
+      <div class="diorama__canvas" id="dioramaCanvas"></div>
+      <div class="stage-hud" id="stageHud"></div>
+    </section>
+
+    <!-- Right Floating 3-Tab Guide Card -->
+    <aside class="guide" id="guidePanel" aria-label="课程步骤与设备详解">
+      <div class="tabs" id="guideTabs"></div>
+      <div class="guide__card" id="guideCard"></div>
+    </aside>
+
+    <!-- Bottom Stepped Stage Carousel -->
+    <footer class="lesson-bar" aria-label="课程步骤切换栏">
+      <div class="lesson-bar__tab-row">
+        <button class="lesson-picker" onclick="openAllLessons()">
+          <span id="pickerIcon">🔥</span>
+          <span>当前课程：<span class="lesson-picker__cat" id="pickerTitle">生火做饭</span></span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+      </div>
+      <div class="lesson-bar__plate">
+        <div class="lesson-cards" id="lessonCards"></div>
+        <div class="lesson-nav">
+          <button class="nav-btn" id="prevBtn" onclick="prevStep()" title="上一步">‹</button>
+          <button class="nav-btn nav-btn--primary" id="nextBtn" onclick="nextStep()" title="下一步">›</button>
+        </div>
+      </div>
+    </footer>
+  </main>
 </div>
+
+<!-- ==================== ALL LESSONS MODAL ==================== -->
+<dialog class="modal" id="lessonsModal">
+  <div class="modal__head">
+    <div>
+      <h3>全部备灾课程 · ALL LESSONS</h3>
+      <p>共 10 个互动单元 · 涵盖做饭、储能、运维保养手册与实物装备图鉴</p>
+    </div>
+    <button class="modal__close" onclick="lessonsModal.close()" aria-label="关闭">✕</button>
+  </div>
+  <div class="modal__filters" id="modalFilters"></div>
+  <div class="modal__grid" id="modalGrid"></div>
+</dialog>
+
+<!-- ==================== EQUIPMENT HIGH-RES LIGHTBOX MODAL ==================== -->
+<dialog class="modal" id="gearModal">
+  <div class="modal__head">
+    <div>
+      <h3 id="gmTitle">设备详情</h3>
+      <p id="gmSub">实物照片与关键备灾技术参数</p>
+    </div>
+    <button class="modal__close" onclick="gearModal.close()" aria-label="关闭">✕</button>
+  </div>
+  <div class="lightbox-body" id="gmBody"></div>
+</dialog>
+
 <script>
-const L=[
-{id:'power',tag:'备电',icon:'🔋',bg:'#f7e3b8',t:'备电选型',d:'1 度电 + 发电机，够一家六口吗？',steps:[
-['先认清现实','能保命，不够过日子。1 度电可用约 0.85 度（放电保护+逆变损耗+自耗电），管照明、通讯、冰箱；管不了空调和做饭。'],
-['关键限制','DJI Power 1000 V2 没有太阳能输入口，全靠配件：转接模块 ¥399 但 Voc<30V、总上限 400W，只能接 12V 小板；1.8kW 快充器 MC4 12–60V/20A/1200W，才能接 600W 大板，还兼车充。'],
-['推荐方案','1.8kW 快充器 ¥1,599 + 晶科 620W TOPCon 双面双玻 ¥680 = ¥2,279。晴天约 2 小时充满，日发电 2.5–3 度。'],
-['降本方案','转接模块 ¥399 + 两块 200W 12V 板 ≈ ¥1,000。充电上限 400W，充满约 3.5 小时，日发电 1.5–2 度。扩容要推倒重来，是它唯一的坑。'],
-['发电机定位','主力但有硬伤：油耗、噪音暴露、一氧化碳。定位阴雨补电 + 冰箱抢救，汽油加稳定剂存 20–40 升，半年轮换。']]},
-{id:'calc',tag:'互动计算',icon:'🧮',bg:'#cfe3c8',t:'用电账计算器',d:'点选负载，看 0.85 度电能撑多久。',calc:'power'},
-{id:'panel',tag:'太阳能',icon:'☀️',bg:'#fbe7ae',t:'太阳能板选型',d:'600W 硬板，品牌比效率重要。',steps:[
-['品牌格局','2026 年全球出货：晶科、隆基并列第一，天合、晶澳并列第三，合计占 58%。备灾选板看质保主体还在不在、A 级品比例——这四家 25 年功率质保。'],
-['四家怎么选','晶科 Tiger Neo 性价比最高；隆基 Hi-MO X10（BC，650W，24.8%）面积紧选它；天合 Vertex N 单玻轻量；晶澳 DeepBlue 渠道最好找。'],
-['技术路线','TOPCon 主流成本低；BC 单位面积功率高但每瓦贵；HJT 温度系数好但成本高。家用备灾 TOPCon 足够。'],
-['电压账','620W 板 Voc 约 49–50V < 快充器 60V 上限 ✓；冬天低温 Voc 涨到约 55V 仍安全；绝不能串联第二块（电压翻倍超压），扩容只能并联。'],
-['安装','板约 2.38×1.13m、27–32kg，先量阳台做防风固定。离网只给户外电源充电、不并网，合规风险最低。低价板查序列号、A 级品、质保主体。']]},
-{id:'fire',tag:'生火做饭',icon:'🔥',bg:'#f6cfae',t:'生火做饭',d:'气管热：GS-600 卡式炉上场。',steps:[
-['分工原则','电管信息和光（照明、通讯、冰箱），气管热（做饭、烧水、取暖）。拿电池烧水是暴殄天物。'],
-['你的炉子','Snow Peak GS-600：2.4kW，耗气 178g/h，重 1.4kg，瓶状折叠，适用锅径 14–30cm。'],
-['一罐能用多久','220g 卡式罐 = 2.8 度热能，炉效 50–60%，进锅约 1.5 度。六口人一天做饭烧水约 1.1 度，一罐约撑 1.5 天。'],
-['省气技巧','盖锅盖省 30%、先泡米再煮、烧水存保温壶、菜切小块快炒。省着用一罐能到 2 天出头。'],
-['怕冷对策','纯丁烷沸点 −0.5°C，低温火力弱。气罐放室内保温，用前手捂或温水泡（别用热水烫）。使用保持通风，防一氧化碳。']]},
-{id:'gas',tag:'互动计算',icon:'🛢️',bg:'#d8e6f0',t:'气罐备量计算',d:'拖动天数，算要囤多少罐。',calc:'gas'},
-{id:'vs',tag:'对比',icon:'⚖️',bg:'#e8dcc8',t:'气 vs 电做饭',d:'为什么做饭永远选气？',steps:[
-['能量密度','一罐 220g 丁烷 0.3kg = 2.8 度热能；1 度电的户外电源约 12kg。同重量，气带的能量是电池的几十倍。'],
-['末日成本','卡式罐 ¥5–8/罐，每度热能约 ¥2.1；发电机发电一度约 ¥3–5。按末日真实成本，气最便宜。'],
-['稳定性','气不依赖天气、不依赖电子设备，点火就着。太阳能阴天打折，发电机怕坏怕没油，电池怕冷怕老化。'],
-['两条腿走路','气罐是消耗品，用完就没；太阳能无限续。20 罐气 + 太阳能板，长短结合最稳。']]},
-{id:'life',tag:'寿命',icon:'⏳',bg:'#dcd2ea',t:'能稳定运行多少年',d:'系统寿命由最短板决定。',steps:[
-['太阳能板 25 年+','年衰减约 0.4%，25 年后还有约 90% 功率。风险不是衰减，是台风、冰雹、接线盒进水——安装固定比品牌重要。'],
-['电池约 10 年','磷酸铁锂约 4000 次循环，日历老化每年 1–2%。10 年后不是报废，是 1 度电慢慢变 0.7 度。'],
-['电子配件 5–10 年','逆变器、快充器、BMS 的电容风扇最脆弱。放室内阴凉处，别阳台暴晒。'],
-['发电机 15 年+','本体耐造，化油器堵、汽油变质才是常态故障。定期启动 + 汽油轮换，它能陪你很久。'],
-['结论','系统稳定运行 8–10 年。¥2,279 摊到 10 年，一年约 ¥228 的保险费。']]},
-{id:'care',tag:'运维',icon:'🛠️',bg:'#cfe0d4',t:'运维保养手册',d:'每月、每季、半年、每年。',steps:[
-['每月','查电源电量，保持 50–80% 存放，别长期满电或空电。'],
-['每 3 个月','电源完整充放一次；发电机启动跑 15 分钟；GS-600 点火试烧，查密封圈。'],
-['每半年','汽油轮换（加稳定剂）；板面清洁、查固定件；气罐查罐身日期和余量（称重法）。'],
-['每年','全系统演练：模拟停电一天，六口人真吃真住。演练暴露的问题，比清单有用。'],
-['气罐存放','阴凉干燥、远离热源，别放阳台暴晒。保质期看罐身，轮换使用保持新鲜库存。']]},
-{id:'order',tag:'优先级',icon:'🧭',bg:'#f3d9c8',t:'用电优先级',d:'电不够时，先保什么？',steps:[
-['① 冰箱','保食物和药品。开门次数压到最低，温度别调太低。'],
-['② 照明 + 通讯','LED 灯、手机、路由器。信息就是安全感，也是求救通道。'],
-['③ 做饭烧水','交给气炉，不占电。电饭煲一顿饭约 0.5 度，末日里太奢侈。'],
-['④ 取暖制冷','电供不起。靠衣物被褥保温、全家挤一间小屋、室内搭帐篷。']]}];
-const GROUPS=[['储能',['power','calc','panel','order','life']],['做饭',['fire','gas','vs']],['运维保养手册',['care']]];
-const byId=id=>L.find(l=>l.id===id);
-let cur='power',step=0;const done=new Set();
-const nav=document.getElementById('nav'),main=document.getElementById('main');
-function renderNav(){nav.innerHTML=GROUPS.map(([g,ids])=>`<div class="group">${g}</div>`+ids.map(id=>{const l=byId(id);
- return `<button class="navitem ${id===cur?'on':''}" onclick="go('${id}')"><span class="ic" style="background:${l.bg}">${l.icon}</span><span><b>${l.t}</b><small>${l.calc?'互动工具':l.steps.length+' 步'} · ${l.tag}</small></span>${done.has(id)?'<span class="done">✓</span>':''}</button>`}).join('')).join('')}
-function go(id){cur=id;step=0;renderNav();render();window.scrollTo({top:0,behavior:'smooth'})}
-function scene(l){return `<div class="scene" style="background:${l.bg}"><div class="big-ic">${l.icon}</div>
-<svg viewBox="0 0 640 120" role="img" aria-label="营地场景"><polygon points="320,8 610,92 320,112 30,92" fill="#a8c69a"/><polygon points="320,8 610,92 320,112" fill="#8fb57f"/>
-<polygon points="255,86 320,34 385,86" fill="#e07a3f"/><polygon points="320,34 385,86 320,86" fill="#c95f2a"/><polygon points="302,86 320,60 338,86" fill="#5b3a22"/>
-<polygon points="110,88 132,44 154,88" fill="#4c7c4c"/><polygon points="486,88 506,48 526,88" fill="#4c7c4c"/>
-<circle cx="440" cy="90" r="10" fill="#f2c14e"/><circle cx="440" cy="84" r="6" fill="#e07a3f"/></svg></div>`}
-function head(l){return `<span class="tag">${l.tag}</span><h2>${l.t}</h2><p class="lede">${l.d}</p>${scene(l)}`}
-function render(){const l=byId(cur);
- if(l.calc==='power'){main.innerHTML=head(l)+`<div class="panel"><h3>点选今天要用的负载</h3><p>可用电量按 <b>0.85 度</b>算（1024Wh 打三层折：放电保护、逆变损耗、自耗电）。</p>`+
-  [['冰箱（一天）',0.9],['LED 照明一晚',0.08],['路由器一天',0.12],['6 部手机充电',0.09],['电饭煲一顿饭',0.5],['空调 1 小时',1.1],['烧一壶水（电）',0.12]].map(([n,w],j)=>
-  `<label class="load"><span><input type="checkbox" class="ld" value="${w}" ${j<3?'checked':''}> ${n}</span><b>${w} 度</b></label>`).join('')+
-  `<p>合计 <span class="big" id="tot"></span> 度 · <span id="verdict"></span></p><p class="mut">超了就靠太阳能板日发电 2.5–3 度补，或发电机抢救冰箱。做饭交给气炉，不占电。</p></div>`;
-  const upd=()=>{const s=[...document.querySelectorAll('.ld:checked')].reduce((a,c)=>a+ +c.value,0);
-   tot.textContent=s.toFixed(2);verdict.textContent=s<=0.85?'✅ 一块电池撑得住':'⚠️ 超出 0.85 度，需要当天充电补给'};
-  document.querySelectorAll('.ld').forEach(c=>c.onchange=upd);upd();return}
- if(l.calc==='gas'){main.innerHTML=head(l)+`<div class="panel"><h3>想撑多少天？</h3><p>一罐 220g 卡式罐约撑 1.5 天（六口人两顿饭+烧水，GS-600）。拖动天数：</p>
-  <input type="range" id="days" min="3" max="90" value="30"><p><span class="big" id="d">30</span> 天 → 备 <span class="big" id="cans">20</span> 罐，约 ¥<span id="cost">120</span></p>
-  <p class="mut">卡式罐 ¥5–8/罐。20 罐约一箱啤酒大小，阴凉干燥存放，轮换使用。纯丁烷怕冷，冬天放室内保温。</p></div>`;
-  days.oninput=()=>{d.textContent=days.value;const c=Math.ceil(days.value/1.5);cans.textContent=c;cost.textContent=c*6};return}
- const s=l.steps[step],last=step===l.steps.length-1;
- main.innerHTML=head(l)+`<div class="panel"><span class="tag">第 ${step+1} / ${l.steps.length} 步</span><h3 style="margin-top:12px">${s[0]}</h3><p>${s[1]}</p>
- <div class="bar"><i style="width:${(step+1)/l.steps.length*100}%"></i></div>
- <div class="row"><button class="btn ghost" ${step?'':'disabled'} onclick="step--;render()">← 上一步</button>
- ${last?`<button class="btn" onclick="finish()">完成 ✓</button>`:`<button class="btn" onclick="step++;render()">下一步 →</button>`}</div></div>`}
-function finish(){done.add(cur);const ids=GROUPS.flatMap(g=>g[1]);const nx=ids[ids.indexOf(cur)+1];
- if(nx)go(nx);else{renderNav();main.innerHTML=`<span class="tag">全部完成</span><h2>🎉 九门课学完了</h2><p class="lede">电管信息和光，气管热。装备齐了，剩下的就是每年演练一次。</p>`+scene(byId('care'))}}
-renderNav();render();
-</script></body></html>
+/* ==================== REALISTIC HARDWARE ASSET CATALOG ==================== */
+const GEAR = {
+  powerStation: {
+    id: 'powerStation',
+    name: 'DJI Power 1000 V2 户外电源',
+    short: 'DJI POWER 1000 V2',
+    sub: '1024Wh · 可用约0.85度',
+    img: 'assets/power-station.webp',
+    badge: '核心储能',
+    price: '基线已有（约 ¥3,499）',
+    specs: '磷酸铁锂 1024Wh（约 4000 次循环）｜稳定输出 2600W｜4 个国标五孔 AC + 双 140W USB-C + SDC 拓展口｜重约 14.2kg',
+    role: '管照明、通讯、路由器与冰箱短时续命；无内置 MC4 光伏口，需搭配 1.8kW 快充器或 MPPT 转接模块。'
+  },
+  stove: {
+    id: 'stove',
+    name: 'Snow Peak 雪峰 GS-600 卡式气炉',
+    short: '雪峰 GS-600 气炉',
+    sub: '2.4kW · 耗气 178g/h',
+    img: 'assets/snowpeak-gs600.webp',
+    badge: '主力做饭',
+    price: '基线已有（约 ¥799）',
+    specs: 'HOME & CAMP Burner GS-600｜火力 2.4kW (2100kcal/h)｜瓶状折叠收纳重 1.4kg｜适用锅径 14–30cm',
+    role: '末日“气管热”核心：点火即着、不占宝贵电池电量，折叠后仅保温瓶大小，展开四脚大炉架稳托家庭汤锅。'
+  },
+  solarPanel: {
+    id: 'solarPanel',
+    name: '晶科 Tiger Neo 620W TOPCon 双玻太阳能板',
+    short: '晶科 620W 太阳能板',
+    sub: 'Voc ≈ 49.5V · 晴天日发2.5-3度',
+    img: 'assets/solar-panel.webp',
+    badge: '无限续电',
+    price: '京东实查约 ¥680',
+    specs: 'N 型 TOPCon 单晶硅双面双玻｜开路电压 Voc 49–50V（寒冬约 55V < 60V 上限）｜尺寸 2.38×1.13m｜重 27–32kg｜25 年功率质保',
+    role: '配合 1.8kW 快充器晴天约 2 小时充满 1 度电，日发电 2.5–3 度，让备灾系统从“撑几天”升级为“长期自持”。'
+  },
+  fastCharger: {
+    id: 'fastCharger',
+    name: 'DJI 1.8kW 太阳能/行车超快充模块',
+    short: '1.8kW 太阳能超快充',
+    sub: 'MC4 12-60V · 光伏上限1200W',
+    img: 'assets/fast-charger.webp',
+    badge: '关键桥梁',
+    price: '京东实查 ¥1,599',
+    specs: 'MC4 光伏输入 12–60V / 20A / 最高 1200W｜同时兼容汽车发电机行车快充｜铸铝散热鳍片 + SDC 高流接口',
+    role: '打通 620W 工业大板与 DJI Power 1000 V2 的唯一正道配件（¥399 小转接模块限 30V 接不了大板）。'
+  },
+  generator: {
+    id: 'generator',
+    name: '本田静音变频汽油发电机 + 20L 储油桶',
+    short: '本田静音汽油发电机',
+    sub: '阴雨补电 · 冰箱抢救主力',
+    img: 'assets/generator.webp',
+    badge: '阴雨兜底',
+    price: '基线已有 + 燃油稳定剂',
+    specs: '静音变频汽油发电｜发电成本约 ¥3–5/度｜建议加燃油稳定剂常备 20–40L 汽油（每半年轮换一次）',
+    role: '连续阴雨台风天补电与抢救冰箱冻肉的硬核兜底，但严禁室内使用（防一氧化碳中毒）且需注意噪音暴露。'
+  },
+  canisters: {
+    id: 'canisters',
+    name: '220g 丁烷卡式气罐与备灾周转箱',
+    short: '220g 丁烷卡式气罐箱',
+    sub: '2.8度热/罐 · 20罐撑30天',
+    img: 'assets/gas-canisters.webp',
+    badge: '高密热源',
+    price: '¥5–8 / 罐（20罐约 ¥120）',
+    specs: '标准 220g 丁烷长罐（毛重约 315g，空罐约 95g）｜单罐热值约 2.8kWh｜20 罐仅一箱啤酒体积',
+    role: '能量密度碾压锂电池几十倍；六口人做饭烧水一罐可撑 1.5–2 天，阴凉避光轮换囤放即可。'
+  },
+  cookware: {
+    id: 'cookware',
+    name: '304 不锈钢带盖汤锅 + 真空保温壶套组',
+    short: '带盖汤锅 + 保温水壶',
+    sub: '盖盖省气30% · 余热焖熟',
+    img: 'assets/cookware.webp',
+    badge: '省气倍增器',
+    price: '家用常备炊具',
+    specs: '双耳厚底 304 不锈钢汤锅（贴合 GS-600 14–30cm 炉架）+ 户外烧水壶 + 大容量不锈钢真空保温瓶',
+    role: '烧开即灌保温壶、泡米焖煮、全程盖锅盖可省气 30% 以上，把一罐气从 1.5 天延长到 2 天出头。'
+  },
+  homeLoads: {
+    id: 'homeLoads',
+    name: '六口之家保命负载组（冰箱/LED灯/路由/手机）',
+    short: '冰箱 + 照明 + 通讯负载',
+    sub: '电管信息和光 · 严控大功率',
+    img: 'assets/home-loads.webp',
+    badge: '保命负载',
+    price: '0.85度可用电精打细算',
+    specs: '双门冰箱约 0.9 度/天｜LED 照明一晚 0.08 度｜路由器一天 0.12 度｜6 部手机充电 0.09 度',
+    role: '停电先保冰箱食物药品、夜间安全照明与全家通讯求救通道；绝不拿电池烧水或开电饭煲。'
+  },
+  maintKit: {
+    id: 'maintKit',
+    name: '备灾运维保养工具组（电子秤/万用表/密封圈）',
+    short: '运维检测保养工具组',
+    sub: '称重查余气 · 季度试机点检',
+    img: 'assets/maintenance-kit.webp',
+    badge: '长效运维',
+    price: '系统稳定运行 8–10 年保障',
+    specs: '克重电子秤（315g 满罐称重法查余气）｜数字万用表（测开路电压 Voc）｜光伏软毛刷 + 备用气炉 O 型密封圈',
+    role: '备灾最怕“用时方恨坏”：靠月度查电量、季度试机点火、半年换油清灰、年度全真停电演练守住底线。'
+  }
+};
+
+/* ==================== CATEGORIES & LESSONS (COOKING / STORAGE / MAINTENANCE) ==================== */
+const CATEGORIES = [
+  {
+    id: 'cooking',
+    name: '做饭',
+    full: '做饭 · 生火与气罐',
+    en: 'COOKING & FUEL',
+    color: '#f3dcc7',
+    icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2c1.5 3.5 4 5.5 4 9a4 4 0 1 1-8 0c0-2 1-3.8 2-5.5 0 2 1.5 2.5 2 1.5 0-1.8 0-3.5 0-5z"/><path d="M5 20h14M7 17h10"/></svg>`,
+    lessons: ['fire', 'gas', 'vs']
+  },
+  {
+    id: 'storage',
+    name: '储能',
+    full: '储能 · 备电与光伏',
+    en: 'POWER & SOLAR',
+    color: '#dce8d5',
+    icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="18" height="10" rx="2"/><line x1="22" y1="11" x2="22" y2="13"/><polygon points="11,9 8,13 11,13 10,15 14,11 11,11" fill="currentColor" stroke="none"/></svg>`,
+    lessons: ['power', 'calc', 'panel', 'order']
+  },
+  {
+    id: 'maint',
+    name: '运维保养手册',
+    full: '运维保养手册',
+    en: 'MAINTENANCE',
+    color: '#d9e4e8',
+    icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>`,
+    lessons: ['care', 'life']
+  },
+  {
+    id: 'catalog',
+    name: '装备图鉴',
+    full: '实物装备图鉴',
+    en: 'GEAR SHOWCASE',
+    color: '#e8DFce',
+    icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="7" width="16" height="14" rx="2"/><path d="M9 7V5a3 3 0 0 1 6 0v2"/><line x1="4" y1="12" x2="20" y2="12"/></svg>`,
+    lessons: ['gear']
+  }
+];
+
+const LESSONS = [
+  /* -------------------- 1. 做饭：生火做饭 -------------------- */
+  {
+    id: 'fire',
+    cat: 'cooking',
+    tag: '生火做饭',
+    emoji: '🔥',
+    heroImg: 'assets/snowpeak-gs600.webp',
+    t: '生火做饭：雪峰 GS-600 上场',
+    d: '电管信息和光，气管热——一家六口断电不断热饭的黄金法则。',
+    hud: [['主力炉具', 'Snow Peak GS-600 (2.4kW)'], ['单罐续航', '约 1.5–2 天 (六口人)'], ['热效率', '进锅约 1.5 度热能/罐']],
+    explain: [
+      '在极端停电场景下，最昂贵的错误就是“拿锂电池去烧水做饭”。一顿电饭煲耗电约 0.5 度，直接吃掉 1 度电户外电源近六成可用电量；而一罐仅 6 元钱的 220g 丁烷气罐本身就蕴含 2.8 度热能。',
+      'Snow Peak GS-600 卡式炉折叠后仅保温瓶大小，展开后四脚大直径炉架可稳稳托住 14–30cm 的家庭大汤锅，2.4kW 火力足以支撑一家六口一日两顿热饭加饮用热水。'
+    ],
+    gearIds: ['stove', 'canisters', 'cookware', 'powerStation'],
+    tips: [
+      '严禁并排双炉架一口超大铁盘，防止辐射热烘烤气罐仓引发过压跳脱或爆炸。',
+      '冬天纯丁烷在 0°C 以下气化变弱：气罐存放在室内温暖处，用前手捂或 30°C 温水泡底，严禁开水烫或火烤。',
+      '室内用气炉必须留窗缝通风，建议旁边挂一个电池款一氧化碳报警器。',
+      '每次装罐听到“咔哒”磁吸/卡扣到位声后先闻有无漏气、看火焰是否纯蓝稳定。'
+    ],
+    props: [
+      { gear: 'stove', x: 50, y: 57, w: 39, dx: 0, dy: -46, align: 'center' },
+      { gear: 'cookware', x: 79, y: 34, w: 27, dx: -16, dy: -42, align: 'right' },
+      { gear: 'canisters', x: 20, y: 63, w: 28, dx: -8, dy: 44, align: 'left' },
+      { gear: 'powerStation', x: 23, y: 27, w: 24, dx: 0, dy: -42, align: 'left' }
+    ],
+    links: [[21, 62, 47, 55, true], [47, 55, 76, 38, true]],
+    steps: [
+      ['分工原则：电管光，气管热', '电管信息和光（照明、通讯、冰箱），气管热（做饭、烧水、取暖）。拿宝贵的电池去烧水做饭是暴殄天物，热能一律交给卡式气炉。', 'stove', ['电 → 照明/通讯/冰箱', '气 → 做饭/烧水']],
+      ['你的炉子：雪峰 GS-600', 'Snow Peak GS-600 额定火力 2.4kW，满功率耗气 178g/h，自重 1.4kg。瓶状一体折叠收纳不占地，展开四脚支点低稳，适配 14–30cm 家用汤锅。', 'stove', ['功率 2.4kW', '耗气 178g/h', '适用锅径 14–30cm']],
+      ['一罐气能撑多久？', '一罐 220g 卡式丁烷罐 = 2.8 度总热能；扣除炉头热效率 50–60%，真正进锅约 1.5 度净热能。一家六口一天两顿饭加烧水约需 1.1 度，一罐可撑约 1.5 天。', 'canisters', ['220g = 2.8度热能', '进锅约 1.5度', '六口人 ≈ 1.5天/罐']],
+      ['省气实战四招', '① 全程盖锅盖立省 30%；② 大米提前冷水泡 30 分钟再煮，沸腾后关小火焖熟；③ 水一次烧开立刻灌入真空保温壶；④ 食材切小丁快熟。省着用一罐可破 2 天。', 'cookware', ['盖盖省 30%', '泡米焖熟', '开水进保温壶']],
+      ['低温怕冷对策与通风', '纯丁烷沸点 −0.5°C，寒冬火力会变软。气罐平时放室内被窝旁或衣柜保温，用前手捂或温水泡（绝不能拿沸水烫）。室内点火务必留通风缝防一氧化碳。', 'canisters', ['丁烷沸点 -0.5°C', '温水回温禁沸水', '保持室内微通风']]
+    ]
+  },
+
+  /* -------------------- 2. 做饭：气罐备量互动计算 -------------------- */
+  {
+    id: 'gas',
+    cat: 'cooking',
+    tag: '互动计算',
+    emoji: '🛢️',
+    calc: 'gas',
+    heroImg: 'assets/gas-canisters.webp',
+    t: '气罐备量计算器',
+    d: '拖动想撑的天数与季节工况，实时换算六口之家要囤多少罐气、占多大地方。',
+    hud: [['换算基准', '220g 丁烷罐 · 六口人两餐+烧水'], ['体积参考', '20 罐 ≈ 一箱啤酒大小'], ['单价区间', '¥5–8 / 罐']],
+    explain: [
+      '备灾囤气不是越多越好，而要平衡“安全存放体积”与“断供周期”。对六口之家而言，常温下 20 罐 220g 卡式气罐（约一箱啤酒大小，成本仅 120 元左右）就能稳稳覆盖整整一个月的熟食与热水。',
+      '若所在地区冬季室温低于 5°C，残液气化率下降加上热汤需求增加，建议按 1.25 倍安全冗余备货，或混备几罐异丁烷低温气罐。'
+    ],
+    gearIds: ['canisters', 'stove', 'cookware', 'maintKit'],
+    tips: [
+      '卡式气罐保质期通常 3–5 年，整箱收纳在室内阴凉干燥柜底，绝对不要放封闭阳台暴晒（超过 40°C 有高压风险）。',
+      '日常家庭吃火锅就从备灾箱最老的一批拿，每年自然轮换更新库存。',
+      '半旧气罐用厨房电子秤一称即知余量：满罐约 315g，空皮约 95g，差值就是剩余液态丁烷克数。'
+    ],
+    props: [
+      { gear: 'canisters', x: 33, y: 54, w: 40, dx: 0, dy: -48, align: 'center' },
+      { gear: 'stove', x: 74, y: 62, w: 31, dx: 0, dy: 44, align: 'right' },
+      { gear: 'maintKit', x: 72, y: 26, w: 25, dx: -10, dy: -40, align: 'right' }
+    ],
+    links: [[35, 54, 73, 60, true]]
+  },
+
+  /* -------------------- 3. 做饭：气 vs 电做饭 -------------------- */
+  {
+    id: 'vs',
+    cat: 'cooking',
+    tag: '深度对比',
+    emoji: '⚖️',
+    heroImg: 'assets/cookware.webp',
+    t: '气 vs 电做饭：为什么永远选气？',
+    d: '从能量密度、末日真实度电成本到全天候可靠性，算清热能账。',
+    hud: [['气罐重量比', '0.3kg 气罐 = 2.8 度热'], ['电源重量比', '14.2kg 电池 = 0.85 度电'], ['黄金组合', '20 罐气 + 620W 太阳能板']],
+    explain: [
+      '化学燃料（丁烷/丙烷）在产生“热”这件事上对锂电池是降维打击：0.3 公斤的一罐气拥有 2.8 度热能，而 14.2 公斤的磷酸铁锂户外电源扣掉损耗只有 0.85 度电。',
+      '但气罐是不可再生消耗品，用完一罐少一罐；太阳能板则是每天早上太阳升起就自动续命的无限能源。两者一短一长、一热一电，才是无死角闭环。'
+    ],
+    gearIds: ['canisters', 'stove', 'powerStation', 'solarPanel'],
+    tips: [
+      '如果连续大晴天太阳能下午就已经把 1 度电充满、电量溢出白白浪费时，才可以拿富余光伏电接小功率电煮锅省一顿气。',
+      '千万别为了电磁炉去买更大容量的重型户外电源——多花几千块不如多备两箱气罐实在。',
+      '长短结合口诀：前 30 天靠 20 罐气稳稳开火，长期照明通讯靠 620W 光伏无限续杯。'
+    ],
+    props: [
+      { gear: 'canisters', x: 22, y: 58, w: 29, dx: 0, dy: 44, align: 'left' },
+      { gear: 'stove', x: 49, y: 63, w: 29, dx: 0, dy: 44, align: 'center' },
+      { gear: 'powerStation', x: 77, y: 56, w: 28, dx: 0, dy: -44, align: 'right' },
+      { gear: 'solarPanel', x: 48, y: 25, w: 27, dx: 0, dy: -42, align: 'center' }
+    ],
+    links: [[25, 58, 50, 63, true], [52, 26, 75, 56, false]],
+    steps: [
+      ['能量密度悬殊几十倍', '一罐 220g 丁烷连铁皮仅 0.3kg = 2.8 度热能；1 度电的 DJI Power 1000 V2 重达 14.2kg 且可用仅 0.85 度。同等重量下，气携带的能量是电池的几十倍。', 'canisters', ['0.3kg 气 = 2.8度热', '14.2kg 电 = 0.85度电']],
+      ['末日真实热能成本', '卡式气罐 ¥5–8/罐，折合每度热能约 ¥2.1；汽油发电机发一度电油钱加折旧约 ¥3–5；锂电池循环折旧更高。按末日真实成本算，气最便宜。', 'powerStation', ['气：¥2.1 / 度热', '油机：¥3–5 / 度电']],
+      ['全天候抗风险稳定性', '气炉不依赖天气、不依赖复杂逆变电路，机械旋钮一点就着。太阳能阴雨天打折，发电机怕化油器堵和没油，锂电池怕严寒与老化。', 'stove', ['纯机械点火高可靠', '不受阴雨天气限制']],
+      ['两条腿走路才最稳', '气罐唯一短板是消耗品，用完就没；而太阳能板只要有光就能无限续命。囤 20 罐气 + 一块 620W 太阳能板，长短结合最稳妥。', 'solarPanel', ['气罐保近期热食', '光伏保长期不断电']]
+    ]
+  },
+
+  /* -------------------- 4. 储能：备电选型 -------------------- */
+  {
+    id: 'power',
+    cat: 'storage',
+    tag: '备电核心',
+    emoji: '🔋',
+    heroImg: 'assets/power-station.webp',
+    t: '备电选型：1 度电 + 发电机够吗？',
+    d: '拆解 DJI Power 1000 V2 的真实可用电量、光伏接口限制与 ¥2,279 最优补能方案。',
+    hud: [['户外电源', '1024Wh → 实得约 0.85 度'], ['推荐补能', '1.8kW 快充 + 620W 大板 = ¥2,279'], ['晴天回血', '约 2 小时充满 · 日发 2.5-3 度']],
+    explain: [
+      '标称 1024Wh（1 度电）的户外电源，扣掉 BMS 底层放电保护（约留 5–8%）、AC 逆变效率损耗（约 8–10%）以及待机自耗电后，真正能送到电器插头上的净电量约为 0.85 度。',
+      'DJI Power 1000 V2 机身没有原生 MC4 太阳能直插口，必须通过 SDC 配件转接。选对 1.8kW 超快充（支持 12–60V/1200W）一步到位接 620W 工业标准光伏板，比买 30V 小转接模块划算且无需推倒重来。'
+    ],
+    gearIds: ['powerStation', 'fastCharger', 'solarPanel', 'generator'],
+    tips: [
+      '不用 AC 交流电时务必随手关掉电源上的 AC 逆变开关！空载开着逆变器一晚上就会白白偷走 10%–15% 电量。',
+      '手机、平板、LED 灯尽量直接插电源正面的 USB-C / USB-A 直流口，绕开 220V 逆变损耗能多挤出 10% 续航。',
+      '汽油发电机严禁在阳台内侧、楼道或地下室启动，尾气一氧化碳无色无味极易致命。'
+    ],
+    props: [
+      { gear: 'powerStation', x: 51, y: 55, w: 34, dx: 0, dy: -48, align: 'center' },
+      { gear: 'fastCharger', x: 23, y: 65, w: 25, dx: 0, dy: 42, align: 'left' },
+      { gear: 'solarPanel', x: 25, y: 27, w: 31, dx: 0, dy: -42, align: 'left' },
+      { gear: 'generator', x: 80, y: 44, w: 28, dx: -10, dy: -44, align: 'right' }
+    ],
+    links: [[25, 27, 25, 63, false], [25, 63, 50, 56, false], [78, 45, 50, 56, true]],
+    steps: [
+      ['先认清现实：0.85 度电保命账', '能保命，不够挥霍过日子。1024Wh 扣掉放电保护 + 逆变损耗 + 待机自耗电，实际可用约 0.85 度：管得住照明、通讯、冰箱短时续命；管不了空调和电做饭。', 'powerStation', ['标称 1024Wh', '可用约 0.85 度', '禁带空调/电饭煲']],
+      ['关键限制：必须靠配件接光伏', 'DJI Power 1000 V2 机身没有原生太阳能口：¥399 转接模块限制 Voc < 30V、总上限 400W，只能接昂贵的 12V 小板；唯有 1.8kW 超快充支持 MC4 12–60V/20A/1200W，才能接 600W 级工业大板，还兼顾行车快充。', 'fastCharger', ['¥399 模块限 <30V/400W', '1.8kW 快充支持 12–60V/1200W']],
+      ['一步到位推荐方案（¥2,279）', 'DJI 1.8kW 超快充 ¥1,599 + 晶科 620W TOPCon 双面双玻板 ¥680 = ¥2,279。晴天正午约 2 小时即可充满主机，全天发电 2.5–3 度，边充边带冰箱完全够用。', 'solarPanel', ['总投入 ¥2,279', '晴天 ~2h 充满', '日发电 2.5–3 度']],
+      ['千元降本方案与扩容大坑', '转接模块 ¥399 + 两块 200W 12V 小板 ≈ ¥1,000。充电上限卡死 400W，充满约 3.5 小时，日发电 1.5–2 度。以后想换便宜大板必须连模块一起重买，是它唯一的坑。', 'fastCharger', ['预算 ≈ ¥1,000', '上限 400W', '后期扩容需推倒重来']],
+      ['汽油发电机的准确定位', '本田发电机功率猛但有三大硬伤：耗油、噪音暴露目标、一氧化碳风险。应定位为“连阴雨补电 + 冰箱升温抢救”，常备 20–40 升加了稳定剂的汽油，每半年轮换。', 'generator', ['定位：阴雨补电+救冰箱', '储油 20–40L 加稳定剂']]
+    ]
+  },
+
+  /* -------------------- 5. 储能：用电账互动计算器 -------------------- */
+  {
+    id: 'calc',
+    cat: 'storage',
+    tag: '互动计算',
+    emoji: '🧮',
+    calc: 'power',
+    heroImg: 'assets/home-loads.webp',
+    t: '用电账互动计算器',
+    d: '勾选今天要开的家庭电器，直观检验 0.85 度净可用电能不能撑过 24 小时。',
+    hud: [['电池净可用', '0.85 度 (DJI Power 1000 V2)'], ['光伏日补给', '晴天 +2.5 ~ 3.0 度'], ['计算周期', '一家六口 24 小时耗电']],
+    explain: [
+      '把每个家用电器的真实日耗电摆在台面上，就能一眼看穿为什么“做饭必须用气”：只要不开电饭煲（0.5 度）和空调（1.1 度/小时），LED 照明 + 路由器 + 全家 6 部手机加起来一天才 0.29 度！',
+      '冰箱一天约耗 0.9 度，单独靠一块 0.85 度电池略微超标；但只要白天接上 620W 太阳能板（日发 2.5–3 度），白天边发边供冰箱并把电池喂饱，晚上靠电池过夜就实现了完美平衡。'
+    ],
+    gearIds: ['homeLoads', 'powerStation', 'solarPanel'],
+    tips: [
+      '停电后立刻把冰箱冷藏调到 5°C、冷冻调到 -15°C（不必追求 -22°C），全家集中取物减少开门次数，日耗电可从 0.9 度压到 0.6 度左右。',
+      '夜间只点一盏低功耗暖光 LED 营地灯放在客厅中心，一晚仅耗 0.08 度电。',
+      '光猫和路由器若宽带已断网就及时拔掉，改用手机定时开机看应急广播省电。'
+    ],
+    props: [
+      { gear: 'homeLoads', x: 61, y: 52, w: 39, dx: 0, dy: -48, align: 'center' },
+      { gear: 'powerStation', x: 22, y: 61, w: 29, dx: 0, dy: 44, align: 'left' },
+      { gear: 'solarPanel', x: 25, y: 25, w: 26, dx: 0, dy: -40, align: 'left' }
+    ],
+    links: [[25, 25, 22, 60, false], [22, 60, 58, 53, false]]
+  },
+
+  /* -------------------- 6. 储能：太阳能板选型 -------------------- */
+  {
+    id: 'panel',
+    cat: 'storage',
+    tag: '光伏选型',
+    emoji: '☀️',
+    heroImg: 'assets/solar-panel.webp',
+    t: '太阳能板选型：620W 工业硬板指南',
+    d: '为什么 680 元的工业单晶硬板完胜几千元的户外折叠软板？电压红线怎么算？',
+    hud: [['一线四强', '晶科 · 隆基 · 天合 · 晶澳'], ['开路电压 Voc', '49.5V (寒冬 ~55V < 60V 上限)'], ['规格尺寸', '2.38 × 1.13m · 重 27-32kg']],
+    explain: [
+      '露营圈常见的 200W 折叠太阳能板动辄 ¥1,500–2,500，且 ETFE 膜暴晒两三年易老化发黄；而光伏电站级的 620W 钢化玻璃硬板只要 ¥680 左右，功率是折叠板三倍，寿命长达 25 年以上！',
+      '唯一要注意的是开路电压（Voc）红线：620W 板标准 Voc 约 49–50V，冬季严寒温度系数会让电压上浮到约 55V，刚好卡在 DJI 1.8kW 快充器 60V 上限之内；因此绝对禁止两块大板串联（99V 直接烧毁模块），未来扩容只能用 MC4 三通并联。'
+    ],
+    gearIds: ['solarPanel', 'fastCharger', 'powerStation'],
+    tips: [
+      '下单前先拿卷尺量自家阳台栏杆、露台和电梯门尺寸！2.38×1.13 米的大板进不了小客梯，老高层需确认能否走步梯。',
+      '台风多发区阳台安装必须用不锈钢夹具 + 防坠钢丝绳双重锁死，30 公斤玻璃板绝不能只靠扎带固定。',
+      '买板认准 A 级全新正牌序列号可查产品，避开隐裂拆机 B 级板。'
+    ],
+    props: [
+      { gear: 'solarPanel', x: 36, y: 49, w: 44, dx: 0, dy: -50, align: 'center' },
+      { gear: 'fastCharger', x: 75, y: 64, w: 26, dx: 0, dy: 42, align: 'right' },
+      { gear: 'powerStation', x: 76, y: 29, w: 26, dx: 0, dy: -42, align: 'right' }
+    ],
+    links: [[39, 49, 75, 63, false], [75, 63, 76, 31, false]],
+    steps: [
+      ['品牌格局：选大厂看 25 年质保', '全球光伏出货第一梯队：晶科、隆基并列领跑，天合、晶澳紧随其后，四家合计占全球 58%。备灾选板不追实验室极限效率，看重 A 级品管控与 25 年功率质保主体稳固。', 'solarPanel', ['四强占全球 58%', '25 年线性功率质保']],
+      ['四大一线品牌怎么挑？', '晶科 Tiger Neo 性价比最高（620W 约 ¥680）；隆基 Hi-MO X10（BC 背接触，650W，效率 24.8%）阳台面积紧选它；天合 Vertex N 单玻版更轻；晶澳 DeepBlue 经销渠道最好买。', 'solarPanel', ['晶科：性价比首选', '隆基 BC：小面积高功率', '天合单玻：重量更轻']],
+      ['技术路线：TOPCon 足够好用', 'TOPCon 是当前绝对主流，弱光响应好、每瓦最便宜；BC 正面无栅线功率密度高但溢价明显；HJT 温度系数优但贵。家庭备灾买 TOPCon 双面双玻最划算耐造。', 'solarPanel', ['TOPCon 主流高性价比', '双面双玻抗湿耐老化']],
+      ['算死电压账：严禁串联！', '620W 大板 Voc 约 49–50V < 快充器 60V 上限 ✓；寒冬低温 Voc 会涨到约 55V 仍处安全区 ✓。但绝不能串联第二块（电压翻倍近 100V 必烧快充器），扩容只能并联！', 'fastCharger', ['常温 Voc ~49.5V', '低温 ~55V < 60V 上限', '严禁串联 · 只能并联']],
+      ['安装固定与离网合规', '单块板约 2.38×1.13m、重 27–32kg，先量电梯与阳台尺寸并做刚性防风固定。纯离网只给自家户外电源充电、不接入国家电网，合规风险最低。', 'powerStation', ['2.38×1.13m / ~30kg', '刚性防风防坠', '纯离网不并网']]
+    ]
+  },
+
+  /* -------------------- 7. 储能：用电优先级 -------------------- */
+  {
+    id: 'order',
+    cat: 'storage',
+    tag: '断电调度',
+    emoji: '🧭',
+    heroImg: 'assets/home-loads.webp',
+    t: '用电优先级：电不够时先保谁？',
+    d: '连阴雨电量告急时，一家六口必须严格执行的四级电力配给纪律。',
+    hud: [['第 ① 优先', '冰箱（保食物与冷藏药品）'], ['第 ② 优先', 'LED 照明 + 手机通讯'], ['坚决剥离', '做饭归气炉 · 保温靠衣物帐篷']],
+    explain: [
+      '灾难初期最大的慌乱往往来自全家六口人同时插电、开电器，半天就把电池榨干。提前和家人约定好“四级配给制”，能在连续阴雨电量跌破 40% 时立刻砍掉次要负载。',
+      '记住物理铁律：用电力搬运热量或抵抗室温（空调、电暖器、电热水壶）在离网状态下都是无底洞；唯有把电锁死在“保鲜 + 光源 + 信息”上，1 度电才能发挥十倍价值。'
+    ],
+    gearIds: ['homeLoads', 'powerStation', 'stove'],
+    tips: [
+      '停电第一小时可把冷冻室水瓶冻冰移一半到冷藏室充当冰袋，即使夜间断电关停冰箱 8 小时食物也不会坏。',
+      '严寒天气室内取暖最高效办法：全家人集中住进最小一间朝南卧室，甚至在卧室内支起双层露营帐篷，体感温度立升 6–8°C！'
+    ],
+    props: [
+      { gear: 'homeLoads', x: 34, y: 50, w: 40, dx: 0, dy: -48, align: 'center' },
+      { gear: 'powerStation', x: 75, y: 31, w: 28, dx: 0, dy: -42, align: 'right' },
+      { gear: 'stove', x: 74, y: 66, w: 27, dx: 0, dy: 42, align: 'right' }
+    ],
+    links: [[74, 34, 35, 50, false]],
+    steps: [
+      ['① 第一保：冰箱（食物与药品）', '优先保住冷冻肉类与需冷藏的胰岛素/药品。把开门次数压到一天 2–3 次，温度调至够用即可，夜间可间歇停机保温省电。', 'homeLoads', ['保鲜肉类与冷藏药', '严控开门次数']],
+      ['② 第二保：LED 照明 + 通讯通道', '一盏低瓦数 LED 灯 + 手机 + 应急路由/收音机。黑夜里的灯光是老人孩子的安全感，畅通的通讯则是获取救援信息的生命线。', 'powerStation', ['LED 一晚仅 0.08 度', '信息就是求救生命线']],
+      ['③ 第三级：做饭烧水全部剥离给气炉', '电饭煲煮一顿饭耗 0.5 度电，在末日里太奢侈。所有烧水、煮面、焖饭一律移交雪峰 GS-600 卡式炉，一分钱电都不占。', 'stove', ['零耗电做饭', '全交雪峰 GS-600']],
+      ['④ 第四级：取暖制冷靠物理隔热', '1 度电连 1 小时空调都供不起。严寒靠羽绒被褥、全家挤一间小卧室、在室内搭帐篷聚拢体温；酷暑靠穿堂风与湿毛巾降温。', 'homeLoads', ['禁开空调/电暖器', '全家聚小间/室内搭帐篷']]
+    ]
+  },
+
+  /* -------------------- 8. 运维保养手册：周期保养 -------------------- */
+  {
+    id: 'care',
+    cat: 'maint',
+    tag: '运维手册',
+    emoji: '🛠️',
+    heroImg: 'assets/maintenance-kit.webp',
+    t: '运维保养手册：月度到年度清单',
+    d: '备灾设备最怕“平时吃灰三年，急用当天罢工”——按这张时间表点检。',
+    hud: [['每月点检', '查电源电量保持 50–80%'], ['每季试机', '电源充放 + 油机跑15分钟 + 气炉点火'], ['每年必做', '六口人全真模拟断电演练 24h']],
+    explain: [
+      '备灾不是付款收货那一刻结束的，而是靠低成本、规律性的周期维护维持战备状态。汽油放久会胶质化堵死发电机化油器，锂电池长期 0% 亏电会饿死电芯，气炉橡胶 O 型圈干裂会漏气。',
+      '把保养动作绑定在固定节气（如每月 1 号查电量，清明/中秋换汽油擦光伏板，元旦全家停电演练一天），每次只需 20 分钟就能确保关键时刻 100% 拉得出、打得响。'
+    ],
+    gearIds: ['maintKit', 'powerStation', 'generator', 'stove', 'canisters'],
+    tips: [
+      '发电机每次季度试跑 15 分钟结束后，关闭油路开关让机器自然烧干化油器余油再熄火，能彻底杜绝化油器结胶堵塞！',
+      '擦拭太阳能板务必在清晨或傍晚板面凉爽时用清水+软毛刷，严禁正午暴晒高温时泼冷水防玻璃炸裂。',
+      '准备几枚几块钱的耐油氟橡胶气炉密封圈放在工具盒里，发现老化发硬随手可换。'
+    ],
+    props: [
+      { gear: 'maintKit', x: 49, y: 52, w: 34, dx: 0, dy: -46, align: 'center' },
+      { gear: 'powerStation', x: 19, y: 28, w: 24, dx: 0, dy: -40, align: 'left' },
+      { gear: 'generator', x: 80, y: 29, w: 25, dx: 0, dy: -40, align: 'right' },
+      { gear: 'canisters', x: 19, y: 67, w: 24, dx: 0, dy: 42, align: 'left' },
+      { gear: 'stove', x: 80, y: 68, w: 24, dx: 0, dy: 42, align: 'right' }
+    ],
+    links: [],
+    steps: [
+      ['每月 1 号：查电源存放电量', '看一眼 DJI Power 1000 V2 屏幕电量，保持在 50%–80% 黄金区间存放；切忌长期 100% 满电暴晒，更不能 0% 空电搁置导致电芯馈电损坏。', 'powerStation', ['保持 50%–80% 存放', '禁长期满电或空电']],
+      ['每 3 个月：三大主力拉出来试机', '① 户外电源做一次完整充放电校准 BMS；② 本田发电机加挂负载启动跑 15 分钟；③ 雪峰 GS-600 装罐点火试烧 3 分钟，检查进气口橡胶密封圈有无干裂。', 'maintKit', ['电源完整充放校准', '发电机试跑 15 分钟', 'GS-600 查密封圈试火']],
+      ['每半年：轮换汽油、清灰与称气罐', '储油桶里的汽油倒进私家车油箱用掉，重新打新油并加燃油稳定剂；清洗太阳能板鸟粪积灰并紧固防风螺丝；用电子秤抽检气罐克重（满罐约 315g）。', 'generator', ['汽油半年轮换加稳定剂', '光伏板清灰查支架', '电子秤称重查余气']],
+      ['每年一次：全家拉闸全真演练 24 小时', '选一个周末主动拉掉家里总闸一天，一家六口真靠光伏+电池+气炉吃住 24 小时。老人会不会装气罐？线够不够长？演练暴露的真问题比任何清单都管用。', 'maintKit', ['全真断电 24 小时', '全家老小上手实操']],
+      ['气罐与电源的日常存放铁律', '气罐整箱放室内阴凉干燥低处、远离灶台热源，绝不放阳光直射阳台。结合日常吃火锅“先进先出”轮换库存，永远保持新鲜保质期。', 'canisters', ['阴凉干燥避热源', '先进先出火锅轮换']]
+    ]
+  },
+
+  /* -------------------- 9. 运维保养手册：系统寿命 -------------------- */
+  {
+    id: 'life',
+    cat: 'maint',
+    tag: '木桶寿命',
+    emoji: '⏳',
+    heroImg: 'assets/generator.webp',
+    t: '这套系统能稳定运行多少年？',
+    d: '木桶原理看寿命：光伏板 25 年、油机 15 年、电池 10 年，年均保费仅 ¥228。',
+    hud: [['最长寿组件', '双玻太阳能板 25 年+'], ['核心瓶颈板', '电子逆变/快充配件 5–10 年'], ['十年摊销账', '¥2,279 ÷ 10 年 ≈ ¥228/年']],
+    explain: [
+      '整套家庭备灾系统的可靠服役年限，不是由最耐用的太阳能板决定的，而是由最脆弱的电力电子部件（电解电容、散热风扇、BMS 控制板）决定的。',
+      '只要把户外电源和 1.8kW 快充器存放在室内干燥阴凉处（只有发电时才通过延长线连接室外光伏板），整套系统稳稳护航一家六口 8–10 年轻而易举。'
+    ],
+    gearIds: ['solarPanel', 'powerStation', 'fastCharger', 'generator'],
+    tips: [
+      '买一条 5–10 米 4mm² 国标光伏 MC4 延长线穿过窗户缝隙：太阳能板在室外晒太阳，快充器和户外电源放在室内阴凉处，电子寿命直接翻倍！',
+      '磷酸铁锂电池 10 年后不是突然变砖，而是可用电量从 0.85 度温和衰减到 0.65 度左右，依然能带照明和手机。'
+    ],
+    props: [
+      { gear: 'solarPanel', x: 24, y: 30, w: 31, dx: 0, dy: -42, align: 'left' },
+      { gear: 'powerStation', x: 52, y: 56, w: 31, dx: 0, dy: -46, align: 'center' },
+      { gear: 'fastCharger', x: 23, y: 69, w: 23, dx: 0, dy: 40, align: 'left' },
+      { gear: 'generator', x: 80, y: 45, w: 27, dx: 0, dy: -42, align: 'right' }
+    ],
+    links: [[26, 34, 25, 69, false], [25, 69, 52, 58, false]],
+    steps: [
+      ['太阳能板：25 年以上超长待机', 'N 型 TOPCon 双玻板首年衰减后年均仅约 0.4%，25 年后仍有约 90% 输出功率。真正威胁它寿命的不是硅片衰减，而是台风飞物、冰雹与接线盒进水——支架固定比品牌更重要。', 'solarPanel', ['年衰减 ~0.4%', '25 年后仍保 ~90% 功率']],
+      ['磷酸铁锂电池：约 10 年温和折旧', 'LiFePO4 电芯拥有约 4000 次循环寿命，日常备灾主要是日历自然老化（每年约 1%–2%）。10 年后它不会突然报废，只是 1 度电慢慢变成 0.7 度。', 'powerStation', ['~4000 次循环寿命', '日历老化 1–2%/年']],
+      ['电子配件（最短板）：5–10 年', '逆变器、1.8kW 快充器与 BMS 里的电容和冷却风扇是整套系统的木桶短板。务必放在室内阴凉处通过延长线接板，严禁丢在阳台风吹日晒。', 'fastCharger', ['电容与风扇最脆弱', '放室内阴凉处延寿']],
+      ['本田汽油发电机：15 年以上硬骨头', '四冲程发动机机械本体极其耐造，用上 15–20 年很常见；90% 的故障都是陈年汽油变质堵死化油器。只要坚持季度启动 + 汽油轮换，它能陪你最久。', 'generator', ['机械寿命 15 年+', '防化油器陈油结胶']],
+      ['总账结论：每年 ¥228 的全家平安险', '整套光伏补能升级（¥2,279）配合既有装备，系统稳定运行周期约 8–10 年。平摊到 10 年，每年仅需约 ¥228，换一家六口极端断电时的从容底气。', 'powerStation', ['系统稳定期 8–10 年', '年均摊销 ≈ ¥228']]
+    ]
+  },
+
+  /* -------------------- 10. 实物装备图鉴：全景互动桌 -------------------- */
+  {
+    id: 'gear',
+    cat: 'catalog',
+    tag: '实物图鉴',
+    emoji: '🎒',
+    explore: true,
+    heroImg: 'assets/power-station.webp',
+    t: '一家六口备灾实物装备图鉴',
+    d: '点击左侧地形台上的任意真实设备（或右侧清单），查看高清大图、参数与配置逻辑。',
+    hud: [['核心装备数', '9 组写实器材全览'], ['分工总纲', '电管信息和光 · 气管热'], ['增量预算', '¥2,279（快充+620W光伏）+ ¥120（20罐气）']],
+    explain: [
+      '这套方案没有花哨昂贵的智商税玩具：每一件都是经过工业验证或户外严苛考验的成熟量产设备——大疆 1 度电快充生态、晶科电站级 620W 光伏板、本田变频油机与雪峰折叠卡式炉。',
+      '点击任意器材卡片上的缩略图即可弹出高清实物检视窗，核对接口细节与采购参数。'
+    ],
+    gearIds: ['powerStation', 'stove', 'solarPanel', 'fastCharger', 'generator', 'canisters', 'cookware', 'homeLoads', 'maintKit'],
+    tips: [
+      '采购优先级：先配齐 ¥120 的 20 罐丁烷气（立刻解决 30 天热饭热水），再配 ¥2,279 的 1.8kW 快充 + 620W 光伏板（解决长期不断电）。',
+      '所有线材插头（MC4 转接线、SDC 快充线、220V 防雨插线板）统一收纳在电源旁专用透明防水箱并贴上大字标签，停电摸黑 3 分钟内即可完成连线。'
+    ],
+    props: [
+      { gear: 'solarPanel', x: 17, y: 22, w: 21, dx: 0, dy: -34, align: 'center', compact: true },
+      { gear: 'powerStation', x: 50, y: 22, w: 20, dx: 0, dy: -34, align: 'center', compact: true },
+      { gear: 'generator', x: 83, y: 22, w: 20, dx: 0, dy: -34, align: 'center', compact: true },
+      { gear: 'fastCharger', x: 17, y: 50, w: 18, dx: 0, dy: -32, align: 'center', compact: true },
+      { gear: 'homeLoads', x: 50, y: 50, w: 20, dx: 0, dy: -34, align: 'center', compact: true },
+      { gear: 'maintKit', x: 83, y: 50, w: 19, dx: 0, dy: -32, align: 'center', compact: true },
+      { gear: 'canisters', x: 17, y: 77, w: 19, dx: 0, dy: -32, align: 'center', compact: true },
+      { gear: 'stove', x: 50, y: 77, w: 20, dx: 0, dy: -32, align: 'center', compact: true },
+      { gear: 'cookware', x: 83, y: 77, w: 18, dx: 0, dy: -32, align: 'center', compact: true }
+    ],
+    links: [[17, 22, 17, 50, false], [17, 50, 50, 22, false], [17, 77, 50, 77, true], [50, 77, 83, 77, true]]
+  }
+];
+
+/* ==================== APPLICATION STATE ==================== */
+const byId = id => LESSONS.find(l => l.id === id);
+const catById = id => CATEGORIES.find(c => c.id === id);
+
+const urlLesson = new URLSearchParams(location.search).get('lesson');
+let curId = (urlLesson && byId(urlLesson)) ? urlLesson : 'fire';
+let curStep = 0;
+let curTab = 'main'; // 'main' | 'explain' | 'tips'
+let focusedGear = null;
+let showTags = true;
+let stageTilt = 0;
+let autoTimer = null;
+let playSpeed = 1;
+let modalFilter = 'all';
+const completedLessons = new Set();
+const completedSteps = {}; // lessonId -> Set(stepIdx)
+
+// Calculator states
+let selectedLoads = new Set([0, 1, 2, 3]); // Fridge, LED, Router, 6 Phones
+let gasDays = 30;
+let gasWinter = false;
+
+const POWER_LOADS = [
+  { name: '双门冰箱（间歇保鲜一天）', kwh: 0.90, icon: '🧊', note: '保命第①优先' },
+  { name: 'LED 营地灯照明一晚', kwh: 0.08, icon: '💡', note: '低功耗暖光' },
+  { name: '宽带光猫 + 路由器一天', kwh: 0.12, icon: '📡', note: '外部有网时开' },
+  { name: '全家 6 部手机充满电', kwh: 0.09, icon: '📱', note: '走 USB-C 直充' },
+  { name: '电饭煲煮一顿六口人饭', kwh: 0.50, icon: '🍚', note: '建议改用气炉' },
+  { name: '电热水壶烧一壶开水', kwh: 0.12, icon: '🫖', note: '建议改用气炉' },
+  { name: '卧室空调运行 1 小时', kwh: 1.10, icon: '❄️', note: '电池带不动' }
+];
+
+/* ==================== RENDER LEFT SIDEBAR ==================== */
+function renderSidebar() {
+  const cur = byId(curId);
+  const container = document.getElementById('sidebarNav');
+  const allBtn = `
+    <button class="sb-all-btn" onclick="openAllLessons()" title="打开全部课程总览">
+      <span class="sb-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+      </span>
+      <span class="sb-all-label">全部课程总览 <span class="sb-badge">${LESSONS.length} 课</span></span>
+    </button>`;
+
+  const groupsHtml = CATEGORIES.map(cat => {
+    const isCatActive = cur.cat === cat.id;
+    const firstLessonId = cat.lessons[0];
+    const itemsHtml = cat.lessons.map(lid => {
+      const l = byId(lid);
+      const isAct = lid === curId;
+      const isDone = completedLessons.has(lid);
+      const meta = l.calc ? '互动计算器' : (l.explore ? '9 件实物总览' : `${l.steps.length} 步课程`);
+      return `
+        <button class="sb-item ${isAct ? 'is-active' : ''}" onclick="go('${lid}')">
+          <img class="sb-item__thumb" src="${l.heroImg}" alt="${l.t}">
+          <span class="sb-item__text">
+            ${l.t.split('：')[0]}
+            <small>${meta} · ${l.tag}</small>
+          </span>
+          ${isDone ? '<span class="sb-item__done">✓</span>' : ''}
+        </button>`;
+    }).join('');
+
+    return `
+      <div class="sb-group ${isCatActive ? 'is-cat-active' : ''}">
+        <button class="sb-group__head" onclick="go('${firstLessonId}')" title="${cat.full}">
+          <span class="sb-icon">${cat.icon}</span>
+          <span class="sb-group__title">
+            <span>${cat.name}</span>
+            <span style="opacity:.6;font-size:10.5px">${cat.lessons.length}</span>
+          </span>
+        </button>
+        <div class="sb-items">${itemsHtml}</div>
+      </div>`;
+  }).join('');
+
+  container.innerHTML = allBtn + groupsHtml;
+}
+
+/* ==================== RENDER TOP STATUS & DIORAMA STAGE ==================== */
+function renderStatusAndStage() {
+  const l = byId(curId);
+  const cat = catById(l.cat);
+
+  // Update top-right course status card
+  const totalSteps = l.steps ? l.steps.length : (l.explore ? l.gearIds.length : 1);
+  const stepNum = l.steps ? (curStep + 1) : (l.explore ? (l.gearIds.indexOf(focusedGear) + 1 || 1) : 1);
+  const pct = Math.round((stepNum / totalSteps) * 100);
+  document.getElementById('statusCat').textContent = `${cat.name} · ${l.t.split('：')[0]}`;
+  document.getElementById('statusFill').style.width = `${pct}%`;
+  document.getElementById('statusCount').textContent = `${stepNum}/${totalSteps}`;
+
+  // Update bottom picker button
+  document.getElementById('pickerIcon').textContent = l.emoji;
+  document.getElementById('pickerTitle').textContent = l.t.split('：')[0];
+
+  // Determine which hardware prop is currently highlighted
+  let activeGear = focusedGear;
+  if (!activeGear) {
+    if (l.steps && l.steps[curStep]) activeGear = l.steps[curStep][2];
+    else if (l.props && l.props[0]) activeGear = l.props[0].gear;
+  }
+
+  // Render SVG dashed energy/fuel flow lines + photorealistic cutout props with Backcountry-101 callout leader lines
+  const canvas = document.getElementById('dioramaCanvas');
+  canvas.style.transform = `perspective(1100px) rotateY(${stageTilt * 5}deg) rotateX(${Math.abs(stageTilt) * 1.2}deg)`;
+
+  const linksSvg = `
+    <svg class="diorama__links" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+      ${(l.links || []).map(([x1, y1, x2, y2, hot]) =>
+        `<path class="flow-line ${hot ? 'flow-line--hot' : ''}" d="M${x1},${y1} Q${(x1 + x2) / 2},${Math.min(y1, y2) - 7} ${x2},${y2}"/>`
+      ).join('')}
+    </svg>`;
+
+  const propsHtml = (l.props || []).map(p => {
+    const g = GEAR[p.gear];
+    const isFoc = activeGear === p.gear;
+    const isDim = activeGear && !isFoc && l.props.length > 2;
+    return `
+      <div class="prop ${isFoc ? 'is-focused' : ''} ${isDim ? 'is-dimmed' : ''}"
+           style="left:${p.x}%; top:${p.y}%; width:${p.w}%;"
+           onclick="selectProp('${p.gear}')"
+           ondblclick="openGearModal('${p.gear}')">
+        <div class="prop__ring"></div>
+        <img class="prop__img" src="${g.img}" alt="${g.name}" loading="eager">
+      </div>`;
+  }).join('');
+
+  const calloutsHtml = `<div class="diorama__callouts">` + (l.props || []).map(p => {
+    const g = GEAR[p.gear];
+    const isFoc = activeGear === p.gear;
+    const isDim = activeGear && !isFoc && l.props.length > 2;
+    const dx = p.dx || 0;
+    const dy = p.dy || -42;
+    const anchorY = p.y + (dy < 0 ? -5 : 6);
+    let pillPos = `left:${dx}px; top:${dy}px; transform:translate(-50%, -50%);`;
+    if (p.align === 'left') pillPos = `left:${dx - 10}px; top:${dy}px; transform:translate(0, -50%);`;
+    else if (p.align === 'right') pillPos = `left:${dx + 10}px; top:${dy}px; transform:translate(-100%, -50%);`;
+
+    let subText = '';
+    if (!p.compact && isFoc) {
+      if (l.calc === 'gas' && p.gear === 'canisters') {
+        const cans = Math.ceil((gasDays / 1.5) * (gasWinter ? 1.25 : 1));
+        subText = `· 囤 ${cans} 罐`;
+      } else if (l.calc === 'power' && p.gear === 'powerStation') {
+        const sum = [...selectedLoads].reduce((a, idx) => a + POWER_LOADS[idx].kwh, 0);
+        subText = `· ${sum.toFixed(2)}/0.85度`;
+      } else {
+        subText = `· ${g.sub.split(' · ')[0]}`;
+      }
+    }
+
+    return `
+      <div class="callout ${isFoc ? 'is-focused' : ''} ${isDim ? 'is-dimmed' : ''}"
+           style="left:${p.x}%; top:${anchorY}%;">
+        <svg class="callout__line" aria-hidden="true">
+          <line x1="0" y1="0" x2="${dx}" y2="${dy}" stroke="rgba(25,20,12,.36)" stroke-width="3.2" stroke-linecap="round"/>
+          <line x1="0" y1="0" x2="${dx}" y2="${dy}" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+        <span class="callout__dot" onclick="selectProp('${p.gear}')" title="聚焦 ${g.name}"></span>
+        <span class="callout__pill" style="${pillPos}" onclick="openGearModal('${p.gear}')" title="点击查看 ${g.name} 高清实物大图">
+          <span>${g.short}</span>
+          ${subText ? `<small>${subText}</small>` : ''}
+          <span class="callout__zoom">🔍</span>
+        </span>
+      </div>`;
+  }).join('') + `</div>`;
+
+  canvas.innerHTML = linksSvg + propsHtml + calloutsHtml;
+
+  // Render bottom-left stage telemetry HUD chips
+  const hudEl = document.getElementById('stageHud');
+  hudEl.innerHTML = (l.hud || []).map(([k, v]) =>
+    `<span class="hud-chip"><span>${k}：</span><b>${v}</b></span>`
+  ).join('') + `<span class="hud-chip" style="cursor:pointer" onclick="openGearModal('${activeGear || 'powerStation'}')">🔍 <em>点击设备标签看高清大图</em></span>`;
+}
+
+/* ==================== RENDER RIGHT 3-TAB FLOATING GUIDE CARD ==================== */
+function renderGuide() {
+  const l = byId(curId);
+  const firstTabLabel = l.calc ? '互动计算器' : (l.explore ? '装备清单' : '步骤拆解');
+
+  document.getElementById('guideTabs').innerHTML = [
+    ['main', firstTabLabel],
+    ['explain', `深度讲解 & 器材 (${l.gearIds.length})`],
+    ['tips', `避坑提示 (${l.tips.length})`]
+  ].map(([id, label]) =>
+    `<button class="tab ${curTab === id ? 'is-active' : ''}" onclick="switchTab('${id}')">${label}</button>`
+  ).join('');
+
+  const card = document.getElementById('guideCard');
+  const expandIcon = `<button class="guide__expand" onclick="toggleGuideExpand()" title="展开/收起详情面板">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+  </button>`;
+
+  const headHtml = `
+    <div class="guide__head">
+      <div>
+        <span class="guide__kicker">${l.emoji} ${catById(l.cat).name} · ${l.tag}</span>
+        <h2>${l.t}</h2>
+      </div>
+      ${expandIcon}
+    </div>
+    <p class="guide__lede">${l.d}</p>`;
+
+  if (curTab === 'explain') {
+    card.innerHTML = headHtml +
+      l.explain.map(p => `<p class="explain-p">${p}</p>`).join('') +
+      `<div class="gear-sec-title">本课涉及真实设备（点击图片放大检视）</div>` +
+      `<div class="gear-list">` +
+      l.gearIds.map(gid => {
+        const g = GEAR[gid];
+        return `
+          <div class="gear-card" style="cursor:pointer" onclick="focusedGear='${gid}'; renderStatusAndStage(); openGearModal('${gid}')">
+            <img class="gear-card__img" src="${g.img}" alt="${g.name}">
+            <div class="gear-card__info">
+              <div class="gear-card__top">
+                <b>${g.name}</b>
+                <span class="gear-badge">${g.badge}</span>
+              </div>
+              <div class="gear-card__specs">${g.specs}</div>
+              <div class="gear-card__price">${g.price} · 点击查看高清大图 🔍</div>
+            </div>
+          </div>`;
+      }).join('') + `</div>`;
+    return;
+  }
+
+  if (curTab === 'tips') {
+    card.innerHTML = headHtml +
+      `<ul class="tips-list">${l.tips.map(t => `<li>${t}</li>`).join('')}</ul>`;
+    return;
+  }
+
+  // TAB 1: MAIN (Step-by-step OR Interactive Calculator OR Gear Explore)
+  if (l.calc === 'power') {
+    const sum = [...selectedLoads].reduce((a, idx) => a + POWER_LOADS[idx].kwh, 0);
+    const pct = Math.min(100, Math.round((sum / 0.85) * 100));
+    const ok = sum <= 0.85;
+    card.innerHTML = headHtml + `
+      <div class="calc-meter">
+        <div class="calc-meter__top">
+          <div>今日勾选耗电：<span class="calc-big">${sum.toFixed(2)}</span> <b>度</b> <small style="color:var(--muted)">/ 0.85 度可用</small></div>
+          <span class="calc-verdict ${ok ? 'ok' : 'warn'}">${ok ? '✅ 单块电池撑得住' : '⚠️ 需白天太阳能/油机补电'}</span>
+        </div>
+        <div class="calc-bar"><i style="width:${pct}%; background:${ok ? '#215d3f' : '#e8692b'}"></i></div>
+      </div>
+      <div class="load-list">
+        ${POWER_LOADS.map((item, idx) => `
+          <label class="load-item">
+            <span class="load-item__left">
+              <input type="checkbox" ${selectedLoads.has(idx) ? 'checked' : ''} onchange="toggleLoad(${idx}, this.checked)">
+              <span>${item.icon} ${item.name}</span>
+            </span>
+            <span><small style="color:var(--muted);margin-right:6px">${item.note}</small><b>${item.kwh.toFixed(2)} 度</b></span>
+          </label>
+        `).join('')}
+      </div>
+      <p class="explain-p" style="margin-top:12px;color:var(--text-2);font-size:13px">
+        💡 结论：只要做饭烧水交给雪峰 GS-600 气炉、不开空调，620W 太阳能板晴天日发 2.5–3 度电足以连冰箱一起轻松带动！
+      </p>`;
+    return;
+  }
+
+  if (l.calc === 'gas') {
+    const factor = gasWinter ? 1.25 : 1.0;
+    const cans = Math.ceil((gasDays / 1.5) * factor);
+    const crates = (cans / 20).toFixed(1);
+    const cost = cans * 6;
+    card.innerHTML = headHtml + `
+      <div class="range-wrap">
+        <div style="display:flex;justify-content:space-between;align-items:baseline">
+          <span style="font-weight:700">计划断供支撑天数：</span>
+          <span><span class="calc-big">${gasDays}</span> <b>天</b>（一家六口两餐热饭+饮用开水）</span>
+        </div>
+        <input type="range" min="3" max="90" step="1" value="${gasDays}" oninput="updateGasDays(+this.value)">
+        <div class="season-pills">
+          <button class="season-pill ${!gasWinter ? 'is-on' : ''}" onclick="setGasSeason(false)">🌤️ 常温季节（1.5 天/罐）</button>
+          <button class="season-pill ${gasWinter ? 'is-on' : ''}" onclick="setGasSeason(true)">❄️ 寒冬低温（+25% 冗余）</button>
+        </div>
+      </div>
+      <div class="gas-grid">
+        <div class="gas-stat"><small>建议囤放气罐</small><b style="color:var(--orange)">${cans} 罐</b></div>
+        <div class="gas-stat"><small>参考采购成本</small><b>¥${cost}</b></div>
+        <div class="gas-stat"><small>占用收纳体积</small><b>${crates} 箱</b></div>
+      </div>
+      <p class="explain-p" style="font-size:13.5px;color:var(--text-2);margin-top:8px">
+        📦 20 罐 220g 丁烷罐刚好装满一个标准户外周转箱（约一箱啤酒大小）。配合盖锅盖、泡米焖煮和保温壶存开水，实际可比理论天数多撑 20%–30%。
+      </p>`;
+    return;
+  }
+
+  if (l.explore) {
+    card.innerHTML = headHtml + `
+      <div class="gear-list">
+        ${l.gearIds.map(gid => {
+          const g = GEAR[gid];
+          const isFoc = focusedGear === gid;
+          return `
+            <div class="gear-card" style="${isFoc ? 'border-color:var(--orange);background:var(--peach)' : ''}" onclick="selectProp('${gid}')">
+              <img class="gear-card__img" src="${g.img}" alt="${g.name}" onclick="event.stopPropagation(); openGearModal('${gid}')">
+              <div class="gear-card__info">
+                <div class="gear-card__top">
+                  <b>${g.name}</b>
+                  <span class="gear-badge">${g.badge}</span>
+                </div>
+                <div class="gear-card__specs">${g.role}</div>
+                <div class="gear-card__price">${g.price} · 点击图片放大 🔍</div>
+              </div>
+            </div>`;
+        }).join('')}
+      </div>`;
+    return;
+  }
+
+  // Standard Step-by-Step Vertical Timeline (Backcountry 101 style)
+  const doneSet = completedSteps[l.id] || new Set();
+  const stepsHtml = l.steps.map((s, idx) => {
+    const [title, desc, gearKey, pills] = s;
+    const g = GEAR[gearKey] || GEAR.powerStation;
+    const isAct = idx === curStep;
+    const isDone = doneSet.has(idx) || idx < curStep;
+    const checkSvg = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`;
+
+    return `
+      <div class="step-row ${isAct ? 'is-active' : ''} ${isDone ? 'is-done' : ''}">
+        <div class="step-node">${isDone ? checkSvg : ''}</div>
+        <div class="step-box">
+          <button class="step-btn" onclick="goStep(${idx})">
+            <span class="step-thumb-wrap">
+              <img class="step-thumb" src="${g.img}" alt="${g.short}">
+            </span>
+            <span class="step-title">${idx + 1}. ${title}</span>
+            <span class="step-chev">›</span>
+          </button>
+          <div class="step-body">
+            <div>${desc}</div>
+            ${pills ? `<div class="step-metrics">${pills.map(p => `<span class="metric-pill">${p}</span>`).join('')}</div>` : ''}
+          </div>
+        </div>
+      </div>`;
+  }).join('');
+
+  card.innerHTML = headHtml + `<div class="steps">${stepsHtml}</div>`;
+}
+
+/* ==================== RENDER BOTTOM STAGE STRIP ==================== */
+function renderBottomStrip() {
+  const l = byId(curId);
+  const wrap = document.getElementById('lessonCards');
+
+  if (l.steps) {
+    const doneSet = completedSteps[l.id] || new Set();
+    wrap.innerHTML = l.steps.map((s, idx) => {
+      const g = GEAR[s[2]] || GEAR.powerStation;
+      const isAct = idx === curStep;
+      const isDone = doneSet.has(idx) || idx < curStep;
+      return `
+        <button class="lstep ${isAct ? 'is-active' : ''}" onclick="goStep(${idx})">
+          <img class="lstep__img" src="${g.img}" alt="${g.short}">
+          <span class="lstep__title">
+            <span class="lstep__num">STAGE ${idx + 1}/${l.steps.length}</span>
+            ${s[0].split('：')[0]}
+          </span>
+          ${isAct ? '<span class="lstep__chev">›</span>' : ''}
+          ${isDone && !isAct ? '<span class="lstep__check">✓</span>' : ''}
+        </button>`;
+    }).join('');
+  } else {
+    // For calculators & gear showcase: show sibling/featured equipment cards on the bottom strip
+    wrap.innerHTML = l.gearIds.map((gid, idx) => {
+      const g = GEAR[gid];
+      const isAct = (focusedGear || l.gearIds[0]) === gid;
+      return `
+        <button class="lstep ${isAct ? 'is-active' : ''}" onclick="selectProp('${gid}')">
+          <img class="lstep__img" src="${g.img}" alt="${g.short}">
+          <span class="lstep__title">
+            <span class="lstep__num">器材 ${idx + 1}/${l.gearIds.length}</span>
+            ${g.short}
+          </span>
+          ${isAct ? '<span class="lstep__chev">›</span>' : ''}
+        </button>`;
+    }).join('');
+  }
+
+  const lessonIdx = LESSONS.findIndex(x => x.id === curId);
+  document.getElementById('prevBtn').disabled = (curStep === 0 && lessonIdx === 0);
+}
+
+/* ==================== NAVIGATION & INTERACTION HANDLERS ==================== */
+function renderAll() {
+  renderSidebar();
+  renderStatusAndStage();
+  renderGuide();
+  renderBottomStrip();
+}
+
+function go(id, stepIdx = 0) {
+  stopAutoPlay();
+  curId = id;
+  curStep = stepIdx;
+  curTab = 'main';
+  focusedGear = null;
+  try {
+    const url = new URL(location.href);
+    url.searchParams.set('lesson', id);
+    history.replaceState(null, '', url);
+  } catch (e) {}
+  renderAll();
+}
+
+function goStep(idx) {
+  const l = byId(curId);
+  if (!l.steps) return;
+  if (!completedSteps[l.id]) completedSteps[l.id] = new Set();
+  if (curStep < idx) completedSteps[l.id].add(curStep);
+  curStep = idx;
+  focusedGear = l.steps[idx][2];
+  curTab = 'main';
+  if (idx === l.steps.length - 1) {
+    completedSteps[l.id].add(idx);
+    completedLessons.add(l.id);
+  }
+  renderAll();
+}
+
+function nextStep() {
+  const l = byId(curId);
+  if (l.steps && curStep < l.steps.length - 1) {
+    if (!completedSteps[l.id]) completedSteps[l.id] = new Set();
+    completedSteps[l.id].add(curStep);
+    goStep(curStep + 1);
+    return;
+  }
+  completedLessons.add(curId);
+  const idx = LESSONS.findIndex(x => x.id === curId);
+  const nextL = LESSONS[(idx + 1) % LESSONS.length];
+  go(nextL.id, 0);
+}
+
+function prevStep() {
+  const l = byId(curId);
+  if (l.steps && curStep > 0) {
+    goStep(curStep - 1);
+    return;
+  }
+  const idx = LESSONS.findIndex(x => x.id === curId);
+  if (idx > 0) {
+    const prevL = LESSONS[idx - 1];
+    go(prevL.id, prevL.steps ? prevL.steps.length - 1 : 0);
+  }
+}
+
+function restartLesson() {
+  goStep(0);
+}
+
+function switchTab(t) {
+  curTab = t;
+  renderGuide();
+}
+
+function selectProp(gearId) {
+  focusedGear = gearId;
+  const l = byId(curId);
+  if (l.steps && curTab === 'main') {
+    const matchIdx = l.steps.findIndex(s => s[2] === gearId);
+    if (matchIdx !== -1) curStep = matchIdx;
+  }
+  renderStatusAndStage();
+  renderGuide();
+  renderBottomStrip();
+}
+
+function toggleLoad(idx, checked) {
+  if (checked) selectedLoads.add(idx);
+  else selectedLoads.delete(idx);
+  completedLessons.add('calc');
+  renderStatusAndStage();
+  renderGuide();
+}
+
+function updateGasDays(val) {
+  gasDays = val;
+  completedLessons.add('gas');
+  renderStatusAndStage();
+  renderGuide();
+}
+
+function setGasSeason(isWinter) {
+  gasWinter = isWinter;
+  completedLessons.add('gas');
+  renderStatusAndStage();
+  renderGuide();
+}
+
+function tiltStage(dir) {
+  stageTilt = dir === 0 ? 0 : Math.max(-2, Math.min(2, stageTilt + dir));
+  renderStatusAndStage();
+}
+
+function toggleTags() {
+  showTags = !showTags;
+  document.getElementById('diorama').classList.toggle('hide-tags', !showTags);
+  document.getElementById('tagToggleBtn').classList.toggle('is-on', showTags);
+}
+
+function toggleGuideExpand() {
+  document.getElementById('guidePanel').classList.toggle('is-expanded');
+}
+
+/* Auto-play Steps */
+function toggleAutoPlay() {
+  if (autoTimer) {
+    stopAutoPlay();
+    return;
+  }
+  document.getElementById('playIcon').innerHTML = `<rect x="6" y="5" width="4" height="14"/><rect x="14" y="5" width="4" height="14"/>`;
+  autoTimer = setInterval(() => {
+    const l = byId(curId);
+    if (l.steps && curStep < l.steps.length - 1) {
+      nextStep();
+    } else {
+      stopAutoPlay();
+    }
+  }, Math.round(3800 / playSpeed));
+}
+
+function stopAutoPlay() {
+  if (autoTimer) clearInterval(autoTimer);
+  autoTimer = null;
+  const icon = document.getElementById('playIcon');
+  if (icon) icon.innerHTML = `<polygon points="7,5 19,12 7,19"/>`;
+}
+
+function cycleSpeed() {
+  playSpeed = playSpeed === 1 ? 1.5 : (playSpeed === 1.5 ? 2 : 1);
+  document.getElementById('speedBtn').textContent = `${playSpeed}×`;
+  if (autoTimer) {
+    stopAutoPlay();
+    toggleAutoPlay();
+  }
+}
+
+/* ==================== ALL LESSONS & GEAR MODALS ==================== */
+const lessonsModal = document.getElementById('lessonsModal');
+const gearModal = document.getElementById('gearModal');
+
+function openAllLessons(filter = 'all') {
+  modalFilter = filter;
+  renderLessonsModal();
+  lessonsModal.showModal();
+}
+
+function renderLessonsModal() {
+  const filters = [['all', `全部 ${LESSONS.length}`], ...CATEGORIES.map(c => [c.id, `${c.name} ${c.lessons.length}`])];
+  document.getElementById('modalFilters').innerHTML = filters.map(([id, label]) =>
+    `<button class="fchip ${modalFilter === id ? 'is-on' : ''}" onclick="modalFilter='${id}';renderLessonsModal()">${label}</button>`
+  ).join('');
+
+  const list = modalFilter === 'all' ? LESSONS : LESSONS.filter(l => l.cat === modalFilter);
+  document.getElementById('modalGrid').innerHTML = list.map(l => {
+    const cat = catById(l.cat);
+    const isCur = l.id === curId;
+    const mode = l.calc ? '互动计算' : (l.explore ? '装备探索' : '分步拆解');
+    const meta = l.calc ? `${cat.name} · 实时测算工具` : (l.explore ? `${cat.name} · 9 件写实器材` : `${cat.name} · ${l.steps.length} 个核心步骤`);
+    return `
+      <button class="lcard ${isCur ? 'is-current' : ''}" onclick="lessonsModal.close(); go('${l.id}')">
+        <div class="lcard__art" style="background:radial-gradient(circle at 50% 45%, #fffdf7, ${cat.color})">
+          <span class="lcard__mode">${mode}</span>
+          ${isCur ? '<span class="lcard__cur">当前课程</span>' : (completedLessons.has(l.id) ? '<span class="lcard__cur" style="background:#215d3f">已完成 ✓</span>' : '')}
+          <img src="${l.heroImg}" alt="${l.t}">
+        </div>
+        <b>${l.t}</b>
+        <p>${l.d}</p>
+        <span class="lcard__meta">${meta} →</span>
+      </button>`;
+  }).join('');
+}
+
+function openGearModal(gearId) {
+  const g = GEAR[gearId] || GEAR.powerStation;
+  document.getElementById('gmTitle').textContent = g.name;
+  document.getElementById('gmSub').textContent = `${g.badge} · ${g.sub}`;
+  document.getElementById('gmBody').innerHTML = `
+    <div class="lightbox-stage">
+      <img src="${g.img}" alt="${g.name}">
+    </div>
+    <div class="lightbox-specs">
+      <span class="guide__kicker">${g.badge}</span>
+      <h4 style="margin:6px 0 8px;font-size:20px">${g.name}</h4>
+      <p style="margin:0;line-height:1.7;color:var(--ink-2);font-size:14.5px">${g.role}</p>
+      <dl>
+        <dt>关键规格</dt><dd>${g.specs}</dd>
+        <dt>参考价格</dt><dd style="color:var(--orange)">${g.price}（2026-12 京东参考）</dd>
+        <dt>备灾分工</dt><dd>${g.sub}</dd>
+      </dl>
+    </div>`;
+  gearModal.showModal();
+}
+
+// Sidebar collapse toggle & modal backdrop close & keyboard shortcuts
+document.getElementById('sbToggle').addEventListener('click', () => {
+  document.getElementById('app').classList.toggle('is-collapsed');
+});
+[lessonsModal, gearModal].forEach(dlg => {
+  dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+});
+document.addEventListener('keydown', e => {
+  if (lessonsModal.open || gearModal.open) return;
+  if (e.key === 'ArrowRight') nextStep();
+  else if (e.key === 'ArrowLeft') prevStep();
+});
+
+renderAll();
+</script>
+</body>
+</html>
