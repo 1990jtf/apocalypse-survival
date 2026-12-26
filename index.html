@@ -1375,6 +1375,73 @@ input[type=range] {
   border-color: var(--orange);
   color: #8f350c;
 }
+.weigh-box {
+  margin-top: 14px;
+  padding: 14px;
+  border-radius: 10px;
+  background: var(--card-2);
+  border: 1.5px solid var(--line-2);
+}
+.weigh-box__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.weigh-box__head b {
+  font-size: 14.5px;
+  color: var(--ink);
+}
+.weigh-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 8px 0 10px;
+}
+.weigh-chip {
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: #efe6d4;
+  border: 1px solid #dfd3bc;
+  color: var(--ink-2);
+}
+.weigh-chip.is-on {
+  background: var(--peach);
+  border-color: var(--orange);
+  color: #8f350c;
+}
+.weigh-inputs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.weigh-field {
+  background: #fffdf7;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 7px 10px;
+}
+.weigh-field label {
+  display: block;
+  font-size: 11px;
+  color: var(--muted);
+  font-weight: 700;
+}
+.weigh-field input {
+  width: 100%;
+  border: none;
+  background: transparent;
+  font-family: var(--f-cond);
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--ink);
+  outline: none;
+  padding: 2px 0 0;
+}
 
 /* ==================== BOTTOM CURVED STAGE STRIP ==================== */
 .lesson-bar {
@@ -2084,14 +2151,14 @@ const GEAR = {
   },
   canisters: {
     id: 'canisters',
-    name: '220g 丁烷卡式气罐与备灾周转箱',
-    short: '220g 丁烷卡式气罐箱',
-    sub: '2.8度热/罐 · 20罐撑30天',
+    name: '岩谷 BDP-250-A 卡式气瓶（250g）与周转箱',
+    short: '岩谷 BDP-250-A 气瓶',
+    sub: '净重250g · 总重350g · 3.2度热',
     img: 'assets/gas-canisters.webp',
     badge: '高密热源',
     price: '¥5–8 / 罐（20罐约 ¥120）',
-    specs: '标准 220g 丁烷长罐（毛重约 315g，空罐约 95g）｜单罐热值约 2.8kWh｜20 罐仅一箱啤酒体积',
-    role: '能量密度碾压锂电池几十倍；六口人做饭烧水一罐可撑 1.5–2 天，阴凉避光轮换囤放即可。'
+    specs: '岩谷 Iwatani BDP-250-A（GB/T 38522-2020）｜丁烷含量 ≥95%｜净含量 250g / 总质量 350g / 空罐皮重 100g｜单罐热值约 3.2kWh｜建议自生产日期起 5 年内用完',
+    role: '能量密度碾压锂电池几十倍；六口人做饭烧水一罐可撑约 1.6–2.2 天，40°C 以下阴凉通风处轮换囤放。'
   },
   cookware: {
     id: 'cookware',
@@ -2102,7 +2169,7 @@ const GEAR = {
     badge: '省气倍增器',
     price: '家用常备炊具',
     specs: '双耳厚底 304 不锈钢汤锅（贴合 GS-600 14–30cm 炉架）+ 户外烧水壶 + 大容量不锈钢真空保温瓶',
-    role: '烧开即灌保温壶、泡米焖煮、全程盖锅盖可省气 30% 以上，把一罐气从 1.5 天延长到 2 天出头。'
+    role: '烧开即灌保温壶、泡米焖煮、全程盖锅盖可省气 30% 以上，把一罐岩谷 250g 气瓶从 1.6 天延长到 2.2 天出头。'
   },
   homeLoads: {
     id: 'homeLoads',
@@ -2123,7 +2190,7 @@ const GEAR = {
     img: 'assets/maintenance-kit.webp',
     badge: '长效运维',
     price: '系统稳定运行 8–10 年保障',
-    specs: '克重电子秤（315g 满罐称重法查余气）｜数字万用表（测开路电压 Voc）｜光伏软毛刷 + 备用气炉 O 型密封圈',
+    specs: '克重电子秤（精度 1g 称重查余气：岩谷 BDP-250-A 满罐 350g 减皮重 100g）｜数字万用表（测开路电压 Voc）｜光伏软毛刷 + 备用气炉 O 型密封圈',
     role: '备灾最怕“用时方恨坏”：靠月度查电量、季度试机点火、半年换油清灰、年度全真停电演练守住底线。'
   }
 };
@@ -2178,17 +2245,17 @@ const LESSONS = [
     heroImg: 'assets/snowpeak-gs600.webp',
     t: '生火做饭：雪峰 GS-600 上场',
     d: '电管信息和光，气管热——一家六口断电不断热饭的黄金法则。',
-    hud: [['主力炉具', 'Snow Peak GS-600 (2.4kW)'], ['单罐续航', '约 1.5–2 天 (六口人)'], ['热效率', '进锅约 1.5 度热能/罐']],
+    hud: [['主力炉具', 'Snow Peak GS-600 (2.4kW)'], ['单罐续航', '岩谷 250g 约撑 1.6–2.2 天'], ['热效率', '进锅约 1.7 度热能/罐']],
     explain: [
-      '在极端停电场景下，最昂贵的错误就是“拿锂电池去烧水做饭”。一顿电饭煲耗电约 0.5 度，直接吃掉 1 度电户外电源近六成可用电量；而一罐仅 6 元钱的 220g 丁烷气罐本身就蕴含 2.8 度热能。',
+      '在极端停电场景下，最昂贵的错误就是“拿锂电池去烧水做饭”。一顿电饭煲耗电约 0.5 度，直接吃掉 1 度电户外电源近六成可用电量；而一罐仅 6 元钱的岩谷 BDP-250-A（净重 250g，丁烷≥95%）本身就蕴含约 3.2 度热能。',
       'Snow Peak GS-600 卡式炉折叠后仅保温瓶大小，展开后四脚大直径炉架可稳稳托住 14–30cm 的家庭大汤锅，2.4kW 火力足以支撑一家六口一日两顿热饭加饮用热水。'
     ],
     gearIds: ['stove', 'canisters', 'cookware', 'powerStation'],
     tips: [
-      '严禁并排双炉架一口超大铁盘，防止辐射热烘烤气罐仓引发过压跳脱或爆炸。',
+      '严禁在装有电磁炉的餐桌上使用便携气炉（防误触开关爆炸），也严禁超大铁板或锅底覆盖气瓶仓。',
       '冬天纯丁烷在 0°C 以下气化变弱：气罐存放在室内温暖处，用前手捂或 30°C 温水泡底，严禁开水烫或火烤。',
       '室内用气炉必须留窗缝通风，建议旁边挂一个电池款一氧化碳报警器。',
-      '每次装罐听到“咔哒”磁吸/卡扣到位声后先闻有无漏气、看火焰是否纯蓝稳定。'
+      '每次装罐对齐“气瓶接头凸部”卡口到位后先闻有无漏气、看火焰是否纯蓝稳定。'
     ],
     props: [
       { gear: 'stove', x: 50, y: 57, w: 39, dx: 0, dy: -46, align: 'center' },
@@ -2200,7 +2267,7 @@ const LESSONS = [
     steps: [
       ['分工原则：电管光，气管热', '电管信息和光（照明、通讯、冰箱），气管热（做饭、烧水、取暖）。拿宝贵的电池去烧水做饭是暴殄天物，热能一律交给卡式气炉。', 'stove', ['电 → 照明/通讯/冰箱', '气 → 做饭/烧水']],
       ['你的炉子：雪峰 GS-600', 'Snow Peak GS-600 额定火力 2.4kW，满功率耗气 178g/h，自重 1.4kg。瓶状一体折叠收纳不占地，展开四脚支点低稳，适配 14–30cm 家用汤锅。', 'stove', ['功率 2.4kW', '耗气 178g/h', '适用锅径 14–30cm']],
-      ['一罐气能撑多久？', '一罐 220g 卡式丁烷罐 = 2.8 度总热能；扣除炉头热效率 50–60%，真正进锅约 1.5 度净热能。一家六口一天两顿饭加烧水约需 1.1 度，一罐可撑约 1.5 天。', 'canisters', ['220g = 2.8度热能', '进锅约 1.5度', '六口人 ≈ 1.5天/罐']],
+      ['一罐气能撑多久？', '一罐岩谷 BDP-250-A（250g 丁烷，≥95%）≈ 3.2 度总热能；扣除炉头热效率 50–60%，真正进锅约 1.7 度净热能。一家六口一天两顿饭加烧水约需 1.1 度，一罐可撑约 1.6 天。', 'canisters', ['250g = 3.2度热能', '进锅约 1.7度', '六口人 ≈ 1.6天/罐']],
       ['省气实战四招', '① 全程盖锅盖立省 30%；② 大米提前冷水泡 30 分钟再煮，沸腾后关小火焖熟；③ 水一次烧开立刻灌入真空保温壶；④ 食材切小丁快熟。省着用一罐可破 2 天。', 'cookware', ['盖盖省 30%', '泡米焖熟', '开水进保温壶']],
       ['低温怕冷对策与通风', '纯丁烷沸点 −0.5°C，寒冬火力会变软。气罐平时放室内被窝旁或衣柜保温，用前手捂或温水泡（绝不能拿沸水烫）。室内点火务必留通风缝防一氧化碳。', 'canisters', ['丁烷沸点 -0.5°C', '温水回温禁沸水', '保持室内微通风']]
     ]
@@ -2216,16 +2283,17 @@ const LESSONS = [
     heroImg: 'assets/gas-canisters.webp',
     t: '气罐备量计算器',
     d: '拖动想撑的天数与季节工况，实时换算六口之家要囤多少罐气、占多大地方。',
-    hud: [['换算基准', '220g 丁烷罐 · 六口人两餐+烧水'], ['体积参考', '20 罐 ≈ 一箱啤酒大小'], ['单价区间', '¥5–8 / 罐']],
+    hud: [['自家气瓶型号', '岩谷 BDP-250-A (净250g / 总350g)'], ['体积参考', '20 罐 ≈ 一箱啤酒大小 (撑32天)'], ['保质建议', '40°C以下阴凉存放 · 5年内用完']],
     explain: [
-      '备灾囤气不是越多越好，而要平衡“安全存放体积”与“断供周期”。对六口之家而言，常温下 20 罐 220g 卡式气罐（约一箱啤酒大小，成本仅 120 元左右）就能稳稳覆盖整整一个月的熟食与热水。',
-      '若所在地区冬季室温低于 5°C，残液气化率下降加上热汤需求增加，建议按 1.25 倍安全冗余备货，或混备几罐异丁烷低温气罐。'
+      '自家统一储备岩谷 Iwatani BDP-250-A 便携气瓶（净含量 250g、总质量 350g、空罐皮重 100g、丁烷含量 ≥95%）。对六口之家而言，常温下约 19–20 罐（一箱啤酒大小，成本约 120 元）即可稳稳覆盖整整一个月的熟食与热水。',
+      '查看半旧气罐还剩多少，用厨房电子秤（精度 1g 足够）称重是最准的办法，晃和听都不靠谱：岩谷 BDP-250-A 满罐总重 350g、空罐皮重 100g，实测总重减 100g 就是剩余丁烷克数；按 GS-600 大火耗气 178g/h 算，剩 63g（1/4 罐）还能大火烧约 21 分钟，够煮一顿饭。'
     ],
     gearIds: ['canisters', 'stove', 'cookware', 'maintKit'],
     tips: [
-      '卡式气罐保质期通常 3–5 年，整箱收纳在室内阴凉干燥柜底，绝对不要放封闭阳台暴晒（超过 40°C 有高压风险）。',
-      '日常家庭吃火锅就从备灾箱最老的一批拿，每年自然轮换更新库存。',
-      '半旧气罐用厨房电子秤一称即知余量：满罐约 315g，空皮约 95g，差值就是剩余液态丁烷克数。'
+      '岩谷罐身明确标注：盖好红盖存放在 40°C 以下干燥通风处，建议自生产日期起 5 年内使用完，切勿放阳台暴晒或易落下棚架。',
+      '日常家庭吃火锅就从备灾箱最老的一批拿，每年自然轮换更新库存；废气瓶须完全燃尽后再与其他垃圾分开废弃。',
+      '电子秤称重前务必擦干罐身水汽、摘掉红盖；不同批次可先拿一罐全新 + 一罐空罐各称一次微调皮重。',
+      '岩谷 BDP-250-A 称重速查（皮重 100g）：350g 满罐(250g)｜288g 剩 3/4(188g)｜225g 半罐(125g)｜163g 剩 1/4(63g，GS-600 大火约 21 分钟)｜100g 空罐。'
     ],
     props: [
       { gear: 'canisters', x: 33, y: 54, w: 40, dx: 0, dy: -48, align: 'center' },
@@ -2244,9 +2312,9 @@ const LESSONS = [
     heroImg: 'assets/cookware.webp',
     t: '气 vs 电做饭：为什么永远选气？',
     d: '从能量密度、末日真实度电成本到全天候可靠性，算清热能账。',
-    hud: [['气罐重量比', '0.3kg 气罐 = 2.8 度热'], ['电源重量比', '14.2kg 电池 = 0.85 度电'], ['黄金组合', '20 罐气 + 620W 太阳能板']],
+    hud: [['气罐重量比', '0.35kg 岩谷罐 = 3.2 度热'], ['电源重量比', '14.2kg 电池 = 0.85 度电'], ['黄金组合', '20 罐岩谷气 + 620W 太阳能板']],
     explain: [
-      '化学燃料（丁烷/丙烷）在产生“热”这件事上对锂电池是降维打击：0.3 公斤的一罐气拥有 2.8 度热能，而 14.2 公斤的磷酸铁锂户外电源扣掉损耗只有 0.85 度电。',
+      '化学燃料（丁烷/丙烷）在产生“热”这件事上对锂电池是降维打击：总重仅 0.35 公斤的一罐岩谷 BDP-250-A 拥有 3.2 度热能，而 14.2 公斤的磷酸铁锂户外电源扣掉损耗只有 0.85 度电。',
       '但气罐是不可再生消耗品，用完一罐少一罐；太阳能板则是每天早上太阳升起就自动续命的无限能源。两者一短一长、一热一电，才是无死角闭环。'
     ],
     gearIds: ['canisters', 'stove', 'powerStation', 'solarPanel'],
@@ -2263,8 +2331,8 @@ const LESSONS = [
     ],
     links: [[25, 58, 50, 63, true], [52, 26, 75, 56, false]],
     steps: [
-      ['能量密度悬殊几十倍', '一罐 220g 丁烷连铁皮仅 0.3kg = 2.8 度热能；1 度电的 DJI Power 1000 V2 重达 14.2kg 且可用仅 0.85 度。同等重量下，气携带的能量是电池的几十倍。', 'canisters', ['0.3kg 气 = 2.8度热', '14.2kg 电 = 0.85度电']],
-      ['末日真实热能成本', '卡式气罐 ¥5–8/罐，折合每度热能约 ¥2.1；汽油发电机发一度电油钱加折旧约 ¥3–5；锂电池循环折旧更高。按末日真实成本算，气最便宜。', 'powerStation', ['气：¥2.1 / 度热', '油机：¥3–5 / 度电']],
+      ['能量密度悬殊几十倍', '一罐岩谷 BDP-250-A（250g 丁烷，总重 0.35kg）= 3.2 度热能；1 度电的 DJI Power 1000 V2 重达 14.2kg 且可用仅 0.85 度。同等重量下，气携带的能量是电池的几十倍。', 'canisters', ['0.35kg 气 = 3.2度热', '14.2kg 电 = 0.85度电']],
+      ['末日真实热能成本', '岩谷 250g 气罐 ¥5–8/罐，折合每度热能约 ¥1.9；汽油发电机发一度电油钱加折旧约 ¥3–5；锂电池循环折旧更高。按末日真实成本算，气最便宜。', 'powerStation', ['气：≈¥1.9 / 度热', '油机：¥3–5 / 度电']],
       ['全天候抗风险稳定性', '气炉不依赖天气、不依赖复杂逆变电路，机械旋钮一点就着。太阳能阴雨天打折，发电机怕化油器堵和没油，锂电池怕严寒与老化。', 'stove', ['纯机械点火高可靠', '不受阴雨天气限制']],
       ['两条腿走路才最稳', '气罐唯一短板是消耗品，用完就没；而太阳能板只要有光就能无限续命。囤 20 罐气 + 一块 620W 太阳能板，长短结合最稳妥。', 'solarPanel', ['气罐保近期热食', '光伏保长期不断电']]
     ]
@@ -2434,7 +2502,7 @@ const LESSONS = [
     steps: [
       ['每月 1 号：查电源存放电量', '看一眼 DJI Power 1000 V2 屏幕电量，保持在 50%–80% 黄金区间存放；切忌长期 100% 满电暴晒，更不能 0% 空电搁置导致电芯馈电损坏。', 'powerStation', ['保持 50%–80% 存放', '禁长期满电或空电']],
       ['每 3 个月：三大主力拉出来试机', '① 户外电源做一次完整充放电校准 BMS；② 本田发电机加挂负载启动跑 15 分钟；③ 雪峰 GS-600 装罐点火试烧 3 分钟，检查进气口橡胶密封圈有无干裂。', 'maintKit', ['电源完整充放校准', '发电机试跑 15 分钟', 'GS-600 查密封圈试火']],
-      ['每半年：轮换汽油、清灰与称气罐', '储油桶里的汽油倒进私家车油箱用掉，重新打新油并加燃油稳定剂；清洗太阳能板鸟粪积灰并紧固防风螺丝；用电子秤抽检气罐克重（满罐约 315g）。', 'generator', ['汽油半年轮换加稳定剂', '光伏板清灰查支架', '电子秤称重查余气']],
+      ['每半年：轮换汽油、清灰与称气罐', '储油桶里的汽油倒进私家车油箱用掉，重新打新油并加燃油稳定剂；清洗太阳能板鸟粪积灰并紧固防风螺丝；摘盖擦干后用厨房电子秤抽检岩谷 BDP-250-A 余量（满罐总重 350g，空罐皮重 100g，总重减 100g 即剩余丁烷克数）。', 'generator', ['汽油半年轮换加稳定剂', '光伏板清灰查支架', '岩谷350g减100g皮重']],
       ['每年一次：全家拉闸全真演练 24 小时', '选一个周末主动拉掉家里总闸一天，一家六口真靠光伏+电池+气炉吃住 24 小时。老人会不会装气罐？线够不够长？演练暴露的真问题比任何清单都管用。', 'maintKit', ['全真断电 24 小时', '全家老小上手实操']],
       ['气罐与电源的日常存放铁律', '气罐整箱放室内阴凉干燥低处、远离灶台热源，绝不放阳光直射阳台。结合日常吃火锅“先进先出”轮换库存，永远保持新鲜保质期。', 'canisters', ['阴凉干燥避热源', '先进先出火锅轮换']]
     ]
@@ -2531,6 +2599,9 @@ const completedSteps = {}; // lessonId -> Set(stepIdx)
 let selectedLoads = new Set([0, 1, 2, 3]); // Fridge, LED, Router, 6 Phones
 let gasDays = 30;
 let gasWinter = false;
+let gasMeasuredG = 225;
+let gasTareG = 100;
+const GAS_NET_G = 250;
 
 const POWER_LOADS = [
   { name: '双门冰箱（间歇保鲜一天）', kwh: 0.90, icon: '🧊', note: '保命第①优先' },
@@ -2652,7 +2723,7 @@ function renderStatusAndStage() {
     let subText = '';
     if (!p.compact && isFoc) {
       if (l.calc === 'gas' && p.gear === 'canisters') {
-        const cans = Math.ceil((gasDays / 1.5) * (gasWinter ? 1.25 : 1));
+        const cans = Math.ceil((gasDays / 1.6) * (gasWinter ? 1.25 : 1));
         subText = `· 囤 ${cans} 罐`;
       } else if (l.calc === 'power' && p.gear === 'powerStation') {
         const sum = [...selectedLoads].reduce((a, idx) => a + POWER_LOADS[idx].kwh, 0);
@@ -2776,9 +2847,19 @@ function renderGuide() {
 
   if (l.calc === 'gas') {
     const factor = gasWinter ? 1.25 : 1.0;
-    const cans = Math.ceil((gasDays / 1.5) * factor);
+    const cans = Math.ceil((gasDays / 1.6) * factor);
     const crates = (cans / 20).toFixed(1);
     const cost = cans * 6;
+    const remG = Math.max(0, Math.min(GAS_NET_G, Math.round(gasMeasuredG - gasTareG)));
+    const remPct = Math.round((remG / GAS_NET_G) * 100);
+    const burnMin = Math.round((remG / 178) * 60);
+    const presets = [
+      [gasTareG + 250, '满罐 250g'],
+      [gasTareG + 188, '3/4 约 188g'],
+      [gasTareG + 125, '半罐 125g'],
+      [gasTareG + 63, '1/4 约 63g'],
+      [gasTareG, '空罐 0g']
+    ];
     card.innerHTML = headHtml + `
       <div class="range-wrap">
         <div style="display:flex;justify-content:space-between;align-items:baseline">
@@ -2787,18 +2868,44 @@ function renderGuide() {
         </div>
         <input type="range" min="3" max="90" step="1" value="${gasDays}" oninput="updateGasDays(+this.value)">
         <div class="season-pills">
-          <button class="season-pill ${!gasWinter ? 'is-on' : ''}" onclick="setGasSeason(false)">🌤️ 常温季节（1.5 天/罐）</button>
+          <button class="season-pill ${!gasWinter ? 'is-on' : ''}" onclick="setGasSeason(false)">🌤️ 常温季节（岩谷 250g 约 1.6 天/罐）</button>
           <button class="season-pill ${gasWinter ? 'is-on' : ''}" onclick="setGasSeason(true)">❄️ 寒冬低温（+25% 冗余）</button>
         </div>
       </div>
       <div class="gas-grid">
-        <div class="gas-stat"><small>建议囤放气罐</small><b style="color:var(--orange)">${cans} 罐</b></div>
+        <div class="gas-stat"><small>建议囤放岩谷气瓶</small><b style="color:var(--orange)">${cans} 罐</b></div>
         <div class="gas-stat"><small>参考采购成本</small><b>¥${cost}</b></div>
         <div class="gas-stat"><small>占用收纳体积</small><b>${crates} 箱</b></div>
       </div>
-      <p class="explain-p" style="font-size:13.5px;color:var(--text-2);margin-top:8px">
-        📦 20 罐 220g 丁烷罐刚好装满一个标准户外周转箱（约一箱啤酒大小）。配合盖锅盖、泡米焖煮和保温壶存开水，实际可比理论天数多撑 20%–30%。
-      </p>`;
+      <div class="weigh-box">
+        <div class="weigh-box__head">
+          <b>⚖️ 岩谷 BDP-250-A 电子秤称重查余气</b>
+          <span class="metric-pill">总重 − 皮重 100g = 余气</span>
+        </div>
+        <div class="weigh-inputs">
+          <div class="weigh-field">
+            <label for="gasW">厨房秤实测总重 (g)</label>
+            <input id="gasW" type="number" min="80" max="400" value="${gasMeasuredG}" oninput="updateGasWeigh(+this.value, gasTareG, false)">
+          </div>
+          <div class="weigh-field">
+            <label for="gasT">空罐皮重校准 (岩谷默认 100g)</label>
+            <input id="gasT" type="number" min="80" max="150" value="${gasTareG}" oninput="updateGasWeigh(gasMeasuredG, +this.value, false)">
+          </div>
+        </div>
+        <div class="weigh-presets" id="weighPresets">
+          ${presets.map(([w, lbl]) =>
+            `<button class="weigh-chip ${gasMeasuredG === w ? 'is-on' : ''}" data-w="${w}" onclick="updateGasWeigh(${w}, ${gasTareG}, true)">${w}g · ${lbl}</button>`
+          ).join('')}
+        </div>
+        <div class="gas-grid" style="margin:6px 0 8px">
+          <div class="gas-stat"><small>剩余丁烷净重</small><b id="weighRemG" style="color:var(--orange)">${remG}g</b></div>
+          <div class="gas-stat"><small>剩余比例</small><b id="weighRemPct">${remPct}%</b></div>
+          <div class="gas-stat"><small>GS-600 大火约烧</small><b id="weighBurnMin" style="color:var(--brand)">${burnMin} 分钟</b></div>
+        </div>
+        <p class="explain-p" style="font-size:12.5px;color:var(--text-2);margin:0">
+          💡 岩谷 BDP-250-A 罐身标称总质量 350g、净含量 250g（精确皮重 100g）。称前擦干水汽、摘掉红盖，厨房秤 1g 精度足够。GS-600 大火耗气 178g/h，剩 63g（1/4 罐）还能大火烧约 21 分钟，煮一顿饭绰绰有余。
+        </p>
+      </div>`;
     return;
   }
 
@@ -3004,6 +3111,28 @@ function setGasSeason(isWinter) {
   completedLessons.add('gas');
   renderStatusAndStage();
   renderGuide();
+}
+
+function updateGasWeigh(measured, tare, rerender = false) {
+  if (!Number.isNaN(measured)) gasMeasuredG = measured;
+  if (!Number.isNaN(tare)) gasTareG = tare;
+  completedLessons.add('gas');
+  if (rerender) {
+    renderGuide();
+    return;
+  }
+  const remG = Math.max(0, Math.min(GAS_NET_G, Math.round(gasMeasuredG - gasTareG)));
+  const remPct = Math.round((remG / GAS_NET_G) * 100);
+  const burnMin = Math.round((remG / 178) * 60);
+  const elG = document.getElementById('weighRemG');
+  const elP = document.getElementById('weighRemPct');
+  const elM = document.getElementById('weighBurnMin');
+  if (elG) elG.textContent = `${remG}g`;
+  if (elP) elP.textContent = `${remPct}%`;
+  if (elM) elM.textContent = `${burnMin} 分钟`;
+  document.querySelectorAll('#weighPresets .weigh-chip').forEach(btn => {
+    btn.classList.toggle('is-on', Number(btn.dataset.w) === gasMeasuredG);
+  });
 }
 
 function tiltStage(dir) {
