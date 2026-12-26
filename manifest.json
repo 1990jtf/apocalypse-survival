@@ -1,0 +1,30 @@
+{
+  "name": "末日求生 101 · 六口之家备灾手册",
+  "short_name": "备灾手册",
+  "description": "一家六口居家备灾互动速查手册：做饭、储能、水源卫生、主粮轮换、安全急救与周期运维（支持断网离线使用）。",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f2e8d5",
+  "theme_color": "#2e392c",
+  "icons": [
+    {
+      "src": "assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

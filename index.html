@@ -3,8 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#2e392c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/svg+xml" href="assets/icon.svg">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
 <title>末日求生 101 · 一家六口备灾互动手册</title>
-<meta name="description" content="做饭、储能、运维保养手册——致敬 Backcountry 101 的左右分栏互动备灾课程，真实设备图解 DJI Power 1000 V2、Snow Peak GS-600 气炉、620W 太阳能板与本田发电机。">
+<meta name="description" content="做饭、储能、水源卫生、主粮轮换、安全急救与运维保养——支持断网离线 PWA、OLED 夜视省电与 A4 应急卡打印的一家六口备灾手册。">
 <style>
 :root {
   --bg: #f2e8d5;
@@ -39,6 +45,204 @@
   --f-body: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", system-ui, sans-serif;
   --f-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   --ease: cubic-bezier(.22, 1, .36, 1);
+}
+
+/* ==================== P1: OLED NIGHT / BATTERY-SAVER THEME ==================== */
+html[data-theme="night"] {
+  --bg: #0b0f0c;
+  --bg-deep: #070a08;
+  --card: #131915;
+  --card-2: #18201b;
+  --card-active: #202a22;
+  --hud-bg: rgba(18, 24, 20, 0.95);
+  --guide-bg: rgba(16, 22, 18, 0.97);
+  --plate-bg: rgba(15, 21, 17, 0.98);
+  --sidebar: #0e1410;
+  --sidebar-dark: #090d0a;
+  --sidebar-active: #18261c;
+  --brand: #5ec286;
+  --green: #389e63;
+  --green-fill: #34995e;
+  --btn-dark: #253b2c;
+  --orange: #ff7e42;
+  --orange-soft: #c96838;
+  --peach: #2c1e14;
+  --ink: #eef3ea;
+  --ink-2: #dae2d5;
+  --text-2: #a3afa0;
+  --muted: #788475;
+  --line: #263329;
+  --line-2: #232f26;
+  --line-3: #29362c;
+}
+html[data-theme="night"] .stage {
+  background:
+    radial-gradient(circle at 34% 46%, rgba(28, 38, 31, .55), rgba(11, 15, 12, .95) 75%),
+    var(--bg);
+}
+html[data-theme="night"] .stage__topo g[stroke] { stroke: #1d2820; }
+html[data-theme="night"] .stage__topo g[fill] { fill: #1a251d; opacity: .45; }
+html[data-theme="night"] .brand::before {
+  background: linear-gradient(90deg, rgba(11, 15, 12, .92) 68%, rgba(11, 15, 12, 0));
+}
+html[data-theme="night"] .brand__text h1 { color: #eef3ea; }
+html[data-theme="night"] .pbtn { color: #d8e0d3; }
+html[data-theme="night"] .lstep,
+html[data-theme="night"] .nav-btn:not(.nav-btn--primary) {
+  background: #17201a;
+  border-color: #2a382e;
+}
+html[data-theme="night"] .lstep.is-active {
+  background: #231c15;
+  border-color: var(--orange);
+}
+html[data-theme="night"] .step-row.is-active .step-box {
+  background: #1a1f1b;
+}
+html[data-theme="night"] .step-body { color: #d5ded0; }
+html[data-theme="night"] .metric-pill,
+html[data-theme="night"] .weigh-chip,
+html[data-theme="night"] .calc-meter {
+  background: #1d2720;
+  border-color: #2d3c31;
+  color: #dce5d7;
+}
+html[data-theme="night"] .weigh-field {
+  background: #121814;
+}
+html[data-theme="night"] .guide__kicker {
+  background: #1d3526;
+  color: #8ce0ad;
+}
+html[data-theme="night"] .hud-chip {
+  background: rgba(20, 27, 22, .92);
+}
+html[data-theme="night"] dialog.modal {
+  background: #131915;
+}
+html[data-theme="night"] .lightbox-stage {
+  background: radial-gradient(circle at 50% 45%, #222c25, #121814);
+}
+html[data-theme="night"] .step-thumb-wrap,
+html[data-theme="night"] .gear-card__img {
+  background: #212b23;
+  border-color: #314035;
+}
+
+/* Quick Utility Buttons inside Sidebar Top (mobile-only; desktop uses top toolbar) */
+.sb-quick-actions {
+  margin-left: auto;
+  display: none;
+  align-items: center;
+  gap: 6px;
+}
+.app.is-collapsed .sb-quick-actions {
+  display: none;
+}
+.sb-qbtn {
+  height: 30px;
+  padding: 0 8px;
+  border-radius: 6px;
+  border: 1px solid rgba(255,255,255,.16);
+  background: rgba(255,255,255,.06);
+  color: #e3ded0;
+  font-size: 11.5px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+}
+.sb-qbtn:hover { background: rgba(255,255,255,.14); color: #fff; }
+.sb-qbtn.is-on {
+  background: rgba(232, 105, 43, .25);
+  border-color: var(--orange);
+  color: #ffb085;
+}
+.offline-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #48b874;
+  margin-right: 4px;
+}
+
+/* ==================== P1: A4 SINGLE-PAGE PRINT EMERGENCY CARD ==================== */
+.print-sheet { display: none; }
+@media print {
+  @page { size: A4 portrait; margin: 9mm 10mm; }
+  html, body {
+    height: auto !important;
+    overflow: visible !important;
+    background: #fff !important;
+    color: #000 !important;
+    font-size: 11.5px !important;
+  }
+  .app, dialog.modal { display: none !important; }
+  .print-sheet {
+    display: block !important;
+    font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+    color: #111;
+  }
+  .ps-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    border-bottom: 2.5px solid #111;
+    padding-bottom: 6px;
+    margin-bottom: 8px;
+  }
+  .ps-head h1 { margin: 0; font-size: 20px; letter-spacing: .04em; }
+  .ps-head span { font-size: 11px; font-weight: 700; }
+  .ps-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .ps-box {
+    border: 1.4px solid #222;
+    border-radius: 5px;
+    padding: 7px 9px;
+    break-inside: avoid;
+  }
+  .ps-box--full { grid-column: 1 / -1; }
+  .ps-box h2 {
+    margin: 0 0 5px;
+    font-size: 12.5px;
+    background: #eee;
+    padding: 3px 6px;
+    border-left: 4px solid #111;
+  }
+  .ps-box ul, .ps-box ol {
+    margin: 0;
+    padding-left: 16px;
+    line-height: 1.48;
+  }
+  .ps-box li { margin-bottom: 2px; }
+  .ps-tbl {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 11px;
+    margin-top: 3px;
+  }
+  .ps-tbl th, .ps-tbl td {
+    border: 1px solid #444;
+    padding: 3px 5px;
+    text-align: center;
+  }
+  .ps-tbl th { background: #f0f0f0; }
+  .ps-fill {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px 14px;
+    font-size: 11px;
+    margin-top: 4px;
+  }
+  .ps-line {
+    border-bottom: 1px dashed #555;
+    padding-bottom: 3px;
+  }
 }
 
 * { box-sizing: border-box; }
@@ -478,9 +682,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
   margin: 4px 0 0;
   font-size: 11.5px;
   font-weight: 700;
-  letter-spacing: .24em;
+  letter-spacing: .1em;
   color: #7c7567;
-  text-transform: uppercase;
 }
 
 /* ==================== TOP-CENTER CAMERA & PLAYBACK TOOLBAR ==================== */
@@ -1442,6 +1645,46 @@ input[type=range] {
   outline: none;
   padding: 2px 0 0;
 }
+.weigh-field select,
+.weigh-field input.text-in {
+  width: 100%;
+  border: none;
+  background: transparent;
+  font-family: var(--f-body);
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--ink);
+  outline: none;
+  padding: 4px 0 1px;
+}
+.check-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 8px;
+}
+.check-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  font-size: 12.5px;
+  line-height: 1.5;
+  background: #efe6d4;
+  border: 1px solid #dfd3bc;
+  color: var(--ink-2);
+}
+.check-row.ok { background: #e1eedb; border-color: #b7d4ac; color: #1d4a30; }
+.check-row.warn { background: #fae4d2; border-color: #ebb792; color: #8c340b; }
+html[data-theme="night"] .check-row { background: #1d2720; border-color: #2d3c31; color: #dce5d7; }
+html[data-theme="night"] .check-row.ok { background: #162b1f; border-color: #28543a; color: #90e0af; }
+html[data-theme="night"] .check-row.warn { background: #301f14; border-color: #6b3b1e; color: #ffb387; }
+.save-hint {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--green);
+}
 
 /* ==================== BOTTOM CURVED STAGE STRIP ==================== */
 .lesson-bar {
@@ -1828,6 +2071,7 @@ dialog.modal::backdrop {
   }
   .sidebar__top { padding: 10px 14px; }
   .sidebar__toggle, .sidebar__foot, .sidebar__topo, .sb-items { display: none !important; }
+  .sb-quick-actions { display: flex !important; }
   .sidebar__title { opacity: 1 !important; transform: none !important; }
   .sidebar__scroll {
     display: flex;
@@ -1923,7 +2167,11 @@ dialog.modal::backdrop {
       </button>
       <div class="sidebar__title">
         <strong>末日求生 101</strong>
-        <span>做饭 · 储能 · 运维保养</span>
+        <span>水粮 · 做饭 · 储能 · 安全</span>
+      </div>
+      <div class="sb-quick-actions">
+        <button class="sb-qbtn" id="sbNightBtn" onclick="toggleNightMode()" title="切换 OLED 纯黑省电夜视模式">🌙 夜视</button>
+        <button class="sb-qbtn" onclick="window.print()" title="打印单页 A4 冰箱贴/配电箱应急速查卡">🖨️</button>
       </div>
     </div>
 
@@ -1940,7 +2188,8 @@ dialog.modal::backdrop {
       <div class="sb-foot-row">
         <span class="sb-globe">六口</span>
         <div class="sb-foot-note">
-          DJI Power 1000 V2 · 雪峰 GS-600<br>晶科 620W 光伏 · 本田静音发电机
+          <span id="pwaStatus"><i class="offline-dot"></i>支持断网离线访问</span><br>
+          电 · 气 · 水粮 · 安全全闭环
         </div>
       </div>
     </div>
@@ -1983,32 +2232,28 @@ dialog.modal::backdrop {
       </svg>
       <div class="brand__text">
         <h1>末日求生 <em>101</em></h1>
-        <p>学习 · 练习 · 准备 · 一家六口备灾基线</p>
+        <p>六口之家备灾手册 · 电 · 气 · 水粮 · 安全</p>
       </div>
     </header>
 
-    <!-- Top-Center Camera & Playback Toolbar -->
-    <div class="player" role="toolbar" aria-label="场景视角与自动演示">
-      <button class="pbtn" onclick="tiltStage(-1)" title="向左微调视角">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
-      </button>
-      <button class="pbtn" onclick="tiltStage(0)" title="复位场景视角">
+    <!-- Top-Center Scene, Night Mode & Print Toolbar -->
+    <div class="player" role="toolbar" aria-label="场景控制、夜视省电与打印">
+      <button class="pbtn" onclick="tiltStage(-1)" title="切换观察视角">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><polygon points="15.5,8.5 13.5,13.5 8.5,15.5 10.5,10.5" fill="#e8692b" stroke="none"/></svg>
-      </button>
-      <button class="pbtn" onclick="tiltStage(1)" title="向右微调视角">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg>
       </button>
       <button class="pbtn is-on" id="tagToggleBtn" onclick="toggleTags()" title="显示/隐藏设备引线标签">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><circle cx="7" cy="7" r="1.5" fill="currentColor"/></svg>
       </button>
       <div class="player__sep"></div>
-      <button class="pbtn" onclick="restartLesson()" title="回到本课第 1 步">
-        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"/></svg>
-      </button>
-      <button class="pbtn pbtn--play" id="playBtn" onclick="toggleAutoPlay()" title="自动播放步骤">
+      <button class="pbtn pbtn--play" id="playBtn" onclick="toggleAutoPlay()" title="自动播放本课步骤">
         <svg id="playIcon" viewBox="0 0 24 24" fill="currentColor"><polygon points="7,5 19,12 7,19"/></svg>
       </button>
       <button class="pbtn" id="speedBtn" onclick="cycleSpeed()" title="切换播放速度">1×</button>
+      <div class="player__sep"></div>
+      <button class="pbtn" id="nightBtn" onclick="toggleNightMode()" title="切换 OLED 纯黑省电夜视模式">🌙</button>
+      <button class="pbtn" onclick="window.print()" title="一键打印单页 A4 配电箱/冰箱应急速查卡">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+      </button>
     </div>
 
     <!-- Top-Right Course Progress & Gear Catalog Trigger -->
@@ -2029,7 +2274,7 @@ dialog.modal::backdrop {
         <span class="status__badge">🎒</span>
         <span class="status__credit">
           <small>实物装备基线</small>
-          <b>9 件核心器材 →</b>
+          <b>12 件核心器材 →</b>
         </span>
       </button>
     </div>
@@ -2070,14 +2315,84 @@ dialog.modal::backdrop {
 <dialog class="modal" id="lessonsModal">
   <div class="modal__head">
     <div>
-      <h3>全部备灾课程 · ALL LESSONS</h3>
-      <p>共 10 个互动单元 · 涵盖做饭、储能、运维保养手册与实物装备图鉴</p>
+      <h3>全部备灾模块 · ALL MODULES</h3>
+      <p>共 14 个互动单元 · 完整覆盖做饭、储能、水源主粮、安全急救、运维保养与自家精确设备档案</p>
     </div>
     <button class="modal__close" onclick="lessonsModal.close()" aria-label="关闭">✕</button>
   </div>
   <div class="modal__filters" id="modalFilters"></div>
   <div class="modal__grid" id="modalGrid"></div>
 </dialog>
+
+<!-- ==================== P1: SINGLE-PAGE A4 PRINTABLE EMERGENCY CARD ==================== -->
+<section class="print-sheet" id="printSheet" aria-label="A4 家庭停电停水应急速查卡">
+  <div class="ps-head">
+    <h1>一家六口停电 · 停水应急速查卡（贴配电箱 / 备灾柜内侧）</h1>
+    <span>总纲：电管光与信息 · 气管热食 · 先封马桶 · 严防一氧化碳</span>
+  </div>
+  <div class="ps-grid">
+    <div class="ps-box">
+      <h2>Ⅰ. 突发停电头 1 小时必做 5 件事</h2>
+      <ol>
+        <li><b>拔大功率插头</b>：拔掉空调、电热水器、电磁炉，防恢复供电浪涌冲击。</li>
+        <li><b>先抢接管道余水</b>：高层停电必停水！立即用浴缸、水桶接满自来水管道余水冲厕洗漱。</li>
+        <li><b>封死抽水马桶防堵</b>：确认停水后马桶盖贴封条禁冲，直接套<b>双层加厚黑垃圾袋 + 凝固剂</b>。</li>
+        <li><b>锁紧冰箱冷气</b>：冷藏调至 5°C、冷冻 -15°C，冷冻冰瓶移两瓶去冷藏，全天开门压到 ≤3 次。</li>
+        <li><b>点亮客厅单灯 + 开收音机</b>：点一盏暖光 LED 灯稳住老人孩子情绪，手机开省电模式。</li>
+      </ol>
+    </div>
+    <div class="ps-box">
+      <h2>Ⅱ. 救命操作红线（绝对禁止）</h2>
+      <ul>
+        <li id="psSolarRedline"><b>620W 光伏板 (2382×1134mm)</b>：Voc 49.08V（-10°C≈53.4V &lt; 快充 60V 上限），<b>严禁两块串联（必烧模块）</b>，仅限并联！</li>
+        <li id="psGenRedline"><b>本田 EU2200i 发电机</b>：<b>严禁室内/封闭阳台启动</b>；机油 SAE 10W-30（440mL），火花塞 NGK CR5HSB；熄火前先关油阀烧干化油器。</li>
+        <li><b>雪峰 GS-600 气炉</b>：<b>严禁放在电磁炉餐桌上使用</b>；用火同室必须挂<b>电池款 CO 报警器</b>并留窗缝通风。</li>
+        <li><b>DJI Power 1000 V2</b>：净电约 0.85 度；不用 220V 时<b>随手关掉 AC 逆变键</b>防空载偷电；禁带电饭煲/烧水壶。</li>
+      </ul>
+    </div>
+    <div class="ps-box ps-box--full">
+      <h2>Ⅲ. 岩谷 Iwatani BDP-250-A 气瓶电子秤称重余气速查表（标称总重 350g · 净含量 250g · 空罐皮重 100g）</h2>
+      <table class="ps-tbl">
+        <thead>
+          <tr><th>厨房秤总重（摘盖擦干）</th><th>350g（满罐）</th><th>288g（剩 3/4）</th><th>225g（半罐）</th><th>163g（剩 1/4）</th><th>100g（空罐）</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><b>剩余丁烷净重</b></td><td>250g (100%)</td><td>188g (75%)</td><td>125g (50%)</td><td>63g (25%)</td><td>0g (废弃前燃尽)</td></tr>
+          <tr><td><b>GS-600 大火可烧 (178g/h)</b></td><td>约 84 分钟</td><td>约 63 分钟</td><td>约 42 分钟</td><td>约 21 分钟（够煮一顿饭）</td><td>—</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="ps-box">
+      <h2>Ⅳ. 六口之家每日水 · 粮 · 卫生定额基线</h2>
+      <ul>
+        <li><b>饮用 + 做饭净水</b>：2.5L/人/天 × 6 = <b>15L / 天</b>（30 天共 450L；成品桶装水 + 重力净水器 + 煮沸双保险）。</li>
+        <li><b>应急如厕耗材</b>：6 人每天约 18–24 次 → 每月需<b>凝固剂 ≥600 袋 + 加厚黑垃圾袋 12 卷</b>。</li>
+        <li><b>主粮热量配比</b>：全家日均约 <b>11,000 kcal</b>（大米 1.8kg/天 + 肉鱼罐头 2 罐/天 + 食用油 + 食盐/多维片）。</li>
+        <li><b>急救刚需底线</b>：老人慢病处方药保持 <b>≥30 天滚动余量</b>；必配<b>蒙脱石散 + 口服补液盐Ⅲ</b>（防停水期腹泻脱水）。</li>
+      </ul>
+    </div>
+    <div class="ps-box">
+      <h2>Ⅴ. 周期运维口诀（防关键时刻罢工）</h2>
+      <ul>
+        <li><b>每月 1 号</b>：查户外电源电量维持 <b>50%–80%</b>；按一下 CO 报警器 TEST 键；查灭火器绿区压力。</li>
+        <li><b>每 3 个月</b>：电源完整充放一次；发电机挂负载跑 15 分钟烧干余油；GS-600 点火查 O 型密封圈。</li>
+        <li><b>每半年</b>：储油桶汽油倒进汽车轮换新油+稳定剂；清晨擦净光伏板查支架；盘点慢病药/罐头/桶装水效期。</li>
+        <li><b>每年一次</b>：全家六口拉总闸<b>全真断电断水演练 24 小时</b>。</li>
+      </ul>
+    </div>
+    <div class="ps-box ps-box--full">
+      <h2>Ⅵ. 自家关键信息档案（网页「自家设备档案」填写后自动同步至此，留空项可打印后手填）</h2>
+      <div class="ps-fill">
+        <div class="ps-line"><b>电源 / 快充 / 线材位置：</b><span id="psLocPower"></span></div>
+        <div class="ps-line"><b>气炉 / 岩谷气罐箱位置：</b><span id="psLocGas"></span></div>
+        <div class="ps-line"><b>储水桶 / 净水器 / 凝固袋位置：</b><span id="psLocWater"></span></div>
+        <div class="ps-line"><b>急救药箱 / 老人慢病药位置：</b><span id="psLocMed"></span></div>
+        <div class="ps-line"><b>本地 FM / AM 应急广播频率：</b><span id="psRadioFreq"></span></div>
+        <div class="ps-line"><b>断网失联全家第① / 第②集合点：</b><span id="psMeetPoint"></span></div>
+      </div>
+    </div>
+  </div>
+</section>
 
 <!-- ==================== EQUIPMENT HIGH-RES LIGHTBOX MODAL ==================== -->
 <dialog class="modal" id="gearModal">
@@ -2102,7 +2417,7 @@ const GEAR = {
     img: 'assets/power-station.webp',
     badge: '核心储能',
     price: '基线已有（约 ¥3,499）',
-    specs: '磷酸铁锂 1024Wh（约 4000 次循环）｜稳定输出 2600W｜4 个国标五孔 AC + 双 140W USB-C + SDC 拓展口｜重约 14.2kg',
+    specs: '磷酸铁锂 1024Wh（约 4000 循环）｜尺寸 448×225×230mm · 重 14.2kg｜稳定输出 2600W｜4×国标五孔 AC + 2×140W USB-C (PD3.1) + SDC 接口｜放电 -10~45°C / 充电 0~45°C',
     role: '管照明、通讯、路由器与冰箱短时续命；无内置 MC4 光伏口，需搭配 1.8kW 快充器或 MPPT 转接模块。'
   },
   stove: {
@@ -2113,19 +2428,19 @@ const GEAR = {
     img: 'assets/snowpeak-gs600.webp',
     badge: '主力做饭',
     price: '基线已有（约 ¥799）',
-    specs: 'HOME & CAMP Burner GS-600｜火力 2.4kW (2100kcal/h)｜瓶状折叠收纳重 1.4kg｜适用锅径 14–30cm',
+    specs: 'HOME & CAMP Burner GS-600｜展开 301×346×120mm / 折叠 90×120×255mm · 重 1.4kg｜火力 2.4kW (2100kcal/h) · 耗气 178g/h｜适用锅径 14–30cm｜内置铜导热片防掉压',
     role: '末日“气管热”核心：点火即着、不占宝贵电池电量，折叠后仅保温瓶大小，展开四脚大炉架稳托家庭汤锅。'
   },
   solarPanel: {
     id: 'solarPanel',
     name: '晶科 Tiger Neo 620W TOPCon 双玻太阳能板',
     short: '晶科 620W 太阳能板',
-    sub: 'Voc ≈ 49.5V · 晴天日发2.5-3度',
+    sub: '2382×1134mm · Voc 49.08V',
     img: 'assets/solar-panel.webp',
     badge: '无限续电',
     price: '京东实查约 ¥680',
-    specs: 'N 型 TOPCon 单晶硅双面双玻｜开路电压 Voc 49–50V（寒冬约 55V < 60V 上限）｜尺寸 2.38×1.13m｜重 27–32kg｜25 年功率质保',
-    role: '配合 1.8kW 快充器晴天约 2 小时充满 1 度电，日发电 2.5–3 度，让备灾系统从“撑几天”升级为“长期自持”。'
+    specs: 'JKM620N-66HL4M-BDV 双面双玻｜精确尺寸 2382×1134×30mm · 重 32.4kg｜Voc 49.08V（温漂 -0.25%/°C，-15°C≈54.0V < 60V）｜Isc 16.08A (<20A)｜25 年功率质保',
+    role: '配合 1.8kW 快充器晴天约 2 小时充满 1 度电，日发电 2.5–3 度；购买前请在「自家设备档案」核验阳台与电梯尺寸。'
   },
   fastCharger: {
     id: 'fastCharger',
@@ -2135,19 +2450,19 @@ const GEAR = {
     img: 'assets/fast-charger.webp',
     badge: '关键桥梁',
     price: '京东实查 ¥1,599',
-    specs: 'MC4 光伏输入 12–60V / 20A / 最高 1200W｜同时兼容汽车发电机行车快充｜铸铝散热鳍片 + SDC 高流接口',
+    specs: 'MC4 光伏输入 12–60V / 20A / 最高 1200W｜同时兼容汽车发电机行车快充｜铸铝散热鳍片 + SDC 高流接口｜建议配 4mm²/6mm² 国标光伏延长线穿窗放室内',
     role: '打通 620W 工业大板与 DJI Power 1000 V2 的唯一正道配件（¥399 小转接模块限 30V 接不了大板）。'
   },
   generator: {
     id: 'generator',
     name: '本田静音变频汽油发电机 + 20L 储油桶',
     short: '本田静音汽油发电机',
-    sub: '阴雨补电 · 冰箱抢救主力',
+    sub: '10W-30 机油 · 阴雨补电兜底',
     img: 'assets/generator.webp',
     badge: '阴雨兜底',
     price: '基线已有 + 燃油稳定剂',
-    specs: '静音变频汽油发电｜发电成本约 ¥3–5/度｜建议加燃油稳定剂常备 20–40L 汽油（每半年轮换一次）',
-    role: '连续阴雨台风天补电与抢救冰箱冻肉的硬核兜底，但严禁室内使用（防一氧化碳中毒）且需注意噪音暴露。'
+    specs: '默认基线 Honda EU2200i（可在「自家设备档案」切 EU10i/EU30is/自定义）｜机油 SAE 10W-30（440mL）｜油箱 3.6L（1/4载 8.1h / 满载 3.2h）｜火花塞 NGK CR5HSB',
+    role: '连续阴雨台风天补电与抢救冰箱冻肉的硬核兜底；严禁室内或封闭阳台启动，每次试机熄火前关油阀烧干化油器余油。'
   },
   canisters: {
     id: 'canisters',
@@ -2192,10 +2507,43 @@ const GEAR = {
     price: '系统稳定运行 8–10 年保障',
     specs: '克重电子秤（精度 1g 称重查余气：岩谷 BDP-250-A 满罐 350g 减皮重 100g）｜数字万用表（测开路电压 Voc）｜光伏软毛刷 + 备用气炉 O 型密封圈',
     role: '备灾最怕“用时方恨坏”：靠月度查电量、季度试机点火、半年换油清灰、年度全真停电演练守住底线。'
+  },
+  waterSanitation: {
+    id: 'waterSanitation',
+    name: '食品级带龙头储水桶 + 重力净水器 + 折叠断水马桶组',
+    short: '储水净水 + 断水马桶组',
+    sub: '六口15L/天 · 凝固袋防马桶堵死',
+    img: 'assets/water-sanitation.webp',
+    badge: '水源与卫生',
+    price: '储水桶+折叠马桶+凝固袋约 ¥260 / 重力净水器约 ¥580',
+    specs: '15L×N 食品级 PE 带龙头储水桶｜304 不锈钢双芯重力超滤净水桶（无需插电）｜折叠应急坐便器 + 双层加厚黑垃圾袋 + 高分子排泄物除臭凝固剂',
+    role: '高层停电必停水：饮用靠“成品水+重力过滤煮沸”，卫生靠“第一时间封死原马桶，改套黑袋+凝固剂”，避免第一天全屋卫生崩溃。'
+  },
+  foodStock: {
+    id: 'foodStock',
+    name: '六口之家耐储主粮周转箱（真空大米/肉罐头/食用油/压缩饼干）',
+    short: '耐储主粮周转箱',
+    sub: '日均11,000千卡 · 先进先出轮换',
+    img: 'assets/emergency-food.webp',
+    badge: '主粮热量',
+    price: '日常买菜滚动储备（零过期浪费）',
+    specs: '5kg 真空砖装东北大米（保质 18–24 个月）｜挂面｜火腿午餐肉/红烧肉拉环铁罐头（保质 36 个月）｜5L 压榨食用油｜90 压缩饼干铁桶兜底',
+    role: '跟雪峰气炉与岩谷气罐配成闭环：大米+油+肉罐头提供一家六口每天 11,000 kcal 热饭，90 压缩干粮作为免开火最后底牌。'
+  },
+  safetyMedkit: {
+    id: 'safetyMedkit',
+    name: '电池款 CO 报警器 + 灭火器 + 手摇收音机 + 分层急救药箱',
+    short: 'CO报警·消防·药箱',
+    sub: '防中毒防火 · 断网听广播 · 慢病药',
+    img: 'assets/safety-radio-medkit.webp',
+    badge: '安全与急救',
+    price: '四件套合计约 ¥320（保命刚需）',
+    specs: '独立电池数显一氧化碳（CO）报警器｜家用水基/干粉灭火器｜手摇+太阳能全波段 AM/FM 应急收音机｜30天老人慢病药+口服补液盐Ⅲ+外伤烫伤急救包',
+    role: '守住室内用气炉和备汽油的安全红线；基站断电没信号时靠收音机接收政府救援指令；停水期防腹泻脱水与慢病断药。'
   }
 };
 
-/* ==================== CATEGORIES & LESSONS (COOKING / STORAGE / MAINTENANCE) ==================== */
+/* ==================== CATEGORIES & LESSONS ==================== */
 const CATEGORIES = [
   {
     id: 'cooking',
@@ -2216,6 +2564,24 @@ const CATEGORIES = [
     lessons: ['power', 'calc', 'panel', 'order']
   },
   {
+    id: 'waterfood',
+    name: '水源与主粮',
+    full: '水源卫生与耐储主粮',
+    en: 'WATER, SANITATION & FOOD',
+    color: '#d4e6ec',
+    icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>`,
+    lessons: ['water', 'food']
+  },
+  {
+    id: 'safetycat',
+    name: '安全与急救',
+    full: '防中毒·消防·收音机·急救',
+    en: 'SAFETY, RADIO & MEDKIT',
+    color: '#efd8d3',
+    icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><line x1="12" y1="8" x2="12" y2="14"/><line x1="9" y1="11" x2="15" y2="11"/></svg>`,
+    lessons: ['safety']
+  },
+  {
     id: 'maint',
     name: '运维保养手册',
     full: '运维保养手册',
@@ -2227,11 +2593,11 @@ const CATEGORIES = [
   {
     id: 'catalog',
     name: '装备图鉴',
-    full: '实物装备图鉴',
-    en: 'GEAR SHOWCASE',
+    full: '实物装备图鉴与精确档案',
+    en: 'GEAR & HOME PROFILE',
     color: '#e8DFce',
     icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="7" width="16" height="14" rx="2"/><path d="M9 7V5a3 3 0 0 1 6 0v2"/><line x1="4" y1="12" x2="20" y2="12"/></svg>`,
-    lessons: ['gear']
+    lessons: ['gear', 'profile']
   }
 ];
 
@@ -2471,6 +2837,106 @@ const LESSONS = [
     ]
   },
 
+  /* -------------------- 7B. 水源与主粮：饮水与断水马桶方案 -------------------- */
+  {
+    id: 'water',
+    cat: 'waterfood',
+    tag: '水源与如厕',
+    emoji: '💧',
+    heroImg: 'assets/water-sanitation.webp',
+    t: '饮水与断水马桶方案：比没电更急的生死线',
+    d: '高层停电必停二次供水！守住一家六口每天 15L 净水与“不堵死马桶”的两条底线。',
+    hud: [['六口净水定额', '2.5L/人 × 6 = 15L/天'], ['净化双保险', '无电重力超滤 + 气炉煮沸'], ['断水马桶铁律', '先贴封条 · 双层黑袋 + 凝固剂']],
+    explain: [
+      '城市高层住宅靠水泵加压二次供水，一旦大面积停电，自来水往往在 1–4 小时内同步断流。人可以十几天不插电，但断水 3 天就会脱水，断水 1 天家里马桶就会因无法冲排而全屋恶臭瘫痪。',
+      '最稳妥的家庭方案不是囤几百瓶占地方的小矿泉水，而是“常备 8–10 桶大桶成品水（保前 10 天）+ 一台无需插电的不锈钢重力超滤净水器（过滤雨水/河水/小区消防景观水）+ 雪峰气炉彻底煮沸”。'
+    ],
+    gearIds: ['waterSanitation', 'cookware', 'stove'],
+    tips: [
+      '突发停电头 15 分钟第一动作：趁市政管道还有余压，立刻把家里浴缸、洗脸盆、空桶全部接满自来水（专供擦洗与冲厕备用）。',
+      '电动燃气热水器储水箱或电热水器内胆里通常存有 40–60L 干净存水，紧急时关闭进水阀、打开排污口即可放出应急生活水。',
+      '排泄物高分子凝固剂（像猫砂/纸尿裤吸水树脂）1 小包 7–10g 即可在 30 秒内把液体固化除臭，打死结丢入专用带盖垃圾桶，绝对不要往断水马桶下水道里硬倒。'
+    ],
+    props: [
+      { gear: 'waterSanitation', x: 42, y: 52, w: 46, dx: 0, dy: -48, align: 'center' },
+      { gear: 'cookware', x: 79, y: 33, w: 25, dx: 0, dy: -42, align: 'right' },
+      { gear: 'stove', x: 78, y: 69, w: 26, dx: 0, dy: 42, align: 'right' }
+    ],
+    links: [[42, 52, 79, 33, false], [78, 69, 79, 33, true]],
+    steps: [
+      ['认清底线：六口人每天至少 15 升净水', '每人每天最低饮水 1.5L + 煮饭泡面 1L = 2.5L/人；一家六口每天刚需 15L 饮用级净水（不含洗脸刷牙）。14 天需要 210L，30 天高达 450L！', 'waterSanitation', ['2.5L/人/天', '六口每天 15L', '30 天需 450L']],
+      ['停电第 1 小时：抢接余水 + 封死抽水马桶', '停电立刻接满浴缸与水盆。一旦确认停水，第一时间拿胶带把家里抽水马桶冲水键贴上封条（防老人孩子习惯性按冲水耗尽水箱并堵死立管）！', 'waterSanitation', ['抢接管道余水', '马桶冲水键贴封条']],
+      ['断水如厕正解：折叠坐便器/原马桶套双层黑袋', '在原马桶圈（抽干存水弯或垫纸）或折叠应急马桶上套“两层加厚黑色垃圾袋”，每次如厕后撒 1 包高分子除臭凝固剂（30 秒成胶状无味），单次内袋扎紧密封。', 'waterSanitation', ['套双层加厚黑袋', '每次 1 包凝固剂', '6人每天约20袋']],
+      ['三级净水防线：成品桶装水 → 重力超滤 → 煮沸', '前 7–10 天喝家里囤的 15L/18.9L 桶装水；长期断供时用小区雨水/景观水先经纱布沉淀 → 倒入无电重力超滤净水桶除菌除泥沙 → 最后上雪峰气炉煮沸灌入保温壶。', 'cookware', ['无电重力超滤', '气炉烧开进保温壶', '严禁喝生水防腹泻']],
+      ['极限节水洗漱：免洗消毒与灰水复用', '碗盘套食品级保鲜袋盛饭，吃完揭袋免洗碗！洗手用 75% 酒精免洗凝胶或湿巾；淘米水、擦脸水收集起来用于拖地除尘。', 'stove', ['碗套保鲜袋免洗碗', '免洗凝胶+湿巾替代']]
+    ]
+  },
+
+  /* -------------------- 7C. 水源与主粮：主粮轮换与水粮备量计算器 -------------------- */
+  {
+    id: 'food',
+    cat: 'waterfood',
+    tag: '互动计算',
+    emoji: '🥫',
+    calc: 'ration',
+    heroImg: 'assets/emergency-food.webp',
+    t: '水·粮·如厕耗材综合备量计算器',
+    d: '拖动天数，一次算清一家六口需要囤多少升水、几砖真空米、多少罐肉罐头与凝固剂。',
+    hud: [['全家日均热量', '约 11,000 kcal (六口人)'], ['零浪费原则', '日常吃旧补新 (FIFO)'], ['免开火底牌', '90 压缩饼干铁桶兜底']],
+    explain: [
+      '很多家庭囤了一箱气罐却忘了盘点米面油盐，或者买了一堆平时根本不吃的难吃应急口粮，三年后全部过期扔掉。最聪明的家庭主粮储备叫“深仓轮换（Deep Pantry）”：只囤全家人平时爱吃的 5kg 真空砖装大米、挂面、午餐肉/红烧肉铁罐头和桶装花生油。',
+      '每买一袋新米放进备灾箱最里侧，做饭拿最外侧最早日期的那一砖——平时零额外花销、零过期浪费，真断供时全家吃的是热腾腾的白米饭配红烧肉，心理稳定度远超啃干粮。'
+    ],
+    gearIds: ['foodStock', 'waterSanitation', 'canisters', 'cookware'],
+    tips: [
+      '大米一定要买“六面硬砖真空包装”（保质期 18–24 个月防虫防霉），搬运时轻拿轻放防漏气；一旦发现某袋松软漏气就优先拆开日常吃掉。',
+      '停水限水期严禁大量吃过咸的腊肉、咸鱼和重辣调料——高盐会剧烈加剧口渴与肾脏排水负担！',
+      '别漏掉“食盐 + 白糖 + 复合维生素片”：长期只吃精米和罐头容易缺乏维 C 与 B 族引发口腔溃疡和免疫力下降，一瓶几十块的复合维生素能顶替新鲜果蔬缺口。'
+    ],
+    props: [
+      { gear: 'foodStock', x: 38, y: 53, w: 44, dx: 0, dy: -48, align: 'center' },
+      { gear: 'waterSanitation', x: 76, y: 31, w: 26, dx: 0, dy: -42, align: 'right' },
+      { gear: 'canisters', x: 76, y: 68, w: 25, dx: 0, dy: 42, align: 'right' }
+    ],
+    links: [[38, 53, 76, 68, true]]
+  },
+
+  /* -------------------- 7D. 安全与急救：防中毒·消防·收音机·药箱 -------------------- */
+  {
+    id: 'safety',
+    cat: 'safetycat',
+    tag: '保命底线',
+    emoji: '🧯',
+    heroImg: 'assets/safety-radio-medkit.webp',
+    t: '安全与急救：CO 报警·消防·收音机·药箱',
+    d: '室内点气炉、家里存汽油、通讯全断网、老人不能断药——守住不发生次生悲剧的底线。',
+    hud: [['防中毒红线', '独立电池款数显 CO 报警器'], ['断网信息源', '手摇/太阳能 AM/FM 收音机'], ['医药硬指标', '老人慢病药 ≥30天 + 补液盐Ⅲ']],
+    explain: [
+      '历史飓风与暴雪大停电统计显示，停电期间造成家庭伤亡最多的往往不是寒冷和饥饿，而是“发电机/炭火/燃气一氧化碳中毒”、“蜡烛/气炉引发火灾”以及“老人慢性病断药或饮用不洁水腹泻脱水”。',
+      '花三百多元配齐“数显 CO 报警器 + 水基灭火器 + 手摇全波段收音机 + 分层急救药箱”，是整套电与气系统敢在家里放心启用的安全护城河。'
+    ],
+    gearIds: ['safetyMedkit', 'stove', 'generator', 'powerStation'],
+    tips: [
+      '注意区分“烟雾报警器”和“一氧化碳（CO）报警器”！烟雾报警器测不出一氧化碳，必须买带电化学传感器、装 5 号干电池（不依赖 220V 市电）的独立数显 CO 报警器。',
+      '绝对不要用蜡烛照明！家里有老人孩子极易碰倒引燃窗帘被褥，照明 100% 用低功耗暖光 LED 营地灯。',
+      '提前用收音机搜好你所在城市的省/市交通广播与应急广播 FM/AM 频率，用记号笔直接贴在收音机背面和 A4 应急卡上。'
+    ],
+    props: [
+      { gear: 'safetyMedkit', x: 43, y: 54, w: 43, dx: 0, dy: -48, align: 'center' },
+      { gear: 'stove', x: 19, y: 29, w: 23, dx: 0, dy: -40, align: 'left' },
+      { gear: 'generator', x: 79, y: 31, w: 25, dx: 0, dy: -40, align: 'right' },
+      { gear: 'powerStation', x: 79, y: 68, w: 24, dx: 0, dy: 42, align: 'right' }
+    ],
+    links: [],
+    steps: [
+      ['防隐形杀手：独立电池款 CO 报警器', '一氧化碳无色无味，在室内用雪峰气炉煮饭或窗外飘入发电机尾气都可能积聚。在餐厅/客厅呼吸高度（距地 1.2–1.5m）挂一个干电池数显 CO 报警器，读数超 30ppm 立刻熄火开窗。', 'safetyMedkit', ['干电池独立供电', '数显 >30ppm 即告警', '严禁把油机放室内']],
+      ['消防双保险：水基灭火器 + 灭火毯', '家里存有岩谷气罐、汽油与锂电池，厨房与玄关逃生口各放一具水基型或 ABC 干粉灭火器（水基可灭油锅/电器初起火且无粉尘窒息）；灶边挂一张玻纤灭火毯，油锅起火一盖即灭。', 'safetyMedkit', ['水基/ABC 干粉灭火器', '玻纤灭火毯盖油锅', '禁用蜡烛明火照明']],
+      ['断网不失联：手摇+太阳能全波段收音机', '大停电 4–8 小时后移动基站备用蓄电池耗尽，手机将彻底变成无信号砖头。手摇/太阳能 AM/FM 收音机是接收政府救灾通告、应急供水车位置与撤离指令的唯一单向可靠通道。', 'safetyMedkit', ['基站断电后唯一信源', '支持手摇/太阳能/干电池', '提前抄写本地 FM/AM 频率']],
+      ['六口之家分层急救药箱（慢病+防脱水）', '① 老人高血压/糖尿病/心脏等处方慢病药永远保持 ≥30 天滚动余量；② 停水期腹泻极易致命，必配“蒙脱石散 + 口服补液盐Ⅲ”及退烧止痛药；③ 碘伏棉签、无菌敷料与气炉烫伤膏。', 'safetyMedkit', ['老人慢病药 ≥30天', '口服补液盐Ⅲ防脱水', '退烧/外伤/烫伤常备']],
+      ['全家失联约定：两级线下集合点', '万一灾害发生时六口人分散在学校、公司、菜场且手机断网，提前约定：第①集合点（自家客厅/小区南门广场）与第②跨区集合点（小区封控进不去时的亲友家或防灾公园）。', 'powerStation', ['小区内第①集合点', '跨街区第②集合点', '打印写进 A4 应急卡']]
+    ]
+  },
+
   /* -------------------- 8. 运维保养手册：周期保养 -------------------- */
   {
     id: 'care',
@@ -2500,11 +2966,11 @@ const LESSONS = [
     ],
     links: [],
     steps: [
-      ['每月 1 号：查电源存放电量', '看一眼 DJI Power 1000 V2 屏幕电量，保持在 50%–80% 黄金区间存放；切忌长期 100% 满电暴晒，更不能 0% 空电搁置导致电芯馈电损坏。', 'powerStation', ['保持 50%–80% 存放', '禁长期满电或空电']],
-      ['每 3 个月：三大主力拉出来试机', '① 户外电源做一次完整充放电校准 BMS；② 本田发电机加挂负载启动跑 15 分钟；③ 雪峰 GS-600 装罐点火试烧 3 分钟，检查进气口橡胶密封圈有无干裂。', 'maintKit', ['电源完整充放校准', '发电机试跑 15 分钟', 'GS-600 查密封圈试火']],
-      ['每半年：轮换汽油、清灰与称气罐', '储油桶里的汽油倒进私家车油箱用掉，重新打新油并加燃油稳定剂；清洗太阳能板鸟粪积灰并紧固防风螺丝；摘盖擦干后用厨房电子秤抽检岩谷 BDP-250-A 余量（满罐总重 350g，空罐皮重 100g，总重减 100g 即剩余丁烷克数）。', 'generator', ['汽油半年轮换加稳定剂', '光伏板清灰查支架', '岩谷350g减100g皮重']],
-      ['每年一次：全家拉闸全真演练 24 小时', '选一个周末主动拉掉家里总闸一天，一家六口真靠光伏+电池+气炉吃住 24 小时。老人会不会装气罐？线够不够长？演练暴露的真问题比任何清单都管用。', 'maintKit', ['全真断电 24 小时', '全家老小上手实操']],
-      ['气罐与电源的日常存放铁律', '气罐整箱放室内阴凉干燥低处、远离灶台热源，绝不放阳光直射阳台。结合日常吃火锅“先进先出”轮换库存，永远保持新鲜保质期。', 'canisters', ['阴凉干燥避热源', '先进先出火锅轮换']]
+      ['每月 1 号：查电源电量与安全报警器', '看一眼 DJI Power 1000 V2 电量维持在 50%–80% 存放；按一下一氧化碳（CO）报警器 TEST 自检键确认蜂鸣正常；看一眼灭火器压力表指针是否在绿色正常区。', 'powerStation', ['电源保持 50%–80%', 'CO 报警器按 TEST', '灭火器指针在绿区']],
+      ['每 3 个月：三大动力与净水收音机试机', '① 户外电源做一次完整充放电校准 BMS；② 本田发电机挂负载跑 15 分钟后关油阀烧干化油器余油；③ 雪峰 GS-600 装罐试火查密封圈；④ 手摇收音机开机试收台。', 'maintKit', ['电源完整充放校准', '油机跑15m烧干化油器', 'GS-600 查密封圈试火']],
+      ['每半年：轮换汽油水粮、清灰与称气罐', '储油桶汽油倒进汽车轮换新油+稳定剂；清晨擦洗光伏板并紧固支架；摘盖擦干用电子秤抽检岩谷 BDP-250-A（350g 满罐减 100g 皮重）；检查桶装水、真空米、罐头与老人慢病药效期，临期吃旧补新。', 'generator', ['汽油与水粮半年轮换', '光伏板清灰查支架', '慢病药与气罐盘点']],
+      ['每年一次：全家拉闸断电断水演练 24 小时', '选一个周末主动拉掉总闸并封贴抽水马桶一天，一家六口真靠光伏+电池+气炉+桶装水+凝固袋吃住 24 小时。老人会不会装气罐套凝固袋？演练一次胜过百页清单。', 'maintKit', ['断电+断水全真 24h', '全家老小实操过关']],
+      ['危险品与口粮的日常存放铁律', '岩谷气罐（<40°C，5年内用完）与汽油桶放阴凉通风低处、远离热源与电磁炉；真空大米防磕碰漏气；所有应急线材贴大字标签统一装透明箱。', 'canisters', ['气罐<40°C避热源', '线材贴标入透明箱']]
     ]
   },
 
@@ -2551,30 +3017,63 @@ const LESSONS = [
     emoji: '🎒',
     explore: true,
     heroImg: 'assets/power-station.webp',
-    t: '一家六口备灾实物装备图鉴',
-    d: '点击左侧地形台上的任意真实设备（或右侧清单），查看高清大图、参数与配置逻辑。',
-    hud: [['核心装备数', '9 组写实器材全览'], ['分工总纲', '电管信息和光 · 气管热'], ['增量预算', '¥2,279（快充+620W光伏）+ ¥120（20罐气）']],
+    t: '一家六口备灾 12 件实物装备图鉴',
+    d: '完整覆盖电、气、水源如厕、耐储主粮、安全急救与运维点检的 12 组真实器材总览。',
+    hud: [['核心装备数', '12 组写实器材全闭环'], ['六大生死线', '电 · 气 · 水 · 厕 · 粮 · 安'], ['离线与打印', '支持断网 PWA + A4 应急卡打印']],
     explain: [
-      '这套方案没有花哨昂贵的智商税玩具：每一件都是经过工业验证或户外严苛考验的成熟量产设备——大疆 1 度电快充生态、晶科电站级 620W 光伏板、本田变频油机与雪峰折叠卡式炉。',
-      '点击任意器材卡片上的缩略图即可弹出高清实物检视窗，核对接口细节与采购参数。'
+      '从早期的“电 + 气”双核升级为完整的家庭六维防线：大疆 1 度电 + 晶科 620W 光伏 + 本田油机保电，雪峰 GS-600 + 岩谷 BDP-250-A 保热食，重力净水 + 凝固袋防断水卫生崩盘，深仓米罐头保体力，CO 报警器 + 灭火器 + 手摇收音机 + 药箱守住安全底线。',
+      '点击任意器材卡片即可弹出高清实物大图与配置参数；右上角支持切换 OLED 夜视省电模式或一键打印 A4 应急速查卡贴在配电箱内侧。'
     ],
-    gearIds: ['powerStation', 'stove', 'solarPanel', 'fastCharger', 'generator', 'canisters', 'cookware', 'homeLoads', 'maintKit'],
+    gearIds: ['powerStation', 'stove', 'solarPanel', 'fastCharger', 'generator', 'canisters', 'cookware', 'homeLoads', 'waterSanitation', 'foodStock', 'safetyMedkit', 'maintKit'],
     tips: [
-      '采购优先级：先配齐 ¥120 的 20 罐丁烷气（立刻解决 30 天热饭热水），再配 ¥2,279 的 1.8kW 快充 + 620W 光伏板（解决长期不断电）。',
-      '所有线材插头（MC4 转接线、SDC 快充线、220V 防雨插线板）统一收纳在电源旁专用透明防水箱并贴上大字标签，停电摸黑 3 分钟内即可完成连线。'
+      '建议现在就在手机浏览器点击“分享 → 添加到主屏幕”，利用内置 PWA 离线缓存把整本手册和 12 张器材高清图永久保存在手机本地，彻底断网也能秒开。',
+      '点击顶栏“🖨️ A4卡”打印一张纸质速查卡，手填好自家器材存放位置、本地 FM 广播频率与失联集合点，塑封贴在配电箱旁，家里老人小孩也能照单操作。'
     ],
     props: [
-      { gear: 'solarPanel', x: 17, y: 22, w: 21, dx: 0, dy: -34, align: 'center', compact: true },
-      { gear: 'powerStation', x: 50, y: 22, w: 20, dx: 0, dy: -34, align: 'center', compact: true },
-      { gear: 'generator', x: 83, y: 22, w: 20, dx: 0, dy: -34, align: 'center', compact: true },
-      { gear: 'fastCharger', x: 17, y: 50, w: 18, dx: 0, dy: -32, align: 'center', compact: true },
-      { gear: 'homeLoads', x: 50, y: 50, w: 20, dx: 0, dy: -34, align: 'center', compact: true },
-      { gear: 'maintKit', x: 83, y: 50, w: 19, dx: 0, dy: -32, align: 'center', compact: true },
-      { gear: 'canisters', x: 17, y: 77, w: 19, dx: 0, dy: -32, align: 'center', compact: true },
-      { gear: 'stove', x: 50, y: 77, w: 20, dx: 0, dy: -32, align: 'center', compact: true },
-      { gear: 'cookware', x: 83, y: 77, w: 18, dx: 0, dy: -32, align: 'center', compact: true }
+      { gear: 'solarPanel', x: 14, y: 22, w: 18, dx: 0, dy: -32, align: 'center', compact: true },
+      { gear: 'powerStation', x: 38, y: 22, w: 17, dx: 0, dy: -32, align: 'center', compact: true },
+      { gear: 'fastCharger', x: 62, y: 22, w: 16, dx: 0, dy: -30, align: 'center', compact: true },
+      { gear: 'generator', x: 86, y: 22, w: 17, dx: 0, dy: -32, align: 'center', compact: true },
+      { gear: 'canisters', x: 14, y: 50, w: 17, dx: 0, dy: -30, align: 'center', compact: true },
+      { gear: 'stove', x: 38, y: 50, w: 18, dx: 0, dy: -30, align: 'center', compact: true },
+      { gear: 'cookware', x: 62, y: 50, w: 16, dx: 0, dy: -30, align: 'center', compact: true },
+      { gear: 'homeLoads', x: 86, y: 50, w: 17, dx: 0, dy: -32, align: 'center', compact: true },
+      { gear: 'waterSanitation', x: 14, y: 78, w: 18, dx: 0, dy: -30, align: 'center', compact: true },
+      { gear: 'foodStock', x: 38, y: 78, w: 18, dx: 0, dy: -30, align: 'center', compact: true },
+      { gear: 'safetyMedkit', x: 62, y: 78, w: 18, dx: 0, dy: -30, align: 'center', compact: true },
+      { gear: 'maintKit', x: 86, y: 78, w: 17, dx: 0, dy: -30, align: 'center', compact: true }
     ],
-    links: [[17, 22, 17, 50, false], [17, 50, 50, 22, false], [17, 77, 50, 77, true], [50, 77, 83, 77, true]]
+    links: [[14, 22, 38, 22, false], [14, 50, 38, 50, true], [38, 50, 62, 50, true]]
+  },
+
+  /* -------------------- 11. P3 自家设备精确规格档案 & 阳台适配校核 -------------------- */
+  {
+    id: 'profile',
+    cat: 'catalog',
+    tag: '精确档案',
+    emoji: '📐',
+    calc: 'profile',
+    heroImg: 'assets/solar-panel.webp',
+    t: '自家设备精确参数与阳台校核',
+    d: '锁定本田发电机精确维保型号（机油/火花塞/续航），并实测校核阳台尺寸、电梯搬运、寒冬 Voc 与 MC4 线径，自动同步到 A4 应急卡。',
+    hud: [['光伏板精确尺寸', '2382 × 1134 × 30 mm (32.4kg)'], ['机油统一标号', 'SAE 10W-30 (API SJ+)'], ['数据持久化', '自动存入本机并同步 A4 打印卡']],
+    explain: [
+      '备灾设备最怕参数含糊：发电机换机油差 100mL 会拉缸或冒蓝烟，买 620W 大板（2.38 米长）没提前量电梯轿厢和阳台尺寸可能导致送货上不了楼，MC4 延长线买细了穿窗过长会白白发热损耗发电量。',
+      '在此页锁定你家实机型号并填入阳台与存放位置实测值，所有数据自动保存在本机浏览器中（离线可用），点击打印即可输出一份完全贴合你家实况的 A4 专属应急卡。'
+    ],
+    gearIds: ['generator', 'solarPanel', 'fastCharger', 'powerStation', 'stove', 'canisters'],
+    tips: [
+      '本田变频发电机（EU2200i / EU10i / EU30is）新机磨合满 20 小时须首次换机油，之后每累计运行 100 小时或每 6 个月更换一次 SAE 10W-30 机油，并常备 1 支对应型号 NGK 火花塞。',
+      '如果实测电梯轿厢对角高小于 242cm 或阳台净宽不足，不必硬塞 620W 超长板：可改选 450W 常规尺寸板（约 1722×1134mm，重约 22kg，Voc≈39V），两块并联也能跑满 900W。',
+      '穿窗 MC4 光伏延长线优先选带 TUV 认证的 4mm² 或 6mm² 镀锡铜双层绝缘线（耐紫外线防老化），穿过推拉窗缝可配 1 米扁平免打孔过窗线。'
+    ],
+    props: [
+      { gear: 'generator', x: 22, y: 31, w: 28, dx: 0, dy: -42, align: 'left' },
+      { gear: 'solarPanel', x: 54, y: 49, w: 36, dx: 0, dy: -46, align: 'center' },
+      { gear: 'fastCharger', x: 22, y: 69, w: 24, dx: 0, dy: 40, align: 'left' },
+      { gear: 'powerStation', x: 82, y: 65, w: 25, dx: 0, dy: 40, align: 'right' }
+    ],
+    links: [[54, 49, 22, 69, false], [22, 69, 82, 65, false], [22, 31, 82, 65, true]]
   }
 ];
 
@@ -2602,6 +3101,117 @@ let gasWinter = false;
 let gasMeasuredG = 225;
 let gasTareG = 100;
 const GAS_NET_G = 250;
+let rationDays = 14;
+
+/* ==================== P3: HOME HARDWARE PROFILE & BALCONY VERIFIER STATE ==================== */
+const HONDA_MODELS = {
+  EU2200i: { name: 'Honda EU2200i', ratedW: 1800, peakW: 2200, oilGrade: 'SAE 10W-30', oilMl: 440, tankL: 3.6, runQuarterH: 8.1, runRatedH: 3.2, plug: 'NGK CR5HSB', weightKg: 21.1 },
+  EU10i:   { name: 'Honda EU10i',   ratedW: 900,  peakW: 1000, oilGrade: 'SAE 10W-30', oilMl: 250, tankL: 2.1, runQuarterH: 7.5, runRatedH: 3.2, plug: 'NGK CR4HSB', weightKg: 13.0 },
+  EU30is:  { name: 'Honda EU30is',  ratedW: 2800, peakW: 3000, oilGrade: 'SAE 10W-30', oilMl: 580, tankL: 13.0, runQuarterH: 18.0, runRatedH: 6.9, plug: 'NGK BPR5ES', weightKg: 59.0 },
+  custom:  { name: '自定义本田机型', ratedW: 2000, peakW: 2200, oilGrade: 'SAE 10W-30', oilMl: 440, tankL: 4.0, runQuarterH: 8.0, runRatedH: 3.5, plug: '见机身说明书', weightKg: 22.0 }
+};
+
+const ORIENT_MAP = {
+  south: { label: '正南（最优 100%）', factor: 1.0, kwh: 2.8 },
+  se_sw: { label: '东南 / 西南（82%）', factor: 0.82, kwh: 2.3 },
+  east_west: { label: '正东 / 正西（65%）', factor: 0.65, kwh: 1.8 },
+  north: { label: '正北（仅散射 25%）', factor: 0.25, kwh: 0.7 }
+};
+
+const DEFAULT_PROFILE = {
+  genModel: 'EU2200i',
+  customGenName: '本田静音发电机',
+  customOilMl: 440,
+  customTankL: 3.6,
+  customPlug: 'NGK CR5HSB',
+  balconyLenCm: 320,
+  balconyWidCm: 135,
+  balconyDir: 'south',
+  elevDoorCm: 85,
+  elevDiagCm: 248,
+  cableLenM: 8,
+  minTempC: -10,
+  locPower: '',
+  locGas: '',
+  locWater: '',
+  locMed: '',
+  radioFreq: '',
+  meetPoint: ''
+};
+
+let homeProfile = { ...DEFAULT_PROFILE };
+try {
+  const savedP = JSON.parse(localStorage.getItem('apoc_home_profile_v1') || 'null');
+  if (savedP && typeof savedP === 'object') homeProfile = { ...DEFAULT_PROFILE, ...savedP };
+} catch (e) {}
+
+function getActiveGenSpec() {
+  const base = HONDA_MODELS[homeProfile.genModel] || HONDA_MODELS.EU2200i;
+  if (homeProfile.genModel !== 'custom') return base;
+  return {
+    ...base,
+    name: homeProfile.customGenName || '自定义本田机型',
+    oilMl: Number(homeProfile.customOilMl) || 440,
+    tankL: Number(homeProfile.customTankL) || 3.6,
+    plug: homeProfile.customPlug || '见说明书'
+  };
+}
+
+function calcProfileMetrics() {
+  const len = Number(homeProfile.balconyLenCm) || 0;
+  const wid = Number(homeProfile.balconyWidCm) || 0;
+  const door = Number(homeProfile.elevDoorCm) || 0;
+  const diag = Number(homeProfile.elevDiagCm) || 0;
+  const cable = Math.max(1, Number(homeProfile.cableLenM) || 8);
+  const tMin = Number.isFinite(Number(homeProfile.minTempC)) ? Number(homeProfile.minTempC) : -10;
+  const dir = ORIENT_MAP[homeProfile.balconyDir] || ORIENT_MAP.south;
+
+  // Jinko 620W exact dimensions: 238.2 x 113.4 x 3.0 cm, Voc=49.08V (-0.25%/C), Vmp~41V, Imp~15.1A
+  const fitsBalcony = Math.max(len, wid) >= 240 && Math.min(len, wid) >= 115;
+  const fitsElevator = diag >= 242 && door >= 75;
+  const vocCold = +(49.08 * (1 + 0.0025 * (25 - tMin))).toFixed(2);
+  const vocSafe = vocCold < 60;
+
+  // Round-trip cable voltage drop at Imp = 15.1A, Vmp = 41V, copper rho = 0.0175 ohm*mm2/m
+  const drop4 = +(2 * cable * (0.0175 / 4) * 15.1).toFixed(2);
+  const loss4Pct = +((drop4 / 41) * 100).toFixed(1);
+  const drop6 = +(2 * cable * (0.0175 / 6) * 15.1).toFixed(2);
+  const loss6Pct = +((drop6 / 41) * 100).toFixed(1);
+  const recGauge = (cable > 10 || loss4Pct > 3.2) ? '6mm²' : '4mm²';
+  const recLoss = recGauge === '6mm²' ? loss6Pct : loss4Pct;
+  const dailyKwh = +(dir.kwh * (1 - recLoss / 100)).toFixed(2);
+
+  return { fitsBalcony, fitsElevator, vocCold, vocSafe, drop4, loss4Pct, drop6, loss6Pct, recGauge, recLoss, dailyKwh, dir, cable, tMin };
+}
+
+function syncPrintSheet() {
+  const g = getActiveGenSpec();
+  const m = calcProfileMetrics();
+  const sEl = document.getElementById('psSolarRedline');
+  const gEl = document.getElementById('psGenRedline');
+  if (sEl) {
+    sEl.innerHTML = `<b>620W 光伏板 (2382×1134mm)</b>：${m.tMin}°C 极寒 Voc≈${m.vocCold}V（${m.vocSafe ? '&lt;60V安全' : '超压警示'}），配 <b>${m.cable}m ${m.recGauge}</b> MC4 线；<b>严禁两块串联</b>，仅限并联！`;
+  }
+  if (gEl) {
+    gEl.innerHTML = `<b>${g.name} 发电机</b>：<b>严禁室内/封闭阳台启动</b>；机油 ${g.oilGrade}（<b>${g.oilMl}mL</b>），油箱 ${g.tankL}L，火花塞 <b>${g.plug}</b>；熄火前先关油阀烧干化油器。`;
+  }
+  const mapIds = [
+    ['psLocPower', homeProfile.locPower],
+    ['psLocGas', homeProfile.locGas],
+    ['psLocWater', homeProfile.locWater],
+    ['psLocMed', homeProfile.locMed],
+    ['psRadioFreq', homeProfile.radioFreq],
+    ['psMeetPoint', homeProfile.meetPoint]
+  ];
+  mapIds.forEach(([id, val]) => {
+    const el = document.getElementById(id);
+    if (el) el.textContent = val || '';
+  });
+  // Keep GEAR.generator card synced with active Honda model
+  GEAR.generator.short = `${g.name} 发电机`;
+  GEAR.generator.sub = `${g.oilGrade} ${g.oilMl}mL · 油箱${g.tankL}L`;
+  GEAR.generator.specs = `${g.name}（额定 ${g.ratedW}W / 峰值 ${g.peakW}W · 重约 ${g.weightKg}kg）｜机油 ${g.oilGrade} 单次 ${g.oilMl}mL｜油箱 ${g.tankL}L（1/4载约 ${g.runQuarterH}h / 满载 ${g.runRatedH}h）｜火花塞 ${g.plug}`;
+}
 
 const POWER_LOADS = [
   { name: '双门冰箱（间歇保鲜一天）', kwh: 0.90, icon: '🧊', note: '保命第①优先' },
@@ -2632,7 +3242,7 @@ function renderSidebar() {
       const l = byId(lid);
       const isAct = lid === curId;
       const isDone = completedLessons.has(lid);
-      const meta = l.calc ? '互动计算器' : (l.explore ? '9 件实物总览' : `${l.steps.length} 步课程`);
+      const meta = l.calc ? '互动计算器' : (l.explore ? '12 件实物总览' : `${l.steps.length} 步课程`);
       return `
         <button class="sb-item ${isAct ? 'is-active' : ''}" onclick="go('${lid}')">
           <img class="sb-item__thumb" src="${l.heroImg}" alt="${l.t}">
@@ -2728,6 +3338,11 @@ function renderStatusAndStage() {
       } else if (l.calc === 'power' && p.gear === 'powerStation') {
         const sum = [...selectedLoads].reduce((a, idx) => a + POWER_LOADS[idx].kwh, 0);
         subText = `· ${sum.toFixed(2)}/0.85度`;
+      } else if (l.calc === 'ration' && p.gear === 'foodStock') {
+        subText = `· 大米 ${Math.ceil(rationDays * 1.8)}kg`;
+      } else if (l.calc === 'profile' && p.gear === 'solarPanel') {
+        const m = calcProfileMetrics();
+        subText = m.fitsBalcony ? `· 阳台可装 · 线配${m.recGauge}` : `· 尺寸偏紧 · 建议450W`;
       } else {
         subText = `· ${g.sub.split(' · ')[0]}`;
       }
@@ -2909,6 +3524,120 @@ function renderGuide() {
     return;
   }
 
+  if (l.calc === 'ration') {
+    const waterL = rationDays * 15; // 2.5L * 6 people
+    const waterBuckets = Math.ceil(waterL / 15);
+    const riceKg = Math.ceil(rationDays * 1.8); // 300g * 6 people
+    const riceBricks = Math.ceil(riceKg / 5);
+    const meatCans = rationDays * 2;
+    const oilL = (rationDays * 0.18).toFixed(1);
+    const coagBags = rationDays * 20; // ~3.3 toilet uses * 6 people
+    const trashRolls = Math.ceil((coagBags * 2) / 50); // double-bagged, 50 bags/roll
+    const gasCans = Math.ceil(rationDays / 1.6);
+    card.innerHTML = headHtml + `
+      <div class="range-wrap">
+        <div style="display:flex;justify-content:space-between;align-items:baseline">
+          <span style="font-weight:700">六口之家封闭自持天数：</span>
+          <span><span class="calc-big">${rationDays}</span> <b>天</b>（按 6 人全封闭断水断电测算）</span>
+        </div>
+        <input type="range" min="3" max="60" step="1" value="${rationDays}" oninput="updateRationDays(+this.value)">
+        <div class="weigh-presets">
+          ${[[7, '7天短灾'], [14, '14天标准'], [30, '30天深仓'], [60, '60天极限']].map(([d, lbl]) =>
+            `<button class="weigh-chip ${rationDays === d ? 'is-on' : ''}" onclick="updateRationDays(${d})">${lbl}</button>`
+          ).join('')}
+        </div>
+      </div>
+      <div class="gas-grid">
+        <div class="gas-stat"><small>💧 饮用+做饭净水</small><b style="color:var(--brand)">${waterL} L</b><small>约 ${waterBuckets} 桶(15L)</small></div>
+        <div class="gas-stat"><small>🍚 5kg 真空大米</small><b style="color:var(--orange)">${riceKg} kg</b><small>约 ${riceBricks} 砖(5kg)</small></div>
+        <div class="gas-stat"><small>🥫 午餐肉/鱼罐头</small><b>${meatCans} 罐</b><small>每天 2 罐配菜</small></div>
+        <div class="gas-stat"><small>🫗 压榨食用油</small><b>${oilL} L</b><small>高密脂肪热量</small></div>
+        <div class="gas-stat"><small>🚽 除臭凝固剂</small><b style="color:var(--orange)">${coagBags} 袋</b><small>+黑袋 ${trashRolls} 卷</small></div>
+        <div class="gas-stat"><small>🔥 配套岩谷气瓶</small><b>${gasCans} 罐</b><small>BDP-250-A</small></div>
+      </div>
+      <div class="weigh-box" style="margin-top:10px">
+        <div class="weigh-box__head">
+          <b>📦 零浪费“深仓轮换”建议</b>
+          <span class="metric-pill">吃旧补新 FIFO</span>
+        </div>
+        <p class="explain-p" style="font-size:12.5px;color:var(--text-2);margin:0">
+          • <b>水源减重技巧</b>：超过 14 天不必全囤成品水——家里常备 <b>120–150L 桶装水</b>保前 10 天，后续靠<b>无电重力超滤净水器 + 气炉烧开</b>净化雨水或小区储水即可。<br>
+          • <b>最后底牌</b>：另备 1–2 铁桶 <b>90 压缩饼干（约 2.5–4kg）+ 1 瓶复合维生素 + 口服补液盐Ⅲ</b>，应对无法生火做饭的极端头 48 小时。
+        </p>
+      </div>`;
+    return;
+  }
+
+  if (l.calc === 'profile') {
+    const g = getActiveGenSpec();
+    const m = calcProfileMetrics();
+    const tanksIn20L = (20 / g.tankL).toFixed(1);
+    const total20LH = Math.round((20 / g.tankL) * g.runQuarterH);
+    card.innerHTML = headHtml + `
+      <div class="weigh-box" style="margin-top:4px">
+        <div class="weigh-box__head">
+          <b>⛽ ① 本田发电机精确型号与维保参数</b>
+          <span class="save-hint">已自动存本机 ✓</span>
+        </div>
+        <div class="weigh-presets">
+          ${Object.entries(HONDA_MODELS).map(([k, v]) =>
+            `<button class="weigh-chip ${homeProfile.genModel === k ? 'is-on' : ''}" onclick="setProfileField('genModel','${k}',true)">${k === 'custom' ? '自定义型号' : v.name}</button>`
+          ).join('')}
+        </div>
+        ${homeProfile.genModel === 'custom' ? `
+          <div class="weigh-inputs">
+            <div class="weigh-field"><label>机型名称</label><input class="text-in" value="${homeProfile.customGenName}" oninput="setProfileField('customGenName',this.value,false)"></div>
+            <div class="weigh-field"><label>火花塞型号</label><input class="text-in" value="${homeProfile.customPlug}" oninput="setProfileField('customPlug',this.value,false)"></div>
+            <div class="weigh-field"><label>机油容量 (mL)</label><input type="number" value="${homeProfile.customOilMl}" oninput="setProfileField('customOilMl',+this.value,false)"></div>
+            <div class="weigh-field"><label>油箱容量 (L)</label><input type="number" step="0.1" value="${homeProfile.customTankL}" oninput="setProfileField('customTankL',+this.value,false)"></div>
+          </div>` : ''}
+        <div class="gas-grid" style="margin:6px 0 4px">
+          <div class="gas-stat"><small>机油标号 & 换油量</small><b id="pfOil" style="font-size:20px;color:var(--orange)">${g.oilMl} mL</b><small>${g.oilGrade}</small></div>
+          <div class="gas-stat"><small>油箱 & 1/4载续航</small><b id="pfTank" style="font-size:20px">${g.tankL} L</b><small>约 ${g.runQuarterH}h (满载${g.runRatedH}h)</small></div>
+          <div class="gas-stat"><small>火花塞 / 20L油续航</small><b id="pfPlug" style="font-size:17px;color:var(--brand)">${g.plug}</b><small>20L≈${tanksIn20L}箱 / ~${total20LH}h</small></div>
+        </div>
+      </div>
+
+      <div class="weigh-box">
+        <div class="weigh-box__head">
+          <b>☀️ ② 阳台尺寸 · 电梯搬运 · MC4 线径实测校核</b>
+          <span class="metric-pill">晶科 620W: 238×113cm</span>
+        </div>
+        <div class="weigh-inputs">
+          <div class="weigh-field"><label>阳台净长 (cm)</label><input type="number" value="${homeProfile.balconyLenCm}" oninput="setProfileField('balconyLenCm',+this.value,false)"></div>
+          <div class="weigh-field"><label>阳台净宽 (cm)</label><input type="number" value="${homeProfile.balconyWidCm}" oninput="setProfileField('balconyWidCm',+this.value,false)"></div>
+          <div class="weigh-field"><label>电梯门宽 (cm)</label><input type="number" value="${homeProfile.elevDoorCm}" oninput="setProfileField('elevDoorCm',+this.value,false)"></div>
+          <div class="weigh-field"><label>轿厢对角高 (cm)</label><input type="number" value="${homeProfile.elevDiagCm}" oninput="setProfileField('elevDiagCm',+this.value,false)"></div>
+          <div class="weigh-field">
+            <label>阳台安装朝向</label>
+            <select onchange="setProfileField('balconyDir',this.value,false)">
+              ${Object.entries(ORIENT_MAP).map(([k, v]) => `<option value="${k}" ${homeProfile.balconyDir === k ? 'selected' : ''}>${v.label}</option>`).join('')}
+            </select>
+          </div>
+          <div class="weigh-field"><label>穿窗到电源线长 (m)</label><input type="number" min="1" max="30" value="${homeProfile.cableLenM}" oninput="setProfileField('cableLenM',+this.value,false)"></div>
+          <div class="weigh-field" style="grid-column:1 / -1"><label>本地极端最低冬温 (°C) —— 校验 60V 快充耐压红线</label><input type="number" min="-40" max="25" value="${homeProfile.minTempC}" oninput="setProfileField('minTempC',+this.value,false)"></div>
+        </div>
+        <div class="check-list" id="profileChecks"></div>
+      </div>
+
+      <div class="weigh-box">
+        <div class="weigh-box__head">
+          <b>🏠 ③ 自家存放位置与频率（自动同步至 A4 打印卡）</b>
+          <button class="weigh-chip is-on" onclick="window.print()">🖨️ 打印专属 A4 卡</button>
+        </div>
+        <div class="weigh-inputs">
+          <div class="weigh-field"><label>电源 / 快充 / 线材存放位</label><input class="text-in" placeholder="例：客厅电视柜右侧底层" value="${homeProfile.locPower}" oninput="setProfileField('locPower',this.value,false)"></div>
+          <div class="weigh-field"><label>气炉 / 岩谷气罐箱位置</label><input class="text-in" placeholder="例：北储物间底层阴凉处" value="${homeProfile.locGas}" oninput="setProfileField('locGas',this.value,false)"></div>
+          <div class="weigh-field"><label>储水桶 / 凝固袋位置</label><input class="text-in" placeholder="例：次卫储物柜下层" value="${homeProfile.locWater}" oninput="setProfileField('locWater',this.value,false)"></div>
+          <div class="weigh-field"><label>急救药箱 / 老人慢病药位</label><input class="text-in" placeholder="例：主卧床头柜第一格" value="${homeProfile.locMed}" oninput="setProfileField('locMed',this.value,false)"></div>
+          <div class="weigh-field"><label>本地 FM / AM 应急频率</label><input class="text-in" placeholder="例：FM 103.9 / AM 639" value="${homeProfile.radioFreq}" oninput="setProfileField('radioFreq',this.value,false)"></div>
+          <div class="weigh-field"><label>失联第① / 第②集合点</label><input class="text-in" placeholder="例：小区南门 / 市民广场" value="${homeProfile.meetPoint}" oninput="setProfileField('meetPoint',this.value,false)"></div>
+        </div>
+      </div>`;
+    renderProfileChecksInPlace();
+    return;
+  }
+
   if (l.explore) {
     card.innerHTML = headHtml + `
       <div class="gear-list">
@@ -3025,7 +3754,8 @@ function go(id, stepIdx = 0) {
     url.searchParams.set('lesson', id);
     history.replaceState(null, '', url);
   } catch (e) {}
-  renderAll();
+  syncPrintSheet();
+renderAll();
 }
 
 function goStep(idx) {
@@ -3040,7 +3770,8 @@ function goStep(idx) {
     completedSteps[l.id].add(idx);
     completedLessons.add(l.id);
   }
-  renderAll();
+  syncPrintSheet();
+renderAll();
 }
 
 function nextStep() {
@@ -3136,7 +3867,7 @@ function updateGasWeigh(measured, tare, rerender = false) {
 }
 
 function tiltStage(dir) {
-  stageTilt = dir === 0 ? 0 : Math.max(-2, Math.min(2, stageTilt + dir));
+  stageTilt = stageTilt === 0 ? -1 : (stageTilt === -1 ? 1 : 0);
   renderStatusAndStage();
 }
 
@@ -3150,7 +3881,102 @@ function toggleGuideExpand() {
   document.getElementById('guidePanel').classList.toggle('is-expanded');
 }
 
-/* Auto-play Steps */
+function updateRationDays(val) {
+  rationDays = val;
+  completedLessons.add('food');
+  renderStatusAndStage();
+  renderGuide();
+}
+
+function renderProfileChecksInPlace() {
+  const el = document.getElementById('profileChecks');
+  if (!el) return;
+  const m = calcProfileMetrics();
+  el.innerHTML = `
+    <div class="check-row ${m.fitsBalcony ? 'ok' : 'warn'}">
+      <span>${m.fitsBalcony ? '✅' : '⚠️'}</span>
+      <span><b>阳台空间校核：</b>${m.fitsBalcony
+        ? '实测净空放得下 1 块晶科 620W 大板（238.2×113.4cm，32.4kg），请配不锈钢夹具+防坠钢丝绳固定。'
+        : '实测净空偏紧，放不下 2.38 米长板！建议改选 <b>450W 常规板（172×113cm，22kg）</b> 或采用栏杆外挂防风支架。'}</span>
+    </div>
+    <div class="check-row ${m.fitsElevator ? 'ok' : 'warn'}">
+      <span>${m.fitsElevator ? '✅' : '⚠️'}</span>
+      <span><b>电梯搬运校核：</b>${m.fitsElevator
+        ? '可斜立进入电梯轿厢搬运上楼（建议两人带防割手套搬运 32.4kg 双玻板）。'
+        : '电梯门宽或轿厢对角高不足 242cm，620W 大板可能进不了电梯！下单前务必确认步梯转角或改买 450W 短板。'}</span>
+    </div>
+    <div class="check-row ${m.vocSafe ? 'ok' : 'warn'}">
+      <span>${m.vocSafe ? '✅' : '⚠️'}</span>
+      <span><b>寒冬耐压 Voc 校核：</b>按官方温漂 -0.25%/°C 测算，<b>${m.tMin}°C</b> 时开路电压涨至 <b>${m.vocCold}V</b>（DJI 1.8kW 上限 60V，${m.vocSafe ? `余量 ${(60 - m.vocCold).toFixed(1)}V 安全` : '已超 60V 红线，必须换低 Voc 板'}）；绝不可串联第二块！</span>
+    </div>
+    <div class="check-row ${m.dir.factor >= 0.65 ? 'ok' : 'warn'}">
+      <span>${m.dir.factor >= 0.65 ? '✅' : '⚠️'}</span>
+      <span><b>延长线径与日发电预估：</b>穿窗 <b>${m.cable} 米</b>推荐购买 <b>${m.recGauge} 国标光伏 MC4 线</b>（往返压降约 ${m.recGauge === '6mm²' ? m.drop6 : m.drop4}V / 线损 ${m.recLoss}%）；按${m.dir.label}折算，晴天实得日发电约 <b>${m.dailyKwh} 度/天</b>。</span>
+    </div>`;
+}
+
+function setProfileField(key, val, rerender = false) {
+  homeProfile[key] = val;
+  try { localStorage.setItem('apoc_home_profile_v1', JSON.stringify(homeProfile)); } catch (e) {}
+  completedLessons.add('profile');
+  syncPrintSheet();
+  if (rerender) {
+    renderAll();
+    return;
+  }
+  renderProfileChecksInPlace();
+  const g = getActiveGenSpec();
+  const pfOil = document.getElementById('pfOil');
+  const pfTank = document.getElementById('pfTank');
+  const pfPlug = document.getElementById('pfPlug');
+  if (pfOil) pfOil.textContent = `${g.oilMl} mL`;
+  if (pfTank) pfTank.textContent = `${g.tankL} L`;
+  if (pfPlug) pfPlug.textContent = g.plug;
+}
+
+/* ==================== P1: OLED NIGHT MODE & PWA OFFLINE REGISTRATION ==================== */
+function applyNightMode(isNight) {
+  document.documentElement.setAttribute('data-theme', isNight ? 'night' : 'day');
+  const nb = document.getElementById('nightBtn');
+  const sbNb = document.getElementById('sbNightBtn');
+  if (nb) {
+    nb.classList.toggle('is-on', isNight);
+    nb.textContent = isNight ? '☀️' : '🌙';
+  }
+  if (sbNb) {
+    sbNb.classList.toggle('is-on', isNight);
+    sbNb.textContent = isNight ? '☀️ 日间' : '🌙 夜视';
+  }
+}
+
+function toggleNightMode() {
+  const next = document.documentElement.getAttribute('data-theme') !== 'night';
+  try { localStorage.setItem('apoc_night_mode', next ? '1' : '0'); } catch (e) {}
+  applyNightMode(next);
+}
+
+try {
+  if (localStorage.getItem('apoc_night_mode') === '1') applyNightMode(true);
+} catch (e) {}
+
+function updateOnlineBadge() {
+  const el = document.getElementById('pwaStatus');
+  if (!el) return;
+  if (!navigator.onLine) {
+    el.innerHTML = `<i class="offline-dot" style="background:#e8692b"></i>当前离线 · 本地缓存运行中`;
+  } else if (navigator.serviceWorker && navigator.serviceWorker.controller) {
+    el.innerHTML = `<i class="offline-dot"></i>离线缓存已就绪 · 断网可用`;
+  }
+}
+window.addEventListener('online', updateOnlineBadge);
+window.addEventListener('offline', updateOnlineBadge);
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js')
+      .then(() => setTimeout(updateOnlineBadge, 600))
+      .catch(() => {});
+  });
+}
 function toggleAutoPlay() {
   if (autoTimer) {
     stopAutoPlay();
@@ -3204,7 +4030,7 @@ function renderLessonsModal() {
     const cat = catById(l.cat);
     const isCur = l.id === curId;
     const mode = l.calc ? '互动计算' : (l.explore ? '装备探索' : '分步拆解');
-    const meta = l.calc ? `${cat.name} · 实时测算工具` : (l.explore ? `${cat.name} · 9 件写实器材` : `${cat.name} · ${l.steps.length} 个核心步骤`);
+    const meta = l.calc ? `${cat.name} · 实时测算工具` : (l.explore ? `${cat.name} · 12 件写实器材` : `${cat.name} · ${l.steps.length} 个核心步骤`);
     return `
       <button class="lcard ${isCur ? 'is-current' : ''}" onclick="lessonsModal.close(); go('${l.id}')">
         <div class="lcard__art" style="background:radial-gradient(circle at 50% 45%, #fffdf7, ${cat.color})">
@@ -3253,6 +4079,7 @@ document.addEventListener('keydown', e => {
   else if (e.key === 'ArrowLeft') prevStep();
 });
 
+syncPrintSheet();
 renderAll();
 </script>
 </body>
