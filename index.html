@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>末日求生 101 · 一家六口备灾互动手册</title>
+<meta name="description" content="备电选型、用电账、太阳能板、生火做饭、气罐备量、运维保养——一步步学，像玩游戏一样。">
+<style>
+:root{--bg:#f4efe4;--ink:#22301f;--mut:#6b7563;--card:#fffdf6;--line:#e3dcc8;--grn:#4c7c4c;--grn2:#79a86b;--org:#e07a3f;--yel:#f2c14e;--sky:#bcd8c0;--sh:0 10px 30px rgba(60,70,40,.14)}
+*{box-sizing:border-box}body{margin:0;font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;background:var(--bg);color:var(--ink);
+background-image:repeating-linear-gradient(30deg,transparent 0 46px,rgba(120,140,90,.07) 46px 47px),repeating-linear-gradient(150deg,transparent 0 46px,rgba(120,140,90,.07) 46px 47px)}
+header{max-width:1120px;margin:0 auto;padding:44px 20px 8px;text-align:center}
+.kick{letter-spacing:.35em;font-size:12px;color:var(--grn);font-weight:700}
+h1{font-size:clamp(38px,7vw,72px);margin:10px 0 4px;line-height:1.05}
+h1 em{font-style:normal;color:var(--org)}
+.sub{color:var(--mut);font-size:17px}
+.scene{max-width:760px;margin:18px auto 0}
+.grid{max-width:1120px;margin:26px auto 60px;padding:0 20px;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;cursor:pointer;box-shadow:var(--sh);transition:.2s;text-align:left;font:inherit;color:inherit;width:100%}
+.card:hover{transform:translateY(-4px) rotate(-.4deg)}
+.card .art{height:120px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:56px;margin-bottom:12px}
+.card h3{margin:0 0 6px;font-size:20px}.card p{margin:0;color:var(--mut);font-size:14px;line-height:1.55}
+.tag{display:inline-block;font-size:11px;font-weight:700;padding:3px 9px;border-radius:99px;background:var(--sky);color:#2c4a2c;margin-bottom:10px}
+.steps{font-size:12px;color:var(--org);font-weight:700;margin-top:10px}
+dialog{border:none;border-radius:24px;padding:0;max-width:720px;width:calc(100% - 32px);background:var(--card);color:var(--ink);box-shadow:var(--sh)}
+dialog::backdrop{background:rgba(30,40,25,.5)}
+.dlg{padding:26px}.dlg h2{margin:0 0 4px;font-size:28px}.dlg .art{font-size:64px;text-align:center;padding:14px;background:var(--sky);border-radius:16px;margin:14px 0}
+.dlg p,.dlg li{line-height:1.7;color:#3c4a38}.bar{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin:14px 0}
+.bar i{display:block;height:100%;background:var(--grn2);transition:.3s}
+.row{display:flex;gap:10px;justify-content:space-between;margin-top:18px}
+button.btn{background:var(--grn);color:#fff;border:none;padding:12px 22px;border-radius:99px;font:inherit;font-weight:700;cursor:pointer}
+button.btn.ghost{background:transparent;color:var(--grn);border:2px solid var(--grn)}
+button.btn:disabled{opacity:.35;cursor:default}
+label.load{display:flex;justify-content:space-between;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;margin:8px 0;cursor:pointer;background:#fff}
+input[type=range]{width:100%;accent-color:var(--org)}
+.big{font-size:34px;font-weight:800;color:var(--org)}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:8px;border-bottom:1px solid var(--line);text-align:left}
+footer{text-align:center;color:var(--mut);padding:0 20px 44px;font-size:13px;line-height:1.8}
+.x{float:right;background:none;border:none;font-size:22px;cursor:pointer;color:var(--mut)}
+</style></head><body>
+<header>
+<div class="kick">学习 · 练习 · 准备</div>
+<h1>末日求生 <em>101</em></h1>
+<p class="sub">一家六口的备灾互动手册：电管信息和光，气管热。点一门课，一步步来。</p>
+<svg class="scene" viewBox="0 0 760 210" role="img" aria-label="营地插画">
+<polygon points="380,30 720,180 380,205 40,180" fill="#a8c69a"/><polygon points="380,30 720,180 380,205" fill="#8fb57f"/>
+<polygon points="300,150 380,80 460,150" fill="#e07a3f"/><polygon points="380,80 460,150 380,150" fill="#c95f2a"/><polygon points="355,150 380,112 405,150" fill="#5b3a22"/>
+<rect x="520" y="118" width="96" height="56" rx="8" fill="#33415c" transform="skewY(-6)"/><rect x="530" y="108" width="76" height="46" rx="6" fill="#7fb2d9" transform="skewY(-6)"/>
+<circle cx="180" cy="160" r="16" fill="#f2c14e"/><circle cx="180" cy="152" r="10" fill="#e07a3f"/>
+<polygon points="120,150 145,95 170,150" fill="#4c7c4c"/><polygon points="590,150 612,102 634,150" fill="#4c7c4c"/><polygon points="660,158 680,112 700,158" fill="#5d8f5d"/>
+<rect x="452" y="150" width="52" height="34" rx="7" fill="#22301f"/><rect x="462" y="158" width="20" height="12" rx="3" fill="#f2c14e"/>
+</svg>
+</header>
+<main class="grid" id="grid"></main>
+<footer>装备基线：DJI Power 1000 V2（1024Wh，可用约 0.85 度）· 本田汽油发电机 · Snow Peak GS-600 卡式炉<br>价格为 2026-12-26 京东实查，仅供参考 · 风格致敬 Backcountry 101，内容原创</footer>
+<dialog id="dlg"><div class="dlg"><button class="x" onclick="dlg.close()">✕</button><div id="body"></div></div></dialog>
+<script>
+const L=[
+{id:'power',tag:'备电',icon:'🔋',bg:'#f7e3b8',t:'备电选型',d:'1 度电 + 发电机，够一家六口吗？',steps:[
+['先认清现实','能保命，不够过日子。1 度电可用约 0.85 度（放电保护+逆变损耗+自耗电），管照明、通讯、冰箱；管不了空调和做饭。'],
+['关键限制','DJI Power 1000 V2 没有太阳能输入口，全靠配件：转接模块 ¥399 但 Voc<30V、总上限 400W，只能接 12V 小板；1.8kW 快充器 MC4 12–60V/20A/1200W，才能接 600W 大板，还兼车充。'],
+['推荐方案','1.8kW 快充器 ¥1,599 + 晶科 620W TOPCon 双面双玻 ¥680 = ¥2,279。晴天约 2 小时充满，日发电 2.5–3 度。'],
+['降本方案','转接模块 ¥399 + 两块 200W 12V 板 ≈ ¥1,000。充电上限 400W，充满约 3.5 小时，日发电 1.5–2 度。扩容要推倒重来，是它唯一的坑。'],
+['发电机定位','主力但有硬伤：油耗、噪音暴露、一氧化碳。定位阴雨补电 + 冰箱抢救，汽油加稳定剂存 20–40 升，半年轮换。']]},
+{id:'calc',tag:'互动计算',icon:'🧮',bg:'#cfe3c8',t:'用电账计算器',d:'点选负载，看 0.85 度电能撑多久。',calc:'power'},
+{id:'panel',tag:'太阳能',icon:'☀️',bg:'#fbe7ae',t:'太阳能板选型',d:'600W 硬板，品牌比效率重要。',steps:[
+['品牌格局','2026 年全球出货：晶科、隆基并列第一，天合、晶澳并列第三，合计占 58%。备灾选板看质保主体还在不在、A 级品比例——这四家 25 年功率质保。'],
+['四家怎么选','晶科 Tiger Neo 性价比最高；隆基 Hi-MO X10（BC，650W，24.8%）面积紧选它；天合 Vertex N 单玻轻量；晶澳 DeepBlue 渠道最好找。'],
+['技术路线','TOPCon 主流成本低；BC 单位面积功率高但每瓦贵；HJT 温度系数好但成本高。家用备灾 TOPCon 足够。'],
+['电压账','620W 板 Voc 约 49–50V < 快充器 60V 上限 ✓；冬天低温 Voc 涨到约 55V 仍安全；绝不能串联第二块（电压翻倍超压），扩容只能并联。'],
+['安装','板约 2.38×1.13m、27–32kg，先量阳台做防风固定。离网只给户外电源充电、不并网，合规风险最低。低价板查序列号、A 级品、质保主体。']]},
+{id:'fire',tag:'生火做饭',icon:'🔥',bg:'#f6cfae',t:'生火做饭',d:'气管热：GS-600 卡式炉上场。',steps:[
+['分工原则','电管信息和光（照明、通讯、冰箱），气管热（做饭、烧水、取暖）。拿电池烧水是暴殄天物。'],
+['你的炉子','Snow Peak GS-600：2.4kW，耗气 178g/h，重 1.4kg，瓶状折叠，适用锅径 14–30cm。'],
+['一罐能用多久','220g 卡式罐 = 2.8 度热能，炉效 50–60%，进锅约 1.5 度。六口人一天做饭烧水约 1.1 度，一罐约撑 1.5 天。'],
+['省气技巧','盖锅盖省 30%、先泡米再煮、烧水存保温壶、菜切小块快炒。省着用一罐能到 2 天出头。'],
+['怕冷对策','纯丁烷沸点 −0.5°C，低温火力弱。气罐放室内保温，用前手捂或温水泡（别用热水烫）。使用保持通风，防一氧化碳。']]},
+{id:'gas',tag:'互动计算',icon:'🛢️',bg:'#d8e6f0',t:'气罐备量计算',d:'拖动天数，算要囤多少罐。',calc:'gas'},
+{id:'vs',tag:'对比',icon:'⚖️',bg:'#e8dcc8',t:'气 vs 电做饭',d:'为什么做饭永远选气？',steps:[
+['能量密度','一罐 220g 丁烷 0.3kg = 2.8 度热能；1 度电的户外电源约 12kg。同重量，气带的能量是电池的几十倍。'],
+['末日成本','卡式罐 ¥5–8/罐，每度热能约 ¥2.1；发电机发电一度约 ¥3–5。按末日真实成本，气最便宜。'],
+['稳定性','气不依赖天气、不依赖电子设备，点火就着。太阳能阴天打折，发电机怕坏怕没油，电池怕冷怕老化。'],
+['两条腿走路','气罐是消耗品，用完就没；太阳能无限续。20 罐气 + 太阳能板，长短结合最稳。']]},
+{id:'life',tag:'寿命',icon:'⏳',bg:'#dcd2ea',t:'能稳定运行多少年',d:'系统寿命由最短板决定。',steps:[
+['太阳能板 25 年+','年衰减约 0.4%，25 年后还有约 90% 功率。风险不是衰减，是台风、冰雹、接线盒进水——安装固定比品牌重要。'],
+['电池约 10 年','磷酸铁锂约 4000 次循环，日历老化每年 1–2%。10 年后不是报废，是 1 度电慢慢变 0.7 度。'],
+['电子配件 5–10 年','逆变器、快充器、BMS 的电容风扇最脆弱。放室内阴凉处，别阳台暴晒。'],
+['发电机 15 年+','本体耐造，化油器堵、汽油变质才是常态故障。定期启动 + 汽油轮换，它能陪你很久。'],
+['结论','系统稳定运行 8–10 年。¥2,279 摊到 10 年，一年约 ¥228 的保险费。']]},
+{id:'care',tag:'运维',icon:'🛠️',bg:'#cfe0d4',t:'运维保养手册',d:'每月、每季、半年、每年。',steps:[
+['每月','查电源电量，保持 50–80% 存放，别长期满电或空电。'],
+['每 3 个月','电源完整充放一次；发电机启动跑 15 分钟；GS-600 点火试烧，查密封圈。'],
+['每半年','汽油轮换（加稳定剂）；板面清洁、查固定件；气罐查罐身日期和余量（称重法）。'],
+['每年','全系统演练：模拟停电一天，六口人真吃真住。演练暴露的问题，比清单有用。'],
+['气罐存放','阴凉干燥、远离热源，别放阳台暴晒。保质期看罐身，轮换使用保持新鲜库存。']]},
+{id:'order',tag:'优先级',icon:'🧭',bg:'#f3d9c8',t:'用电优先级',d:'电不够时，先保什么？',steps:[
+['① 冰箱','保食物和药品。开门次数压到最低，温度别调太低。'],
+['② 照明 + 通讯','LED 灯、手机、路由器。信息就是安全感，也是求救通道。'],
+['③ 做饭烧水','交给气炉，不占电。电饭煲一顿饭约 0.5 度，末日里太奢侈。'],
+['④ 取暖制冷','电供不起。靠衣物被褥保温、全家挤一间小屋、室内搭帐篷。']]}];
+const grid=document.getElementById('grid'),dlg=document.getElementById('dlg'),body=document.getElementById('body');
+L.forEach((l,i)=>{const b=document.createElement('button');b.className='card';
+b.innerHTML=`<div class="art" style="background:${l.bg}">${l.icon}</div><span class="tag">${l.tag}</span><h3>${l.t}</h3><p>${l.d}</p><div class="steps">${l.calc?'互动工具 →':l.steps.length+' 步 · 开始 →'}</div>`;
+b.onclick=()=>open(i);grid.appendChild(b)});
+let cur=0,step=0;
+function open(i){cur=i;step=0;render();dlg.showModal()}
+function render(){const l=L[cur];
+ if(l.calc==='power'){body.innerHTML=`<h2>${l.icon} ${l.t}</h2><p>可用电量按 <b>0.85 度</b>算。点选今天要用的负载：</p>`+
+  [['冰箱（一天）',0.9],['LED 照明一晚',0.08],['路由器一天',0.12],['6 部手机充电',0.09],['电饭煲一顿饭',0.5],['空调 1 小时',1.1],['烧一壶水（电）',0.12]].map(([n,w],j)=>
+  `<label class="load"><span><input type="checkbox" class="ld" value="${w}" ${j<3?'checked':''}> ${n}</span><b>${w} 度</b></label>`).join('')+
+  `<p>合计 <span class="big" id="tot"></span> 度 · <span id="verdict"></span></p><p style="color:var(--mut)">超了就靠太阳能板日发电 2.5–3 度补，或发电机抢救冰箱。</p>`;
+  const upd=()=>{const s=[...document.querySelectorAll('.ld:checked')].reduce((a,c)=>a+ +c.value,0);
+   tot.textContent=s.toFixed(2);verdict.textContent=s<=0.85?'✅ 一块电池撑得住':'⚠️ 超出 0.85 度，需要当天充电补给'};
+  document.querySelectorAll('.ld').forEach(c=>c.onchange=upd);upd();return}
+ if(l.calc==='gas'){body.innerHTML=`<h2>${l.icon} ${l.t}</h2><p>一罐 220g 约撑 1.5 天（六口人两顿饭+烧水）。想撑多少天？</p>
+  <input type="range" id="days" min="3" max="90" value="30"><p><span class="big" id="d">30</span> 天 → 备 <span class="big" id="cans">20</span> 罐，约 ¥<span id="cost">120</span></p>
+  <p style="color:var(--mut)">卡式罐 ¥5–8/罐。20 罐约一箱啤酒大小，阴凉干燥存放，轮换使用。</p>`;
+  days.oninput=()=>{d.textContent=days.value;const c=Math.ceil(days.value/1.5);cans.textContent=c;cost.textContent=c*6};return}
+ const s=l.steps[step];
+ body.innerHTML=`<span class="tag">${l.tag} · 第 ${step+1}/${l.steps.length} 步</span><h2>${l.t}</h2><div class="art" style="background:${l.bg}">${l.icon}</div><h3>${s[0]}</h3><p>${s[1]}</p>
+ <div class="bar"><i style="width:${(step+1)/l.steps.length*100}%"></i></div>
+ <div class="row"><button class="btn ghost" ${step?'':'disabled'} onclick="step--;render()">← 上一步</button>
+ ${step<l.steps.length-1?`<button class="btn" onclick="step++;render()">下一步 →</button>`:`<button class="btn" onclick="dlg.close()">完成 ✓</button>`}</div>`}
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+</script></body></html>
